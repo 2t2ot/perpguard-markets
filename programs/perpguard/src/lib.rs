@@ -232,8 +232,7 @@ pub mod perpguard {
         } else {
             stats.no_total = wallet_after;
         }
-        stats.bump = ctx.bumps.stats;
-
+        
         let m = &mut ctx.accounts.market;
         if side == SIDE_YES {
             m.yes_pool = pool_after;
