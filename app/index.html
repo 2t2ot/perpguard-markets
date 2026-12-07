@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PerpGuard Markets — prediction markets that can't be gamed in the last minute</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0b0f14; color:#e6edf3; }
+  header { padding:20px; border-bottom:1px solid #1f2937; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  h1 { font-size:22px; margin:0; } h1 span { color:#34d399; }
+  .sub { color:#9ca3af; font-size:13px; max-width:640px; }
+  main { max-width:980px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:12px; padding:16px; }
+  .card h2 { margin:0 0 10px; font-size:16px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  label { font-size:12px; color:#9ca3af; display:block; margin:6px 0 2px; }
+  input, select { background:#0b0f14; color:#e6edf3; border:1px solid #374151; border-radius:8px; padding:8px; min-width:0; }
+  button { background:#065f46; color:#ecfdf5; border:1px solid #059669; border-radius:8px; padding:9px 14px; cursor:pointer; font-weight:600; }
+  button.secondary { background:#1f2937; border-color:#4b5563; color:#e6edf3; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .stat { background:#0b0f14; border:1px solid #1f2937; border-radius:10px; padding:10px; }
+  .stat b { display:block; font-size:18px; } .stat span { font-size:11px; color:#9ca3af; }
+  #log { white-space:pre-wrap; font-family:ui-monospace, monospace; font-size:12px; background:#030712; border:1px solid #1f2937; border-radius:10px; padding:10px; max-height:220px; overflow:auto; }
+  .pill { font-size:11px; border:1px solid #374151; border-radius:999px; padding:2px 8px; color:#9ca3af; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Perp<span>Guard</span> Markets</h1>
+    <div class="sub">Prediction markets + perp-lite on Solana with manipulation-resistant resolution:
+    TWAP-oracle settlement, per-wallet caps, idempotent bets, permissionless liquidation. Devnet demo.</div>
+  </div>
+  <div class="row"><span class="pill">devnet</span><button id="connectBtn">Connect wallet</button></div>
+</header>
+<main>
+  <section class="card">
+    <h2>1 · Setup</h2>
+    <div class="grid">
+      <div><label>Program ID (paste after deploy)</label><input id="programId" size="46" placeholder="PGrd..."></div>
+      <div><label>RPC</label><input id="rpc" value="https://api.devnet.solana.com" size="34"></div>
+      <div><label>Wallet</label><input id="walletAddr" readonly placeholder="not connected" size="34"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="secondary" id="airdropBtn">Airdrop 2 devnet SOL</button>
+      <span class="sub">Need devnet SOL for rent + bets. Airdrop is rate-limited; retry if it fails.</span>
+    </div>
+  </section>
+  <section class="card">
+    <h2>2 · Price feed (keeper)</h2>
+    <div class="grid">
+      <div><label>Feed ID</label><input id="feedId" type="number" value="1"></div>
+      <div><label>SOL price USD (manual)</label><input id="priceUsd" type="number" step="0.01" value="142.50"></div>
+      <div><label>Feed address</label><input id="feedAddr" readonly size="34" placeholder="init feed first"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="initFeedBtn">Init feed</button>
+      <button id="pushPriceBtn">Push price</button>
+      <button class="secondary" id="fetchPriceBtn">Fetch live SOL price</button>
+      <button class="secondary" id="autoPushBtn">Auto-push every 20s: OFF</button>
+    </div>
+    <div class="sub">TWAP needs at least 3 prints spanning at least half the window. Auto-push, then create a market with a 60-120s window for the demo.</div>
+  </section>
+  <section class="card">
+    <h2>3 · Create market</h2>
+    <div class="grid">
+      <div><label>Market ID</label><input id="marketId" type="number" value="1"></div>
+      <div><label>Kind</label><select id="kind"><option value="0">Prediction</option><option value="1">Perp-lite</option></select></div>
+      <div><label>Question</label><input id="question" value="SOL above $145 at close?" size="30"></div>
+      <div><label>Closes in (minutes)</label><input id="closeMins" type="number" value="5"></div>
+      <div><label>Max bet (SOL)</label><input id="maxBet" type="number" step="0.1" value="1"></div>
+      <div><label>TWAP window (secs)</label><input id="twapWindow" type="number" value="120"></div>
+      <div><label>Threshold USD (oracle mode)</label><input id="threshold" type="number" step="0.01" value="145"></div>
+      <div><label>YES if price is</label><select id="above"><option value="1">above threshold</option><option value="0">below threshold</option></select></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="createMarketBtn">Create market</button></div>
+  </section>
+  <section class="card">
+    <h2>4 · Market</h2>
+    <div class="row">
+      <input id="marketAddr" size="48" placeholder="market address">
+      <button class="secondary" id="loadMarketBtn">Load</button>
+      <button class="secondary" id="refreshBtn">Refresh</button>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div class="stat"><span>YES pool</span><b id="yesPool">–</b></div>
+      <div class="stat"><span>NO pool</span><b id="noPool">–</b></div>
+      <div class="stat"><span>Implied YES</span><b id="odds">–</b></div>
+      <div class="stat"><span>State</span><b id="mState">–</b></div>
+      <div class="stat"><span>Closes in</span><b id="countdown">–</b></div>
+      <div class="stat"><span>Feed TWAP</span><b id="twapNow">–</b></div>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div><label>Bet amount (SOL)</label><input id="betAmount" type="number" step="0.05" value="0.2"></div>
+      <div><label>Side</label><select id="betSide"><option value="1">YES</option><option value="2">NO</option></select></div>
+      <div><label>My bet ID</label><input id="myBetId" readonly placeholder="auto"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="placeBetBtn">Place bet</button>
+      <button class="secondary" id="cancelBetBtn">Cancel bet (-2%)</button>
+      <button class="secondary" id="resolveBtn">Resolve (TWAP)</button>
+      <button id="claimBtn">Claim payout</button>
+    </div>
+    <div class="sub">Bets are idempotent: each bet ID can be placed once. Oracle markets resolve permissionlessly from TWAP — try spiking the last print; TWAP barely moves.</div>
+  </section>
+  <section class="card">
+    <h2>5 · Perp-lite</h2>
+    <div class="grid">
+      <div><label>Seed vault (SOL, backing)</label><input id="seedAmount" type="number" step="0.1" value="2"></div>
+      <div><label>Margin (SOL)</label><input id="margin" type="number" step="0.05" value="0.3"></div>
+      <div><label>Direction</label><select id="direction"><option value="1">Long</option><option value="2">Short</option></select></div>
+      <div><label>Leverage</label><select id="leverage"><option>1</option><option selected>2</option><option>3</option></select></div>
+      <div><label>My position ID</label><input id="myPosId" readonly placeholder="auto"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="secondary" id="seedBtn">Seed vault</button>
+      <button id="openPerpBtn">Open position</button>
+      <button class="secondary" id="closePerpBtn">Close position</button>
+      <button class="secondary" id="liquidateBtn">Liquidate (keeper)</button>
+    </div>
+    <div class="sub">Positions liquidate at 80% margin loss; the keeper earns 1% of margin. Entry/exit use TWAP, feed must be fresh (under 180s).</div>
+  </section>
+  <section class="card"><h2>Log</h2><div id="log"></div></section>
+</main>
+<script type="module">
+import { Connection, PublicKey, Transaction, TransactionInstruction, SystemProgram } from "https://esm.sh/@solana/web3.js@1.98.4?bundle";
+const $ = id => document.getElementById(id);
+const log = m => { $("log").textContent += m + "\n"; $("log").scrollTop = 1e9; };
+const LAMPORTS = 1e9;
+let wallet = null, autoTimer = null, marketCache = null;
+function conn() { return new Connection($("rpc").value.trim(), "confirmed"); }
+function programId() { return new PublicKey($("programId").value.trim()); }
+async function disc(name) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("global:" + name));
+  return new Uint8Array(h).slice(0, 8);
+}
+function u64le(v) { const b = new Uint8Array(8); new DataView(b.buffer).setBigUint64(0, BigInt(v), true); return b; }
+function i64le(v) { const b = new Uint8Array(8); new DataView(b.buffer).setBigInt64(0, BigInt(v), true); return b; }
+function u32le(v) { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, v, true); return b; }
+function strBytes(s) { const e = new TextEncoder().encode(s); return [...u32le(e.length), ...e]; }
+function cat(...parts) { return Uint8Array.from(parts.flatMap(p => [...p])); }
+async function ix(name, keys, args) {
+  return new TransactionInstruction({ programId: programId(), keys, data: cat(await disc(name), args) });
+}
+const K = (pubkey, isSigner, isWritable) => ({ pubkey, isSigner, isWritable });
+function pda(seeds) { return PublicKey.findProgramAddressSync(seeds, programId())[0]; }
+async function send(tx, label) {
+  tx.feePayer = wallet.publicKey;
+  tx.recentBlockhash = (await conn().getLatestBlockhash()).blockhash;
+  const signed = await wallet.signTransaction(tx);
+  const sig = await conn().sendRawTransaction(signed.serialize());
+  log(label + " sent: " + sig);
+  await conn().confirmTransaction(sig, "confirmed");
+  log(label + " confirmed https://explorer.solana.com/tx/" + sig + "?cluster=devnet");
+  return sig;
+}
+function feedPda() { return pda([new TextEncoder().encode("feed"), wallet.publicKey.toBytes(), u64le($("feedId").value)]); }
+function marketPda() { return pda([new TextEncoder().encode("market"), wallet.publicKey.toBytes(), u64le($("marketId").value)]); }
+function vaultPda(m) { return pda([new TextEncoder().encode("vault"), m.toBytes()]); }
+function curMarket() { return new PublicKey($("marketAddr").value.trim()); }
+function decodeMarket(data) {
+  const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  let o = 8; const pk = () => { const v = new PublicKey(data.slice(o, o + 32)); o += 32; return v; };
+  const u64 = () => { const v = dv.getBigUint64(o, true); o += 8; return v; };
+  const i64 = () => { const v = dv.getBigInt64(o, true); o += 8; return v; };
+  const u8 = () => data[o++];
+  const authority = pk(); const marketId = u64(); const kind = u8(); const resolveMode = u8();
+  const qlen = dv.getUint32(o, true); o += 4;
+  const question = new TextDecoder().decode(data.slice(o, o + qlen)); o += qlen;
+  const feed = pk(); const closeTime = i64(); const maxBet = u64(); const twapWindow = i64();
+  const threshold = u64(); const above = u8() === 1; const state = u8(); const paused = u8() === 1;
+  const outcome = u8(); const yes = u64(); const no = u64(); const notional = u64(); const totalBets = u64(); const resolvedTwap = u64();
+  return { authority, marketId, kind, resolveMode, question, feed, closeTime, maxBet, twapWindow, threshold, above, state, paused, outcome, yes, no, notional, totalBets, resolvedTwap };
+}
+function decodeFeed(data) {
+  const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  let o = 8 + 32 + 8; const head = data[o++]; const count = data[o++];
+  const prices = [], stamps = [];
+  for (let i = 0; i < 16; i++) { prices.push(dv.getBigUint64(o, true)); o += 8; }
+  for (let i = 0; i < 16; i++) { stamps.push(Number(dv.getBigInt64(o, true))); o += 8; }
+  return { head, count, prices, stamps };
+}
+function twapOf(feed, now, window) {
+  const pts = []; const start = (feed.head + 16 - feed.count) % 16;
+  for (let i = 0; i < feed.count; i++) { const idx = (start + i) % 16; pts.push([feed.stamps[idx], feed.prices[idx]]); }
+  let w = 0n, dt = 0n, used = 0, first = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [ts, price] = pts[i]; if (ts < now - window) continue;
+    const next = i + 1 < pts.length ? pts[i + 1][0] : now;
+    const d = BigInt(Math.max(0, next - ts));
+    if (!used) first = ts;
+    w += price * d; dt += d; used++;
+  }
+  if (used < 3 || dt === 0n || now - first < window / 2) return null;
+  return Number(w / dt) / 1e6;
+}
+async function refresh() {
+  try {
+    const m = curMarket();
+    const info = await conn().getAccountInfo(m);
+    if (!info) { log("market account not found"); return; }
+    const d = decodeMarket(info.data); marketCache = d;
+    const yes = Number(d.yes) / LAMPORTS, no = Number(d.no) / LAMPORTS;
+    $("yesPool").textContent = yes.toFixed(3) + " SOL";
+    $("noPool").textContent = no.toFixed(3) + " SOL";
+    $("odds").textContent = (yes + no) > 0 ? Math.round(100 * yes / (yes + no)) + "%" : "-";
+    $("mState").textContent = d.state === 1 ? (d.outcome === 1 ? "Resolved YES" : "Resolved NO") : (d.paused ? "Paused" : "Open");
+    const now = Math.floor(Date.now() / 1000);
+    const left = Number(d.closeTime) - now;
+    $("countdown").textContent = left > 0 ? left + "s" : "closed";
+    const fi = await conn().getAccountInfo(d.feed);
+    if (fi) { const t = twapOf(decodeFeed(fi.data), now, Number(d.twapWindow)); $("twapNow").textContent = t ? "$" + t.toFixed(2) : "warming up"; }
+    log("market " + d.question + " YES=" + yes + " NO=" + no + " state=" + d.state + " outcome=" + d.outcome);
+  } catch (e) { log("refresh error: " + e.message); }
+}
+$("connectBtn").onclick = async () => {
+  const provider = window.solflare || window.solana;
+  if (!provider) { log("No wallet found. Install Phantom or Solflare, set network to Devnet."); return; }
+  await provider.connect();
+  wallet = provider;
+  $("walletAddr").value = provider.publicKey.toString();
+  log("connected " + provider.publicKey.toString());
+};
+$("airdropBtn").onclick = async () => {
+  try { const sig = await conn().requestAirdrop(wallet.publicKey, 2 * LAMPORTS); await conn().confirmTransaction(sig, "confirmed"); log("airdrop ok"); }
+  catch (e) { log("airdrop failed (rate limit?): " + e.message); }
+};
+$("initFeedBtn").onclick = async () => {
+  const feed = feedPda();
+  const tx = new Transaction().add(await ix("init_feed",
+    [K(wallet.publicKey, true, true), K(feed, false, true), K(SystemProgram.programId, false, false)],
+    u64le($("feedId").value)));
+  await send(tx, "init_feed"); $("feedAddr").value = feed.toString();
+};
+async function pushPrice() {
+  const feed = new PublicKey($("feedAddr").value.trim() || feedPda().toString());
+  const scaled = BigInt(Math.round(parseFloat($("priceUsd").value) * 1e6));
+  const tx = new Transaction().add(await ix("push_price",
+    [K(wallet.publicKey, true, false), K(feed, false, true)], u64le(scaled)));
+  await send(tx, "push_price $" + $("priceUsd").value);
+}
+$("pushPriceBtn").onclick = pushPrice;
+$("fetchPriceBtn").onclick = async () => {
+  try {
+    const r = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd");
+    const j = await r.json(); $("priceUsd").value = j.solana.usd; log("live SOL $" + j.solana.usd);
+  } catch (e) { log("price fetch failed, use manual: " + e.message); }
+};
+$("autoPushBtn").onclick = () => {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; $("autoPushBtn").textContent = "Auto-push every 20s: OFF"; }
+  else { autoTimer = setInterval(() => pushPrice().catch(e => log(e.message)), 20000); $("autoPushBtn").textContent = "Auto-push every 20s: ON"; pushPrice().catch(e => log(e.message)); }
+};
+$("createMarketBtn").onclick = async () => {
+  const market = marketPda(); const vault = vaultPda(market);
+  const feed = new PublicKey($("feedAddr").value.trim() || feedPda().toString());
+  const closeTime = Math.floor(Date.now() / 1000) + parseInt($("closeMins").value) * 60;
+  const args = cat(u64le($("marketId").value), Uint8Array.from([parseInt($("kind").value)]),
+    Uint8Array.from([0]), strBytes($("question").value), i64le(closeTime),
+    u64le(BigInt(Math.round(parseFloat($("maxBet").value) * LAMPORTS))),
+    i64le($("twapWindow").value), u64le(BigInt(Math.round(parseFloat($("threshold").value) * 1e6))),
+    Uint8Array.from([parseInt($("above").value)]));
+  const tx = new Transaction().add(await ix("create_market",
+    [K(wallet.publicKey, true, true), K(market, false, true), K(vault, false, true), K(feed, false, false), K(SystemProgram.programId, false, false)], args));
+  await send(tx, "create_market"); $("marketAddr").value = market.toString(); await refresh();
+};
+$("loadMarketBtn").onclick = refresh; $("refreshBtn").onclick = refresh;
+async function ensureStats(market) {
+  const stats = pda([new TextEncoder().encode("stats"), market.toBytes(), wallet.publicKey.toBytes()]);
+  if (!(await conn().getAccountInfo(stats))) {
+    const tx = new Transaction().add(await ix("init_stats",
+      [K(wallet.publicKey, true, true), K(market, false, false), K(stats, false, true), K(SystemProgram.programId, false, false)], new Uint8Array()));
+    await send(tx, "init_stats");
+  }
+  return stats;
+}
+$("placeBetBtn").onclick = async () => {
+  const market = curMarket(); const stats = await ensureStats(market);
+  const betId = BigInt(Date.now()); $("myBetId").value = betId.toString();
+  const bet = pda([new TextEncoder().encode("bet"), market.toBytes(), wallet.publicKey.toBytes(), u64le(betId)]);
+  const amount = BigInt(Math.round(parseFloat($("betAmount").value) * LAMPORTS));
+  const tx = new Transaction().add(await ix("place_bet",
+    [K(wallet.publicKey, true, true), K(market, false, true), K(vaultPda(market), false, true), K(bet, false, true), K(stats, false, true), K(SystemProgram.programId, false, false)],
+    cat(u64le(betId), Uint8Array.from([parseInt($("betSide").value)]), u64le(amount))));
+  await send(tx, "place_bet"); await refresh();
+};
+$("cancelBetBtn").onclick = async () => {
+  const market = curMarket(); const betId = BigInt($("myBetId").value);
+  const bet = pda([new TextEncoder().encode("bet"), market.toBytes(), wallet.publicKey.toBytes(), u64le(betId)]);
+  const stats = pda([new TextEncoder().encode("stats"), market.toBytes(), wallet.publicKey.toBytes()]);
+  const tx = new Transaction().add(await ix("cancel_bet",
+    [K(wallet.publicKey, true, true), K(market, false, true), K(vaultPda(market), false, true), K(bet, false, true), K(stats, false, true)], u64le(betId)));
+  await send(tx, "cancel_bet"); await refresh();
+};
+$("resolveBtn").onclick = async () => {
+  const market = curMarket(); if (!marketCache) await refresh();
+  const tx = new Transaction().add(await ix("resolve_market",
+    [K(wallet.publicKey, true, false), K(market, false, true), K(marketCache.feed, false, false)], Uint8Array.from([0])));
+  await send(tx, "resolve_market"); await refresh();
+};
+$("claimBtn").onclick = async () => {
+  const market = curMarket(); const betId = BigInt($("myBetId").value);
+  const bet = pda([new TextEncoder().encode("bet"), market.toBytes(), wallet.publicKey.toBytes(), u64le(betId)]);
+  const tx = new Transaction().add(await ix("claim",
+    [K(wallet.publicKey, true, true), K(market, false, false), K(vaultPda(market), false, true), K(bet, false, true)], u64le(betId)));
+  await send(tx, "claim"); await refresh();
+};
+$("seedBtn").onclick = async () => {
+  const market = curMarket();
+  const tx = new Transaction().add(await ix("seed_vault",
+    [K(wallet.publicKey, true, true), K(vaultPda(market), false, true), K(market, false, false), K(SystemProgram.programId, false, false)],
+    u64le(BigInt(Math.round(parseFloat($("seedAmount").value) * LAMPORTS)))));
+  await send(tx, "seed_vault");
+};
+$("openPerpBtn").onclick = async () => {
+  const market = curMarket(); if (!marketCache) await refresh();
+  const posId = BigInt(Date.now()); $("myPosId").value = posId.toString();
+  const pos = pda([new TextEncoder().encode("pos"), market.toBytes(), wallet.publicKey.toBytes(), u64le(posId)]);
+  const tx = new Transaction().add(await ix("open_perp",
+    [K(wallet.publicKey, true, true), K(market, false, true), K(vaultPda(market), false, true), K(marketCache.feed, false, false), K(pos, false, true), K(SystemProgram.programId, false, false)],
+    cat(u64le(posId), Uint8Array.from([parseInt($("direction").value)]),
+      u64le(BigInt(Math.round(parseFloat($("margin").value) * LAMPORTS))), Uint8Array.from([parseInt($("leverage").value)]))));
+  await send(tx, "open_perp");
+};
+$("closePerpBtn").onclick = async () => {
+  const market = curMarket(); const posId = BigInt($("myPosId").value);
+  const pos = pda([new TextEncoder().encode("pos"), market.toBytes(), wallet.publicKey.toBytes(), u64le(posId)]);
+  const tx = new Transaction().add(await ix("close_perp",
+    [K(wallet.publicKey, true, true), K(market, false, true), K(vaultPda(market), false, true), K(marketCache.feed, false, false), K(pos, false, true)], u64le(posId)));
+  await send(tx, "close_perp");
+};
+$("liquidateBtn").onclick = async () => {
+  const market = curMarket(); const posId = BigInt($("myPosId").value);
+  const pos = pda([new TextEncoder().encode("pos"), market.toBytes(), wallet.publicKey.toBytes(), u64le(posId)]);
+  const tx = new Transaction().add(await ix("liquidate",
+    [K(wallet.publicKey, true, true), K(market, false, true), K(vaultPda(market), false, true), K(marketCache.feed, false, false), K(wallet.publicKey, false, false), K(pos, false, true)], u64le(posId)));
+  await send(tx, "liquidate");
+};
+log("PerpGuard ready. Connect wallet (Devnet), paste Program ID after deploy, init feed, auto-push prices, create market.");
+</script>
+</body>
+</html>
