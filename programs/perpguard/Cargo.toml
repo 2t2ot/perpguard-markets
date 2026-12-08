@@ -10,6 +10,11 @@ name = "perpguard"
 [dependencies]
 anchor-lang = "0.30.1"
 
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
 [features]
 default = []
 no-entrypoint = []
