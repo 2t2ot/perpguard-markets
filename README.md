@@ -34,7 +34,8 @@ Most hackathon markets resolve from a single price print or an admin's say-so. P
 ## Deployment
 
 - **Cluster:** Solana devnet
-- **Program ID:** `deploying Dec 7` (placeholder — updated with the live devnet Program ID after deploy; the frontend accepts any Program ID in its input field, and `declare_id!` in `lib.rs` / `Anchor.toml` are synced at deploy time)
+- **Program ID:** `t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t` (Solana devnet; explorer: https://explorer.solana.com/address/t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t?cluster=devnet)
+- **Deploy tx:** `2e6QdLfjbt4PdK6r4wtt9FRU2vXKN1yKX9c7HmjhhJGy9A9rKSEsvcgDtLuWfJdr8jjntsJvRiMEg18x7yygghDZ` (slot 530546694) · **Smoke tests (confirmed):** `init_feed` `4d3kr3oTvn2daEoAkptWkfJQksArPdqBtJY9gnbDeQwjUsespPhE7XdBmHyZnZRrSGMFu8XMfw9G18iHkQM7DD2c`, `push_price` `YpvXJBc5Appp4XU51TEctbxyk8DgBTrjKe1Un52ucr51dGk77oaT5xPcJLpZQxiTQqw71ZC6h6yh4FnMzuGd14G`. Verified live on devnet Dec 8, 2026 (`solana program show`: 343,896 bytes, executable).
 
 ## Architecture
 
@@ -49,8 +50,8 @@ The frontend (`app/index.html`) is a single static file: web3.js via CDN, manual
 
 ## Run the demo
 
-1. Deploy the program (Solana Playground: paste `programs/perpguard/src/lib.rs`, Build → Deploy to devnet; or `anchor build && anchor deploy --provider.cluster devnet` after `anchor keys sync`).
-2. Serve `app/index.html` (any static host or `python3 -m http.server`), open it, connect Phantom/Solflare on **Devnet**, paste the Program ID.
+1. The program is already deployed on devnet (Program ID above; `declare_id!` and `Anchor.toml` match). To redeploy your own copy: Solana Playground (paste `programs/perpguard/src/lib.rs`, Build → Deploy to devnet) or `anchor build && anchor deploy --provider.cluster devnet` after `anchor keys sync`.
+2. Serve `app/index.html` (any static host or `python3 -m http.server`), open it, connect Phantom/Solflare on **Devnet**. The Program ID is prefilled.
 3. Airdrop devnet SOL → Init feed → Auto-push prices ON (fetches live SOL or uses manual price).
 4. Create a prediction market closing in ~3 minutes (TWAP window 120s). Bet YES and NO from the same wallet (caps apply per side).
 5. Spike the manual price to $200 and push once — watch TWAP barely move. Wait for close → Resolve (TWAP) → Claim.
