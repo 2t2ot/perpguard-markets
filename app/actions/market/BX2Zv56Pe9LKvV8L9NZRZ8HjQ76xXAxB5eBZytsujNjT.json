@@ -1,0 +1,42 @@
+{
+  "type": "action",
+  "title": "Will the Lakers win their next game?",
+  "icon": "https://2t2ot.github.io/perpguard-markets/app/icon.svg",
+  "description": "PerpGuard prediction market on the PREDICT pm-AMM (devnet). YES price 0.6067, pool $122.43 test-USDC at snapshot 2026-12-08T16:28:57.486Z. Bet from the PerpGuard demo \u2014 guards (800 bps impact cap, slippage floor) run before signing. Static GET metadata; transaction is built in-page (see BLINKS.md for the hosted-POST roadmap).",
+  "label": "Bet on PerpGuard (devnet)",
+  "disabled": false,
+  "links": {
+    "actions": [
+      {
+        "label": "Bet YES",
+        "href": "https://2t2ot.github.io/perpguard-markets/app/index.html?blink=1&market=BX2Zv56Pe9LKvV8L9NZRZ8HjQ76xXAxB5eBZytsujNjT&side=yes&amount={amount}",
+        "parameters": [
+          {
+            "name": "amount",
+            "label": "Amount (test-USDC)",
+            "required": true
+          }
+        ]
+      },
+      {
+        "label": "Bet NO",
+        "href": "https://2t2ot.github.io/perpguard-markets/app/index.html?blink=1&market=BX2Zv56Pe9LKvV8L9NZRZ8HjQ76xXAxB5eBZytsujNjT&side=no&amount={amount}",
+        "parameters": [
+          {
+            "name": "amount",
+            "label": "Amount (test-USDC)",
+            "required": true
+          }
+        ]
+      },
+      {
+        "label": "Bet YES $5",
+        "href": "https://2t2ot.github.io/perpguard-markets/app/index.html?blink=1&market=BX2Zv56Pe9LKvV8L9NZRZ8HjQ76xXAxB5eBZytsujNjT&side=yes&amount=5"
+      },
+      {
+        "label": "Bet NO $5",
+        "href": "https://2t2ot.github.io/perpguard-markets/app/index.html?blink=1&market=BX2Zv56Pe9LKvV8L9NZRZ8HjQ76xXAxB5eBZytsujNjT&side=no&amount=5"
+      }
+    ]
+  }
+}
