@@ -1,0 +1,341 @@
+
+// ================= pm-AMM (real PREDICT program) browser trading =================
+// Hand-rolled decode/quote/ix building (web3.js only, no SDK bundle):
+// Market account layout + swap/accrue/claim_winnings discriminators from the
+// pm-AMM IDL; pricing math ported from @pm-amm/sdk/math (Paradigm pm-AMM).
+const PM_PROGRAM = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
+const PM_TOKEN = new PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+const PM_ATA_PROG = new PublicKey("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+const PM_DAO = new PublicKey("4qXyczAr5DuBVaHUwmZT5Xt6hgQ6RwqBYcFGtrv8QEph");
+const PM_TEST_USDC = "3swKRxeF5JGg6ZdiVTMvx4nMQchWuUzGBmqj5TgmcbXR";
+const PM_CANON_USDC = "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ";
+const PM_OUR = ["4FCqWBQBNmJbnqJR71efqvQM1f93DQLShP1J1Uyac3Qe", "B7gBLEErM9YGPNBYrYw6daATRmLwxw6pptZFpxjpafnQ", "AcoZWnnGFxb8kC2XQFMw4ndWiAYLxn9Dzk4JszQ8qYau", "C4S1zUyPkuCcQ89toHq6YQRdWyS6LWkKfQzfESLLe1tj", "EMf1ADeHjjjzgWvDsFEi7ehcrU2fwLXpiDtwyxst3X7E", "BX2Zv56Pe9LKvV8L9NZRZ8HjQ76xXAxB5eBZytsujNjT", "A5UXEsuysxALCnrK1BBwimHJb98dVE2dbMWuQKoXr6pe", "4sq2SuQjFw5bcMCQaPYHv12pLg7bPw7XQmCozxpjiGLj", "EFehWqYoCPzsjw3PXDGqCnKHhAfYkrbY3Nc2atAwZthW", "3Kbv9nbsYnL2r87RWf1Q64jmkqxTYLkj44CgULzcNDqf", "ShWe2s5yCZbDiLxXXhMtJzaJhtW55hH6P3R8PhgTcm2", "GZ8jDAW2oAeeC2j5ShpegERLPskPoCyhdbTZW4QFy1xt", "FsqaKsuFsTrFbev2C7JnxE87t9N4jmTpUYArGSSctj6p", "E3MyauQH7PXCV7GUSNae69u6YrHxb7qb5vsKNuxTrViM", "FyFrJCqZp5r61UD8oEUzuHupED4iRPEBgwcPQ7ucigzp", "EUiY9MPgteHzxWAzzvvuuC4qSyZP741Yk9Pq6gYp1fys", "5Sw7XnRJxyCWm5Nq1FK23fbvqMbeAHZPF2PehSampXKS", "HPZmrFtrMNWi1MnJifMPq5dM8LmMa1iE1S7iqEMMqwW", "wUkZcgPU2ENv6zrf4ECFjPEJaTUjNRhaNPqUhbeMV1N"];
+const PM_CANON_TOP = ["SHbeZLmPJNu8x9x1omkPEFHhbPKSvdizuWJ6d8zjEmT","bEyhb6tjtjEjb9DcZ12WAjKwfJprVfyhURNb4DT3QqX","2MmC5mj1QEUzzDeqX9pc1qcWM9JDqTP7KafxGKENbZeA","aNn5LN8ttmxAymucEnAGMDrMDSHxACivXKJ5B25X71C","2m1NcywJfraVrhHBD21Du8QTUm9LJPsVFdDmb2sAPPsX","Qa8xdUmMKDXqDtzXVkx3VaSQgc882vsgdRfMAtQHt1Q"];
+// Snapshot fallback (devnet read at build time) — replaced live by RPC data when reachable.
+const PM_SNAP = __PM_SNAP__;
+const PM_METRICS_SNAP = __PM_METRICS__;
+let pmMarkets = [], pmCanon = [], pmSel = null, pmSide = "yes", pmMode = "buy", pmBals = null, pmLive = false, pmLastOk = 0;
+const pmFmt = (v, d) => (v === null || v === undefined || !isFinite(v)) ? "—" : Number(v).toFixed(d === undefined ? 2 : d);
+const pmPct = v => (v === null || v === undefined || !isFinite(v)) ? "—" : (v * 100).toFixed(1) + "%";
+function pmI80(raw) { const bn = BigInt(raw.toString()); const S = 1n << 48n; return Number(bn / S) + Number(bn % S) / 2 ** 48; }
+function pmPhi(z) { return Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI); }
+function pmPhiCdf(z) { if (z < -8) return 0; if (z > 8) return 1; const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911; const s=z<0?-1:1; const x=Math.abs(z)/Math.SQRT2; const t=1/(1+p*x); const erf=1-(((((a5*t+a4)*t+a3)*t+a2)*t+a1)*t*Math.exp(-x*x)); return 0.5*(1+s*erf); }
+function pmPhiInv(p) { if (p<=1e-4) return -3.7; if (p>=0.9999) return 3.7; if (p===0.5) return 0; const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239]; const b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572]; const q=p-0.5,r=q*q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+function pmPrice(x, y, l) { return (l > 0 && isFinite(x) && isFinite(y)) ? pmPhiCdf((y - x) / l) : null; }
+function pmPoolValue(p, l) { return (p === null || !(l > 0)) ? null : l * pmPhi(pmPhiInv(p)) / 1e6; }
+function pmFindX(yT, l) { let lo=-6,hi=6; for (let i=0;i<40;i++){ const m=(lo+hi)/2; const ym=l*(m*pmPhiCdf(m)+pmPhi(m)); if (ym<yT) lo=m; else hi=m; } const u=(lo+hi)/2; return l*(u*pmPhiCdf(u)+pmPhi(u)-u); }
+function pmFindY(xT, l) { let lo=-6,hi=6; for (let i=0;i<40;i++){ const m=(lo+hi)/2; const xm=l*(m*pmPhiCdf(m)+pmPhi(m)-m); if (xm>xT) lo=m; else hi=m; } const u=(lo+hi)/2; return l*(u*pmPhiCdf(u)+pmPhi(u)); }
+function pmEstBuy(x, y, l, amtIn, side) { if (!(l>0) || !(amtIn>0)) return { output: 0, priceAfter: pmPrice(x,y,l) }; if (side==="yes"){ const yN=y+amtIn, xN=pmFindX(yN,l); return { output: Math.max(0, amtIn+(x-xN)), priceAfter: pmPrice(xN,yN,l) }; } const xN=x+amtIn, yN=pmFindY(xN,l); return { output: Math.max(0, amtIn+(y-yN)), priceAfter: pmPrice(xN,yN,l) }; }
+function pmEstSell(x, y, l, amtTok, side) { if (!(l>0) || !(amtTok>0)) return { output: 0, gross: 0, priceAfter: pmPrice(x,y,l) }; let lo=0, hi=amtTok; for (let i=0;i<50;i++){ const u=(lo+hi)/2; let lhs, rhs; if (side==="yes"){ lhs=pmFindY(x+amtTok-u,l); rhs=y-u; } else { lhs=pmFindX(y+amtTok-u,l); rhs=x-u; } if (lhs>rhs) hi=u; else lo=u; } const u=(lo+hi)/2; const pa = side==="yes" ? pmPrice(x+amtTok-u, y-u, l) : pmPrice(x-u, y+amtTok-u, l); return { output: u*0.98, gross: u, priceAfter: pa }; }
+function pmDecode(data) {
+  const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  const pk = o => new PublicKey(data.slice(o, o + 32));
+  const u128 = o => { let v = 0n; for (let i = 15; i >= 0; i--) v = (v << 8n) | BigInt(data[o + i]); return v; };
+  const name = new TextDecoder().decode(data.slice(315, 379)).replace(/\0.*$/s, "").trim() || "(unnamed market)";
+  return { authority: pk(8), marketId: dv.getBigUint64(40, true).toString(), collateral: pk(48), yesMint: pk(80), noMint: pk(112), vault: pk(144),
+    endTs: Number(dv.getBigInt64(184, true)), lZero: pmI80(u128(192)), reserveYes: pmI80(u128(208)), reserveNo: pmI80(u128(224)),
+    resolved: data[312] === 1, winningSide: data[313], name };
+}
+function pmQuote(m) {
+  const now = Math.floor(Date.now() / 1000);
+  const secsLeft = Math.max((m.endTs || 0) - now, 0);
+  const lEff = (m.lZero || 0) * Math.sqrt(Math.max(secsLeft, 1));
+  const price = pmPrice(m.reserveYes, m.reserveNo, lEff);
+  return { now, secsLeft, lEff, price, poolUsd: pmPoolValue(price, lEff) };
+}
+function pmAta(owner, mint) { return PublicKey.findProgramAddressSync([owner.toBytes(), PM_TOKEN.toBytes(), mint.toBytes()], PM_ATA_PROG)[0]; }
+function pmCreateAtaIx(payer, owner, mint) { return new TransactionInstruction({ programId: PM_ATA_PROG, keys: [K(payer,true,true), K(pmAta(owner,mint),false,true), K(owner,false,false), K(mint,false,false), K(SystemProgram.programId,false,false), K(PM_TOKEN,false,false)], data: Uint8Array.from([1]) }); }
+function pmSwapIx(signer, m, mkt, direction, amountIn, minOut) {
+  const creatorKey = signer.equals(m.authority) ? PM_PROGRAM : pmAta(m.authority, m.collateral);
+  return new TransactionInstruction({ programId: PM_PROGRAM, keys: [
+    K(signer,true,true), K(mkt,false,true), K(m.collateral,false,false), K(m.yesMint,false,true), K(m.noMint,false,true), K(m.vault,false,true),
+    K(pmAta(signer,m.collateral),false,true), K(pmAta(signer,m.yesMint),false,true), K(pmAta(signer,m.noMint),false,true),
+    K(pmAta(PM_DAO,m.collateral),false,true), K(creatorKey,false,true), K(PM_TOKEN,false,false)],
+    data: cat(Uint8Array.from([248,198,158,145,225,117,135,200]), Uint8Array.from([direction]), u64le(amountIn), u64le(minOut)) });
+}
+function pmAccrueIx(mkt) { return new TransactionInstruction({ programId: PM_PROGRAM, keys: [K(mkt,false,true)], data: Uint8Array.from([23,76,128,149,229,247,72,228]) }); }
+function pmClaimIx(signer, m, mkt, amount) { return new TransactionInstruction({ programId: PM_PROGRAM, keys: [
+  K(signer,true,true), K(mkt,false,false), K(m.collateral,false,false), K(m.yesMint,false,true), K(m.noMint,false,true), K(m.vault,false,true),
+  K(pmAta(signer,m.yesMint),false,true), K(pmAta(signer,m.noMint),false,true), K(pmAta(signer,m.collateral),false,true), K(PM_TOKEN,false,false)],
+  data: cat(Uint8Array.from([161,215,24,59,14,236,242,221]), u64le(amount)) }); }
+async function pmPollConfirm(sig) {
+  for (let i = 0; i < 60; i++) {
+    const st = await conn().getSignatureStatuses([sig], { searchTransactionHistory: true });
+    const v = st.value && st.value[0];
+    if (v) { if (v.err) throw new Error("tx failed: " + JSON.stringify(v.err)); if (v.confirmationStatus === "confirmed" || v.confirmationStatus === "finalized") return; }
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  throw new Error("confirmation timeout — check Explorer: " + sig);
+}
+async function pmSend(tx, label) {
+  tx.feePayer = wallet.publicKey;
+  tx.recentBlockhash = (await conn().getLatestBlockhash("confirmed")).blockhash;
+  const signed = await wallet.signTransaction(tx);
+  const sig = await conn().sendRawTransaction(signed.serialize(), { skipPreflight: true, maxRetries: 3 });
+  log(label + " sent: " + sig);
+  await pmPollConfirm(sig);
+  log(label + " confirmed " + TXLINK(sig));
+  return sig;
+}
+async function pmSim(tx) {
+  // Unsigned simulation (sigVerify off) — no wallet approval prompt for a preview.
+  tx.feePayer = wallet.publicKey;
+  tx.recentBlockhash = (await conn().getLatestBlockhash("confirmed")).blockhash;
+  return conn().simulateTransaction(tx);
+}
+function pmCollLabel(m) { const c = m.collateral.toString(); return c === PM_TEST_USDC ? "PerpGuard test-USDC" : (c === PM_CANON_USDC ? "canonical mUSDC" : "collateral " + c.slice(0,4) + "…"); }
+function pmEndsIn(secs) { if (!(secs > 0)) return "ended"; if (secs < 3600) return Math.floor(secs/60) + "m"; if (secs < 86400) return Math.floor(secs/3600) + "h " + Math.floor((secs%3600)/60) + "m"; return Math.floor(secs/86400) + "d " + Math.floor((secs%86400)/3600) + "h"; }
+async function loadPmMarkets() {
+  try {
+    const addrs = [...PM_OUR, ...PM_CANON_TOP].map(a => new PublicKey(a));
+    const infos = await conn().getMultipleAccountsInfo(addrs);
+    const decode = (inf, addr) => { if (!inf || !inf.data || inf.data.length < 437) return null; const m = pmDecode(inf.data); m.addr = addr; m.q = pmQuote(m); return m; };
+    pmMarkets = infos.slice(0, PM_OUR.length).map((inf, i) => decode(inf, PM_OUR[i])).filter(Boolean);
+    pmCanon = infos.slice(PM_OUR.length).map((inf, i) => decode(inf, PM_CANON_TOP[i])).filter(Boolean);
+    if (!pmMarkets.length) throw new Error("no markets decoded");
+    pmLive = true; pmLastOk = Date.now();
+    $("pmMode").textContent = "live · devnet RPC"; $("pmMode").className = "pill green";
+  } catch (e) {
+    pmLive = false;
+    pmMarkets = (PM_SNAP.markets || []).map(s => ({ addr: s.addr, name: s.name, marketId: s.marketId, endTs: s.endTs, resolved: s.resolved, winningSide: s.winningSide,
+      collateral: new PublicKey(s.collateral), q: { price: s.price, poolUsd: s.poolUsd, secsLeft: Math.max(s.endTs - Math.floor(Date.now()/1000), 0), lEff: 0 }, snap: true }));
+    pmCanon = [];
+    $("pmMode").textContent = "snapshot · RPC unreachable"; $("pmMode").className = "pill amber";
+    log("pm-AMM load error (snapshot shown): " + e.message);
+  }
+  renderPmMarkets(); renderPmMetrics(); pmRenderTrade();
+  if (wallet) pmRefreshBalances();
+}
+function renderPmMetrics() {
+  const open = pmMarkets.filter(m => !m.resolved).length;
+  const resolved = pmMarkets.filter(m => m.resolved).length;
+  const pool = pmMarkets.reduce((s, m) => s + (m.q && isFinite(m.q.poolUsd) ? m.q.poolUsd : 0), 0);
+  $("pmMktCount").textContent = pmMarkets.length ? (pmMarkets.length + " (" + open + " open)") : "—";
+  $("pmPool").textContent = pmMarkets.length ? "$" + pmFmt(pool) : "—";
+  $("pmResolved").textContent = pmMarkets.length ? String(resolved) : "—";
+  $("pmSwaps").textContent = PM_METRICS_SNAP.swapsVerified;
+  $("pmVolume").textContent = "$" + pmFmt(PM_METRICS_SNAP.swapVolumeUsdc);
+  $("pmFees").textContent = "$" + pmFmt((PM_METRICS_SNAP.daoFeesUsdc || 0) + (PM_METRICS_SNAP.creatorFeesUsdc || 0));
+  $("pmMetricsNote").textContent = "Markets, open count and pool value are live from devnet. Swaps, volume and fees (2% per swap, split DAO/creator) are measured from our confirmed transactions as of " + PM_METRICS_SNAP.asOf + ".";
+}
+function pmCard(m) {
+  const q = m.q || {};
+  const pct = (q.price === null || q.price === undefined) ? 50 : Math.round(q.price * 100);
+  const state = m.resolved ? (m.winningSide === 1 ? '<span class="pill green">Resolved YES</span>' : (m.winningSide === 2 ? '<span class="pill red">Resolved NO</span>' : '<span class="pill amber">Resolved</span>'))
+    : '<span class="pill green">Open</span>';
+  const liq = (q.poolUsd === null || q.poolUsd === undefined) ? "" : (q.poolUsd >= 100 ? '<span class="pill green">deep pool</span>' : (q.poolUsd >= 10 ? '<span class="pill amber">thin pool</span>' : '<span class="pill red">dust pool</span>'));
+  return `<div class="mkt">
+    <div class="q">${esc(m.name)}</div>
+    <div class="row">${state}<span class="pill blue">${pmCollLabel(m)}</span>${liq}</div>
+    <div class="bar"><div style="width:${pct}%"></div></div>
+    <div class="small">YES <b>${pmPct(q.price)}</b> · NO <b>${q.price === null || q.price === undefined ? "—" : pmPct(1 - q.price)}</b> · pool $${pmFmt(q.poolUsd)} · ${m.resolved ? "ended" : "ends in " + pmEndsIn(q.secsLeft)}</div>
+    <div class="row"><button data-pmtrade="${m.addr}">${m.resolved ? "View / claim" : "Trade"}</button>
+    <a href="${EXPLORER(m.addr)}" target="_blank" rel="noopener">Explorer ↗</a>${m.marketId ? ` · <a href="https://pm-amm-devnet.vercel.app/market/${m.marketId}" target="_blank" rel="noopener">Reference app ↗</a>` : ""}</div>
+  </div>`;
+}
+function renderPmMarkets() {
+  const open = pmMarkets.filter(m => !m.resolved), res = pmMarkets.filter(m => m.resolved);
+  $("pmMarketList").innerHTML = pmMarkets.length
+    ? (open.map(pmCard).join("") + (res.length ? '<div class="small" style="grid-column:1/-1">Resolved (claim winnings if you hold the winning side):</div>' + res.map(pmCard).join("") : ""))
+    : '<span class="small">No pm-AMM markets loaded yet — hit “↻ Refresh live data”.</span>';
+  $("pmCanonList").innerHTML = pmCanon.length
+    ? pmCanon.map(pmCard).join("")
+    : '<span class="small">Canonical mUSDC market list loads with the devnet RPC (top pools from the reference-app ecosystem).</span>';
+  document.querySelectorAll("[data-pmtrade]").forEach(b => b.onclick = () => {
+    pmSel = b.dataset.pmtrade;
+    document.getElementById("pmTradeBox").scrollIntoView();
+    pmRenderTrade(); if (wallet) pmRefreshBalances();
+  });
+  if (!pmSel && open.length) pmSel = open[0].addr;
+}
+function pmSelected() { return pmMarkets.concat(pmCanon).find(m => m.addr === pmSel) || null; }
+function pmGuardEval(m, amountUsd) {
+  const q = m.q || pmQuote(m);
+  const reasons = [], warns = [];
+  const maxTrade = parseFloat($("pmMaxTrade").value);
+  const amt = parseFloat(amountUsd);
+  if (m.resolved) reasons.push("market already resolved — trading closed, claim winnings instead");
+  if (!m.resolved && q.secsLeft <= 30) reasons.push("market ends in " + q.secsLeft + "s (30s safety buffer)");
+  if (q.price === null || q.price === undefined) reasons.push("price unavailable (pool state unreadable)");
+  else if (q.price < 0.02 || q.price > 0.98) reasons.push("YES price " + pmPct(q.price) + " outside tradable band [2%, 98%] — degenerate pool");
+  if (q.poolUsd === null || q.poolUsd === undefined || q.poolUsd < 10) reasons.push("pool value $" + pmFmt(q.poolUsd) + " below $10 liquidity floor");
+  if (!(amt > 0)) reasons.push("enter an amount above 0");
+  if (isFinite(maxTrade) && maxTrade > 0 && amt > maxTrade) reasons.push("amount $" + pmFmt(amt) + " exceeds your max-trade cap $" + pmFmt(maxTrade));
+  let est = null, impactBps = null;
+  if (amt > 0 && q.lEff > 0 && q.price !== null && q.price !== undefined) {
+    const amtMicro = amt * 1e6;
+    est = pmMode === "buy" ? pmEstBuy(m.reserveYes, m.reserveNo, q.lEff, amtMicro * 0.98, pmSide) : pmEstSell(m.reserveYes, m.reserveNo, q.lEff, amtMicro, pmSide);
+    impactBps = Math.abs((est.priceAfter ?? q.price) - q.price) * 10000;
+    if (impactBps > 800) reasons.push("price impact " + Math.round(impactBps) + " bps exceeds 800 bps cap — split the trade or pick a deeper pool");
+    else if (impactBps > 300) warns.push("price impact " + Math.round(impactBps) + " bps — sizeable for this pool");
+  }
+  if (wallet && pmBals && amt > 0) {
+    if (pmMode === "buy" && amt > pmBals.coll) reasons.push("insufficient collateral: you hold $" + pmFmt(pmBals.coll) + " of this market's collateral");
+    if (pmMode === "sell") { const bal = pmSide === "yes" ? pmBals.yes : pmBals.no; if (amt > bal) reasons.push("insufficient " + pmSide.toUpperCase() + " tokens: you hold " + pmFmt(bal, 4)); }
+    if (pmBals.sol < 0.005) warns.push("low devnet SOL for fees (" + pmFmt(pmBals.sol, 4) + " SOL) — airdrop first");
+  }
+  return { q, est, impactBps, reasons, warns, blocked: reasons.length > 0 };
+}
+function pmRenderTrade() {
+  const m = pmSelected();
+  const box = $("pmQuoteBox"), verdict = $("pmVerdict"), execBtn = $("pmExecBtn"), claimBtn = $("pmClaimBtn");
+  if (!m) { $("pmSelName").textContent = "Select a market above"; box.innerHTML = '<span class="small">Pick “Trade” on any market card.</span>'; verdict.innerHTML = ""; execBtn.disabled = true; claimBtn.style.display = "none"; return; }
+  $("pmSelName").textContent = m.name;
+  $("pmSelMeta").innerHTML = pmCollLabel(m) + " · YES " + pmPct(m.q.price) + " · pool $" + pmFmt(m.q.poolUsd) + " · " + (m.resolved ? "resolved" : "ends in " + pmEndsIn(m.q.secsLeft)) + ' · <a href="' + EXPLORER(m.addr) + '" target="_blank" rel="noopener">Explorer ↗</a>' + (m.snap ? ' · <span class="pill amber">snapshot</span>' : "");
+  $("pmSideYes").classList.toggle("sel", pmSide === "yes");
+  $("pmSideNo").classList.toggle("sel", pmSide === "no");
+  $("pmModeBuy").classList.toggle("sel", pmMode === "buy");
+  $("pmModeSell").classList.toggle("sel", pmMode === "sell");
+  $("pmAmtUnit").textContent = pmMode === "buy" ? "USDC in" : (pmSide.toUpperCase() + " tokens in");
+  const amt = parseFloat($("pmAmount").value);
+  const g = pmGuardEval(m, amt);
+  const feeNote = pmMode === "buy" ? "2% pm-AMM fee on input (1% DAO / 1% creator)" : "2% pm-AMM fee on output (1% DAO / 1% creator)";
+  if (g.est) {
+    const outUnit = pmMode === "buy" ? pmSide.toUpperCase() + " tokens" : "USDC";
+    const avg = pmMode === "buy" && g.est.output > 0 ? (amt / (g.est.output / 1e6)) : (pmMode === "sell" && amt > 0 ? (g.est.output / 1e6) / amt : null);
+    box.innerHTML = `<div class="grid">
+      <div class="stat"><span>Est. receive</span><b>${pmFmt(g.est.output / 1e6, 4)} ${outUnit}</b></div>
+      <div class="stat"><span>Price before → after</span><b>${pmPct(g.q.price)} → ${pmPct(g.est.priceAfter)}</b></div>
+      <div class="stat"><span>Price impact</span><b>${g.impactBps === null ? "—" : Math.round(g.impactBps) + " bps"}</b></div>
+      <div class="stat"><span>Avg price</span><b>${avg === null ? "—" : "$" + pmFmt(avg, 4)}</b></div>
+    </div><div class="small" style="margin-top:6px">${feeNote}. Quote uses live pool reserves after accrual; execution re-quotes and enforces your slippage floor on-chain.</div>`;
+  } else {
+    box.innerHTML = '<span class="small">Enter an amount to preview the quote (pool math runs locally — no transaction needed).</span>';
+  }
+  if (!wallet) {
+    verdict.innerHTML = '<div class="guard">👛 <b>No wallet connected</b> — quotes and guard checks above are live. Connect Phantom/Solflare (Devnet) or hit ⚡ Try instantly for a burner wallet to execute.</div>';
+    execBtn.disabled = true; execBtn.textContent = "Connect a wallet to trade";
+  } else if (g.blocked) {
+    verdict.innerHTML = '<div class="guard" style="border-color:#7f1d1d">⛔ <b>GUARD BLOCKED</b> — ' + g.reasons.map(esc).join("; ") + (g.warns.length ? "<br>⚠ " + g.warns.map(esc).join("; ") : "") + '</div>';
+    execBtn.disabled = true; execBtn.textContent = "Blocked by PerpGuard guard";
+  } else {
+    verdict.innerHTML = '<div class="guard">✅ <b>Guard: ALLOWED</b> — market open, price in band, liquidity above floor, impact within cap.' + (g.warns.length ? "<br>⚠ " + g.warns.map(esc).join("; ") : "") + (!pmLive ? "<br>⚠ Snapshot mode — execution re-reads live state first." : "") + '</div>';
+    execBtn.disabled = false; execBtn.textContent = (pmMode === "buy" ? "Buy " : "Sell ") + pmSide.toUpperCase() + " on pm-AMM";
+  }
+  const canClaim = m.resolved && wallet && pmBals && (pmBals.yes > 0 || pmBals.no > 0);
+  claimBtn.style.display = canClaim ? "" : "none";
+  if (canClaim) {
+    const winBal = m.winningSide === 1 ? pmBals.yes : pmBals.no;
+    claimBtn.textContent = "Claim winnings (~$" + pmFmt(winBal) + ")";
+  }
+  pmRenderBals();
+}
+function pmRenderBals() {
+  const el = $("pmBals");
+  if (!wallet) { el.innerHTML = '<span class="small">Balances appear after connecting a wallet.</span>'; return; }
+  if (!pmBals) { el.innerHTML = '<span class="small">Reading balances…</span>'; return; }
+  el.innerHTML = '<span class="small">Your balances: <b>' + pmFmt(pmBals.sol, 4) + ' SOL</b> · collateral <b>$' + pmFmt(pmBals.coll) + '</b> · YES <b>' + pmFmt(pmBals.yes, 4) + '</b> · NO <b>' + pmFmt(pmBals.no, 4) + '</b></span>';
+}
+async function pmTokenBal(mint, owner) {
+  try { const b = await conn().getTokenAccountBalance(pmAta(owner, mint)); return { ui: b.value.uiAmount || 0, raw: BigInt(b.value.amount) }; }
+  catch (e) { return { ui: 0, raw: 0n }; }
+}
+async function pmRefreshBalances() {
+  if (!wallet) { pmBals = null; pmRenderBals(); return; }
+  const m = pmSelected();
+  try {
+    const sol = (await conn().getBalance(wallet.publicKey)) / LAMPORTS;
+    if (!m || m.snap) { pmBals = { sol, coll: 0, yes: 0, no: 0 }; }
+    else {
+      const [c, y, n] = await Promise.all([pmTokenBal(m.collateral, wallet.publicKey), pmTokenBal(m.yesMint, wallet.publicKey), pmTokenBal(m.noMint, wallet.publicKey)]);
+      pmBals = { sol, coll: c.ui, yes: y.ui, no: n.ui, collRaw: c.raw, yesRaw: y.raw, noRaw: n.raw };
+    }
+  } catch (e) { pmBals = { sol: 0, coll: 0, yes: 0, no: 0 }; log("pm balances error: " + e.message); }
+  pmRenderTrade();
+}
+async function pmExec() {
+  const m0 = pmSelected();
+  if (!m0 || !wallet) return;
+  const execBtn = $("pmExecBtn"); execBtn.disabled = true; execBtn.textContent = "Working…";
+  try {
+    const mkt = new PublicKey(m0.addr);
+    // 1) accrue so quotes use current time-decayed reserves (permissionless)
+    try { await pmSend(new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1400000 }), pmAccrueIx(mkt)), "pm-accrue"); }
+    catch (e) { log("accrue skipped: " + e.message); }
+    // 2) fresh state + guard re-check
+    const info = await conn().getAccountInfo(mkt);
+    if (!info) throw new Error("market account not found");
+    const m = pmDecode(info.data); m.addr = m0.addr; m.q = pmQuote(m);
+    const idx = pmMarkets.findIndex(x => x.addr === m.addr); if (idx >= 0) pmMarkets[idx] = m;
+    const amt = parseFloat($("pmAmount").value);
+    const g = pmGuardEval(m, amt);
+    if (g.blocked) { pmRenderTrade(); throw new Error("guard blocked: " + g.reasons.join("; ")); }
+    const slipBps = parseInt($("pmSlippage").value);
+    const amtIn = Math.round(amt * 1e6);
+    const direction = pmMode === "buy" ? (pmSide === "yes" ? 0 : 1) : (pmSide === "yes" ? 2 : 3);
+    let minOut = Math.floor(g.est.output * (1 - slipBps / 10000));
+    const floor = Math.floor(g.est.output * 0.5);
+    const buildTx = mo => new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1400000 }),
+      pmCreateAtaIx(wallet.publicKey, wallet.publicKey, m.collateral), pmCreateAtaIx(wallet.publicKey, wallet.publicKey, m.yesMint),
+      pmCreateAtaIx(wallet.publicKey, wallet.publicKey, m.noMint), pmCreateAtaIx(wallet.publicKey, PM_DAO, m.collateral),
+      pmCreateAtaIx(wallet.publicKey, m.authority, m.collateral), pmSwapIx(wallet.publicKey, m, mkt, direction, amtIn, mo));
+    // 3) simulation-probed slippage floor (never below 50% of estimate)
+    let probes = 0;
+    while (true) {
+      const sim = await pmSim(buildTx(minOut)); probes++;
+      if (!sim.value.err) break;
+      const logs = (sim.value.logs || []).join(" ");
+      if (!logs.includes("SlippageExceeded") || minOut <= floor || probes > 8) throw new Error("simulation failed: " + JSON.stringify(sim.value.err) + " " + logs.slice(-200));
+      minOut = Math.max(Math.floor(minOut * 0.85), floor);
+    }
+    log("pm swap simulation OK (probes=" + probes + ", minOut=" + (minOut/1e6).toFixed(4) + ")");
+    // 4) send
+    const sig = await pmSend(buildTx(minOut), "pm-swap");
+    $("pmResult").innerHTML = '<div class="guard">✅ <b>Swap confirmed on the real pm-AMM.</b> ' + (pmMode === "buy" ? "Bought" : "Sold") + " " + pmSide.toUpperCase() + " · est. received " + pmFmt(g.est.output/1e6, 4) + ' · <a href="' + TXLINK(sig) + '" target="_blank" rel="noopener">view tx ↗</a></div>';
+    await loadPmMarkets(); await pmRefreshBalances(); await refreshBalance();
+  } catch (e) {
+    $("pmResult").innerHTML = '<div class="guard" style="border-color:#7f1d1d">⚠ <b>Swap not executed:</b> ' + esc(e.message) + '</div>';
+    log("pmExec error: " + e.message);
+  } finally { pmRenderTrade(); }
+}
+async function pmClaim() {
+  const m0 = pmSelected(); if (!m0 || !wallet) return;
+  try {
+    const mkt = new PublicKey(m0.addr);
+    const info = await conn().getAccountInfo(mkt); if (!info) throw new Error("market not found");
+    const m = pmDecode(info.data);
+    const buildTx = amt => new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1400000 }),
+      pmCreateAtaIx(wallet.publicKey, wallet.publicKey, m.collateral), pmCreateAtaIx(wallet.publicKey, wallet.publicKey, m.yesMint),
+      pmCreateAtaIx(wallet.publicKey, wallet.publicKey, m.noMint), pmClaimIx(wallet.publicKey, m, mkt, amt));
+    let sim = await pmSim(buildTx(1));
+    if (sim.value.err) {
+      const winRaw = m.winningSide === 1 ? (pmBals ? pmBals.yesRaw : 0n) : (pmBals ? pmBals.noRaw : 0n);
+      sim = await pmSim(buildTx(winRaw > 0n ? winRaw : 1));
+      if (sim.value.err) throw new Error("claim simulation failed: " + JSON.stringify(sim.value.err));
+      var amtUsed = winRaw > 0n ? winRaw : 1;
+    } else var amtUsed = 1;
+    const sig = await pmSend(buildTx(amtUsed), "pm-claim");
+    $("pmResult").innerHTML = '<div class="guard">✅ <b>Winnings claimed.</b> <a href="' + TXLINK(sig) + '" target="_blank" rel="noopener">view tx ↗</a></div>';
+    await loadPmMarkets(); await pmRefreshBalances(); await refreshBalance();
+  } catch (e) { $("pmResult").innerHTML = '<div class="guard" style="border-color:#7f1d1d">⚠ <b>Claim failed:</b> ' + esc(e.message) + '</div>'; log("pmClaim error: " + e.message); }
+}
+async function pmFaucet() {
+  const el = $("pmFaucetMsg");
+  if (!wallet) { el.textContent = "Connect a wallet (or ⚡ Try instantly) first — the faucet sends mUSDC to your wallet address."; return; }
+  el.textContent = "Requesting 1,000 canonical mUSDC from the pm-AMM faucet…";
+  try {
+    const r = await fetch("https://pm-amm-devnet.vercel.app/api/faucet", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ wallet: wallet.publicKey.toString() }) });
+    const t = await r.text();
+    if (r.ok) { el.innerHTML = "✅ Faucet sent mUSDC to your wallet. Pick a canonical mUSDC market below and trade."; log("faucet ok: " + t.slice(0, 160)); }
+    else { el.innerHTML = "⚠ Faucet unavailable right now (HTTP " + r.status + (t ? ": " + esc(t.slice(0, 120)) : "") + "). It has a daily cap — retry later, or trade PerpGuard test-USDC markets with a funded wallet."; log("faucet HTTP " + r.status + " " + t.slice(0, 160)); }
+  } catch (e) { el.textContent = "⚠ Faucet request failed (" + e.message + ") — network or faucet down. Retry in a few minutes."; }
+  await pmRefreshBalances();
+}
+$("pmSideYes").onclick = () => { pmSide = "yes"; pmRenderTrade(); };
+$("pmSideNo").onclick = () => { pmSide = "no"; pmRenderTrade(); };
+$("pmModeBuy").onclick = () => { pmMode = "buy"; pmRenderTrade(); };
+$("pmModeSell").onclick = () => { pmMode = "sell"; pmRenderTrade(); };
+$("pmAmount").oninput = pmRenderTrade;
+$("pmSlippage").onchange = pmRenderTrade;
+$("pmMaxTrade").onchange = pmRenderTrade;
+document.querySelectorAll("[data-pmamt]").forEach(b => b.onclick = () => { $("pmAmount").value = b.dataset.pmamt; pmRenderTrade(); });
+$("pmExecBtn").onclick = pmExec;
+$("pmClaimBtn").onclick = pmClaim;
+$("pmFaucetBtn").onclick = pmFaucet;
+$("pmBreakBtn").onclick = () => { $("pmAmount").value = "500"; pmMode = "buy"; pmRenderTrade(); document.getElementById("pmTradeBox").scrollIntoView(); log("guard demo: $500 test amount loaded — verdict shows the guard decision"); };
+$("pmRefreshBtn").onclick = () => { loadPmMarkets(); };
+$("pmCopyAddrBtn").onclick = async () => {
+  if (!wallet) { $("pmFaucetMsg").textContent = "No wallet yet — hit ⚡ Try instantly or Connect first."; return; }
+  try { await navigator.clipboard.writeText(wallet.publicKey.toString()); $("pmFaucetMsg").textContent = "Wallet address copied: " + wallet.publicKey.toString(); }
+  catch (e) { $("pmFaucetMsg").textContent = "Your wallet address: " + wallet.publicKey.toString(); }
+};

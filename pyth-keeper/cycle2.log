@@ -1,0 +1,14 @@
+payer A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED balance 0.5187161 SOL
+== Pyth guard census ==
+  SOL/USD: ok=True price=59.871158720000004 age=28 rejects=[]
+  BTC/USD: ok=False price=45898.33705321 age=171978 rejects=['G6 stale: age 171978s > 180s']
+  ETH/USD: ok=True price=1448.1377850000001 age=32 rejects=[]
+SOL spot $59.8296 -> strike $60.00
+feed Er6jDofrQyp15uGTixXPjJdNXjNDUdMUgZUb4kUVWUsv exists, skip init
+feed Er6jDofrQyp15uGTixXPjJdNXjNDUdMUgZUb4kUVWUsv
+Pyth SOL/USD $59.8296 age 14s conf 3.4bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8296 -> 59829612: sig=RgxoPfod8G1yhguisNTp6kgHxh68J2ddxehYf8bGo5soy6RVfFSvyxj8rgbhDnL7NnnR59adWSGu9wwVzb389hR -> ok
+burner J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3 balance 0.3 SOL
+  create_market id=1796739294 kind=0 'SOL above $60.00 in 4 min? (Pyth TWAP)': sig=26zzyohR8ZGsMz3osEiJNk92Aa27M1pjvrQRJ2eiesPDz6VeUhVKJHTaACMgaeLAKRsnY5FQvbAYCsLaEC9ZRbQD -> ok
+  create_market id=1796739295 kind=0 'SOL below $60.50 in 7 min? (Pyth TWAP)': sig=4WLRvHT4URPpWq9oPAHMHdjdcUxn22QpLwbGZECiQ7CwQugeKEuaHDdeUKjXarKN2ZVwTbHofofoTTGyV7EtjfZP -> ok
+  create_market id=1796739296 kind=1 'SOL perp-lite (Pyth TWAP)': sig=2QriaEtpwc4g5SrvHd4w86myNaAtCcfHPzNFbjebmitrH6rZspvPS4oYib8Wm8hhS9RqR4xxFrm4rRjMJ2xn3Nfs -> ok

@@ -1,0 +1,18 @@
+# Secrets — never commit key material
+.env
+*keypair*.json
+*-keypair.json
+custom-mint.json
+wallets/
+*.pem
+*.key
+
+# Keeper runtime state (regenerated; chain is the source of truth)
+keeper.jsonl
+keeper-status.json
+HALT
+
+# Build / deps
+target/
+node_modules/
+.anchor/

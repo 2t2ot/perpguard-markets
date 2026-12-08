@@ -1,0 +1,11 @@
+{
+  "market": "FFjR6KAz8DKB9wkMUxeN6VQBiAcyP5K6hZWinSKXcKfE",
+  "sig": "cCKk7F9A5kSGdxkFwiJZNQmcZeQh8HVACecbZPEfpayqaj7Q9iU2hnr5DGoWvuS1gzEvqGbVc4KiRqmZoq42Tj1",
+  "priceBefore": 0.5000000010004306,
+  "priceAfter": 0.5100710225329127,
+  "impactBps": 100.71021532482072,
+  "estOutMicro": 2106244.314059116,
+  "minOutMicro": 1937744,
+  "probes": 1,
+  "yesBalance": 1.941899
+}

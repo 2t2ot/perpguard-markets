@@ -1,0 +1,20 @@
+{"ts": "2026-12-08T17:19:10Z", "event": "PRINT_ACCEPTED", "market": null, "tx": null, "latency_ms": 5267, "result": "guards G1-G8 passed; pushing", "feed": "SOL/USD", "price": 59.05328817, "age_secs": 23, "conf_bps": 2.79}
+{"ts": "2026-12-08T17:19:19Z", "event": "TX_SENT", "market": null, "tx": "zazyeyCnRcUN7ZS9MVbQm3gsq6sMHExSG8WfP1vwaAdcK7kMUPm3Qs9cizTUTuYXoFMrRaTSRz3MJuiCCRu1vqx", "latency_ms": null, "result": "sent", "label": "push_price Pyth SOL/USD $59.0533 -> 59053288", "attempt": 0}
+{"ts": "2026-12-08T17:19:23Z", "event": "TX_CONFIRMED", "market": null, "tx": "zazyeyCnRcUN7ZS9MVbQm3gsq6sMHExSG8WfP1vwaAdcK7kMUPm3Qs9cizTUTuYXoFMrRaTSRz3MJuiCCRu1vqx", "latency_ms": 13097, "result": "ok", "label": "push_price Pyth SOL/USD $59.0533 -> 59053288"}
+  warm 0: ready=False (only 2 in-window prints)
+{"ts": "2026-12-08T17:19:53Z", "event": "PRINT_ACCEPTED", "market": null, "tx": null, "latency_ms": 3254, "result": "guards G1-G8 passed; pushing", "feed": "SOL/USD", "price": 59.14320437, "age_secs": 20, "conf_bps": 4.15}
+{"ts": "2026-12-08T17:19:59Z", "event": "TX_SENT", "market": null, "tx": "3Rxi6Ai2XyHsDUzqdMrUpsUkVGPinvQNfWg8JQrVeEbnnuBMJf4pp9MPPRnX9Q6u5Yzg3tisuB92d1rU6HsRDgBh", "latency_ms": null, "result": "sent", "label": "push_price Pyth SOL/USD $59.1432 -> 59143204", "attempt": 0}
+{"ts": "2026-12-08T17:20:12Z", "event": "TX_CONFIRMED", "market": null, "tx": "3Rxi6Ai2XyHsDUzqdMrUpsUkVGPinvQNfWg8JQrVeEbnnuBMJf4pp9MPPRnX9Q6u5Yzg3tisuB92d1rU6HsRDgBh", "latency_ms": 19386, "result": "ok", "label": "push_price Pyth SOL/USD $59.1432 -> 59143204"}
+  warm 1: ready=True (3 prints, span 257s)
+{"ts": "2026-12-08T17:21:17Z", "event": "FAULT_RAW_TX", "market": null, "tx": "4JpQv2T1SpbyS2eEEiRM6Skrj6xzK7DFfPr5zFspwX9efRhjy7mrM7thk4j6RCdNy8xmCRvb88tT5A2KtfrSftfe", "latency_ms": null, "result": "err", "label": "fault claim by wrong signer", "error": "{'InstructionError': [0, {'Custom': 2006}]}"}
+[PASS] c2 Claim by wrong signer rejected (bet PDA seeds bind bettor): res=err err={'InstructionError': [0, {'Custom': 2006}]}
+{"ts": "2026-12-08T17:21:24Z", "event": "TX_SENT", "market": null, "tx": "4M3EDDRa9YbSgKuZF4zGoDAkoawhSHCmMJR9ScXzhKdzVxLLqsXQ1fCfWxAvyw8acjHgemg4qEg73zG5EyVR6cNS", "latency_ms": null, "result": "sent", "label": "claim bet_id=179674975801 by A4mhVUUZ..", "attempt": 0}
+{"ts": "2026-12-08T17:21:28Z", "event": "TX_CONFIRMED", "market": null, "tx": "4M3EDDRa9YbSgKuZF4zGoDAkoawhSHCmMJR9ScXzhKdzVxLLqsXQ1fCfWxAvyw8acjHgemg4qEg73zG5EyVR6cNS", "latency_ms": 8583, "result": "ok", "label": "claim bet_id=179674975801 by A4mhVUUZ.."}
+{"ts": "2026-12-08T17:21:42Z", "event": "TX_SENT", "market": null, "tx": "2uV59RxEZqWym7yCDxkGGkt46noZ2BMwVM5rj6XKWojBt1TQdgqojQi1JjAm9y1pVZBSABrFz8d2sS1Awhpo9XUp", "latency_ms": null, "result": "sent", "label": "claim bet_id=179674975802 by J3abTtvD..", "attempt": 0}
+{"ts": "2026-12-08T17:21:45Z", "event": "TX_CONFIRMED", "market": null, "tx": "2uV59RxEZqWym7yCDxkGGkt46noZ2BMwVM5rj6XKWojBt1TQdgqojQi1JjAm9y1pVZBSABrFz8d2sS1Awhpo9XUp", "latency_ms": 8466, "result": "ok", "label": "claim bet_id=179674975802 by J3abTtvD.."}
+{"ts": "2026-12-08T17:21:57Z", "event": "FAULT_RAW_TX", "market": null, "tx": "31A78uXMXQqxi2Ww3evjGwecarf95WnNUnGJcEe5w7JZbK8KeiEW3MtC87oMQyU44rsfr6KjNhqifChaWiqqDVsj", "latency_ms": null, "result": "err", "label": "fault double claim", "error": "{'InstructionError': [0, {'Custom': 6014}]}"}
+[PASS] e Keeper SIGKILL mid-resolution -> restart: exactly one resolution, no double-pay: state kill=0 restart=1 recovery_from_chain=True outcome=YES twap=$59.1302 paid=60000000 pool=60000000 payouts_ok=True double_claim_code=6014
+[PASS] b RPC outage: exponential backoff, zero sends, clean recovery: backoffs=[0.94, 1.32, 2.26, 4.46, 8.16, 0.83, 1.41, 2.16, 4.36, 8.39] tx_events=0 outage=True recovery_skip=True
+[FAIL] g Kill switch stops sends; SIGTERM shuts down gracefully: kill_switch_ok=False sigterm_ok=True daemon_rc=0
+
+9/10 fault tests passed (merged)

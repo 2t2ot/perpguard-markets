@@ -1,0 +1,68 @@
+{
+  "generated_from": "guard-demo/evidence.json",
+  "program": "t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t",
+  "cluster": "devnet",
+  "honest_labels": "Attacker = our own devnet wallet/feed authority playing attacker. Spike print pushed raw via push_price (authority-gated), bypassing the keeper, to prove the on-chain TWAP layer alone neutralizes it. Keeper G8 verdict on the same print logged separately. Judge market GGwecNLE.. and its feed 20261208 untouched (isolated demo feeds 20261209/20261210).",
+  "proofs": [
+    {
+      "id": "spike",
+      "title": "Oracle spike attack blocked",
+      "attack_type": "Last-second +40% oracle spike to flip settlement",
+      "attempted_value_usd": 82.5973,
+      "fair_value_usd": 58.9981,
+      "strike_usd": 70.8,
+      "guard_fired": [
+        "G8 keeper spike rejection (40.25% deviation vs 5% limit) \u2014 layer 1, bypassed in this run",
+        "G11 on-chain TWAP settlement \u2014 layer 2"
+      ],
+      "settlement_usd": 60.957378,
+      "settlement_lift_pct": 3.32,
+      "outcome": "NO (unchanged)",
+      "single_print_counterfactual": "YES at $82.5973 \u2014 attacker would have won",
+      "attacker_result": "YES stake lost to NO side",
+      "honest_claim_sol": 0.099995,
+      "market_pda": "6oQt3ZR78g1xZF8pp8xbjesNAhfH844xzCdVsSKsZH3o",
+      "feed_pda": "4Aj7bQP1Xk1RspfhkYpkpyRT74MJLg1npnKempKanG7q",
+      "txs": {
+        "spike_print": "https://explorer.solana.com/tx/4c2Bs8UGGtTKbQys2puzckpkoCWhmwNgYyaLcZ4KoyZCWuTDcJ33Rn31VJcRQM9rJuUUJMt256jjzQBWbkmuUvHw?cluster=devnet",
+        "resolve": "https://explorer.solana.com/tx/3G6hjSVLJ2mdNnZwAJJCXHBEvKfbarkhrh1PHBtZzojcshV8s4xfFnZPnpevitovMAfpzoSA4xaR1SQ318cU3QrQ?cluster=devnet",
+        "honest_claim": "https://explorer.solana.com/tx/2g8ZEHX9Z1aLXBFbcoSYM7rBgDTkFBS89dohJghwc1yYY87e7ZcT6VbjK2hWJ2hwyQeXw4zRNp6KZcU7KX7kLMiB?cluster=devnet",
+        "create_market": "https://explorer.solana.com/tx/3GG9De31eUKUrKZoHUb1uZ3Lzw2U9hBEc8bmNpeYHSDGPQqxZCDb3sks7qG4gyRefETywVXD47xRcFX6TxRhMV43?cluster=devnet"
+      },
+      "attempt1_note": "Tight 1.15P strike $67.46: TWAP cut +40% to +15.3% ($67.6563) but crossed by $0.20 after early prints aged out \u2014 v2 denser prints + 1.20P + immediate crank fixed it."
+    },
+    {
+      "id": "whale_cap",
+      "title": "Whale bet blocked",
+      "attack_type": "Buy the outcome at the bell (oversized bet)",
+      "attempted_value_sol": 0.03,
+      "max_bet_sol": 0.02,
+      "guard_fired": [
+        "P2 absolute max bet \u2014 InvalidAmount 6011",
+        "P2 30% side-share cap \u2014 PositionCapExceeded 6012 (33.3% attempted)"
+      ],
+      "settlement": "n/a \u2014 bets reverted, pool unchanged",
+      "outcome": "Both whale bets blocked; within-cap 0.008 SOL bet (25.9%) succeeded",
+      "txs": {
+        "abs_cap_block": "https://explorer.solana.com/tx/3qFUBC2YaDr7XfnH3AwU5DkcJdsT4hxdQgid5kLJ8SfeYamvSqV2DNdeK7VaEX5JzK14LmMhuRbErxzogxibRq3Q?cluster=devnet",
+        "share_cap_block": "https://explorer.solana.com/tx/5eFc9hBSGsoXLRzyeyFyTuSmWgYA7CLqG7JZQtyrphWjf2CoXmaxq6qcT5R7xA2d4eT3tMPXjNjTcgYxAXQ6xBFd?cluster=devnet",
+        "within_cap_bet": "https://explorer.solana.com/tx/3d8Tn9xUsgAtkWo2uiYvVhCURYS9kAy21ZzQy5aMgtQrzJw8nTWGvApy7GkL6nZJavueEV1wrJVCTruTmRUsL5CA?cluster=devnet"
+      }
+    },
+    {
+      "id": "stale_block",
+      "title": "Stale/thin-history resolution blocked",
+      "attack_type": "Resolve a market on insufficient price history",
+      "attempted_value": "resolve_market with 2 prints in feed (needs \u22653 spanning \u226560s of 120s window)",
+      "guard_fired": [
+        "G9 TWAP sufficiency \u2014 InsufficientPriceHistory 6020",
+        "G6 keeper staleness (same run: Pyth BTC/USD age 178,544s rejected)"
+      ],
+      "settlement": "none \u2014 resolution reverted",
+      "outcome": "Market stayed open; no admin override in oracle mode",
+      "txs": {
+        "blocked_resolve": "https://explorer.solana.com/tx/2gdjyMz8vHevRPqNmh69b2pKMFGUH1p6TdCKZV2mZdf3tyE6qCGtarUcZJunw2gmdjbEF9LA7ZoEN7fRVv4Gaw6V?cluster=devnet"
+      }
+    }
+  ]
+}

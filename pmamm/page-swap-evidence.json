@@ -1,0 +1,9 @@
+{
+ "sig": "3sV1dGY8Xi7ksDUz844kdR43pdLShPruZejBcrK5Yc5Mkwe6uuoq72Wx2V4rW7dGTfgJALYsZwuuyhiSTNAY8RkA",
+ "market": "J1 AcoZWnnGFxb8kC2XQFMw4ndWiAYLxn9Dzk4JszQ8qYau",
+ "side": "yes",
+ "amountUsdc": 1,
+ "yesBalAfter": 2.22914,
+ "ts": "2026-12-08T15:56:03Z",
+ "via": "page-code-headless (pmExec in repo/app/index.html)"
+}

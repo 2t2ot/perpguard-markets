@@ -1,0 +1,13 @@
+payer A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED balance 0.82547655 SOL
+== Pyth guard census ==
+  SOL/USD: ok=True price=59.84434765 age=3 rejects=[]
+  BTC/USD: ok=False price=45898.33705321 age=171862 rejects=['G6 stale: age 171862s > 180s']
+  ETH/USD: ok=True price=1447.44312611 age=11 rejects=[]
+SOL spot $59.8811 -> strike $60.00
+  init_feed id=20261208: sig=4ArsGaYZg3aGqdhqAyQFoDxsjpcfPvNExFtryR9Y3YJagYP9A5sQHRbHbmXkEoJNmxgK9cojpNs2dmj9jCWhixaB -> ok
+feed Er6jDofrQyp15uGTixXPjJdNXjNDUdMUgZUb4kUVWUsv
+Pyth SOL/USD $59.8880 age 1s conf 1.7bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8880 -> 59887971: sig=2bbkSLSzZGGAb2bvftrsUCoZ2i1fsarzHN8TrmR7GL3vaRtnkp6Tka9KibT29TCQgvJ5dazagmTFBLyVVLUKNF1G -> ok
+created devnet burner J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3
+  fund burner 0.3 SOL: sig=28jiYRgof3KirrUB5nUVQcbsNFtdp2K77vFTTmUiUZW6TqMnnfW7vypDUfXxtmdE5CRPdbxp6CohogzMgpdxdr6u -> ok
+burner J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3 balance 0.3 SOL

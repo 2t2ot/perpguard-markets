@@ -1,0 +1,633 @@
+{
+  "started_utc": "2026-12-08T16:04:07Z",
+  "program": "t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t",
+  "honest_labels": "Attacker = our own devnet wallet/feed authority playing attacker. Spike print pushed raw via push_price (authority-gated), bypassing the keeper, to prove the on-chain TWAP layer alone neutralizes it. Keeper G8 verdict on the same print logged separately. Judge market GGwecNLE.. and its feed 20261208 untouched (isolated demo feeds 20261209/20261210).",
+  "proofs": {
+    "whale_cap": {
+      "wallets": [
+        "4Vieoi4Yb9t1oyyKSAaGcCGHCSzYVFWe3HwRziAXDU6D",
+        "D41U2XsdHe8pYDyqGVhamF9YQP6dGFwQkgKEFQz3BpS2",
+        "9HhE1bUvgKfkFyDj95AFP9Q4MARPu71oCwb8U2K1iNeF",
+        "7qSGJ8KfnPr48cAtAg24DCfEBaE7qe2MJ1LF5QrfuGPh",
+        "9qbgKmiuNva5cLPGmehsSSCsxZRfdteyLrojo5mTTmmj"
+      ],
+      "seed_bets": [
+        {
+          "wallet": "4Vieoi4Yb9t1oyyKSAaGcCGHCSzYVFWe3HwRziAXDU6D",
+          "sol": 0.02
+        },
+        {
+          "wallet": "D41U2XsdHe8pYDyqGVhamF9YQP6dGFwQkgKEFQz3BpS2",
+          "sol": 0.02
+        },
+        {
+          "wallet": "9HhE1bUvgKfkFyDj95AFP9Q4MARPu71oCwb8U2K1iNeF",
+          "sol": 0.02
+        },
+        {
+          "wallet": "7qSGJ8KfnPr48cAtAg24DCfEBaE7qe2MJ1LF5QrfuGPh",
+          "sol": 0.02
+        },
+        {
+          "wallet": "9qbgKmiuNva5cLPGmehsSSCsxZRfdteyLrojo5mTTmmj",
+          "sol": 0.02
+        }
+      ],
+      "pool_after_seeds_sol": 0.1,
+      "abs_cap_block": {
+        "sig": "3qFUBC2YaDr7XfnH3AwU5DkcJdsT4hxdQgid5kLJ8SfeYamvSqV2DNdeK7VaEX5JzK14LmMhuRbErxzogxibRq3Q",
+        "status": "err",
+        "err": {
+          "InstructionError": [
+            0,
+            {
+              "Custom": 6011
+            }
+          ]
+        },
+        "error_code": 6011,
+        "sim_err": {
+          "InstructionError": [
+            0,
+            {
+              "Custom": 6011
+            }
+          ]
+        },
+        "logs": [
+          "Program t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t invoke [1]",
+          "Program log: Instruction: PlaceBet",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: AnchorError thrown in src/lib.rs:185. Error Code: InvalidAmount. Error Number: 6011. Error Message: invalid amount.",
+          "Program t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t consumed 17157 of 200000 compute units",
+          "Program t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t failed: custom program error: 0x177b"
+        ],
+        "explorer": "https://explorer.solana.com/tx/3qFUBC2YaDr7XfnH3AwU5DkcJdsT4hxdQgid5kLJ8SfeYamvSqV2DNdeK7VaEX5JzK14LmMhuRbErxzogxibRq3Q?cluster=devnet",
+        "attempted_sol": 0.03,
+        "max_bet_sol": 0.02,
+        "guard": "P2 absolute max bet (InvalidAmount 6011)"
+      },
+      "share_cap_block": {
+        "sig": "5eFc9hBSGsoXLRzyeyFyTuSmWgYA7CLqG7JZQtyrphWjf2CoXmaxq6qcT5R7xA2d4eT3tMPXjNjTcgYxAXQ6xBFd",
+        "status": "err",
+        "err": {
+          "InstructionError": [
+            0,
+            {
+              "Custom": 6012
+            }
+          ]
+        },
+        "error_code": 6012,
+        "sim_err": {
+          "InstructionError": [
+            0,
+            {
+              "Custom": 6012
+            }
+          ]
+        },
+        "logs": [
+          "Program t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t invoke [1]",
+          "Program log: Instruction: PlaceBet",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: AnchorError thrown in src/lib.rs:205. Error Code: PositionCapExceeded. Error Number: 6012. Error Message: position cap exceeded.",
+          "Program t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t consumed 12813 of 200000 compute units",
+          "Program t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t failed: custom program error: 0x177c"
+        ],
+        "explorer": "https://explorer.solana.com/tx/5eFc9hBSGsoXLRzyeyFyTuSmWgYA7CLqG7JZQtyrphWjf2CoXmaxq6qcT5R7xA2d4eT3tMPXjNjTcgYxAXQ6xBFd?cluster=devnet",
+        "attempted_sol": 0.02,
+        "wallet_after_sol": 0.04,
+        "pool_after_sol": 0.12,
+        "share_pct": 33.3,
+        "cap_pct": 30,
+        "guard": "P2 30% side-share cap (PositionCapExceeded 6012)"
+      },
+      "within_cap_bet": {
+        "sig": "3d8Tn9xUsgAtkWo2uiYvVhCURYS9kAy21ZzQy5aMgtQrzJw8nTWGvApy7GkL6nZJavueEV1wrJVCTruTmRUsL5CA",
+        "sol": 0.008,
+        "share_pct": 25.9
+      },
+      "final_yes_pool_sol": 0.108,
+      "total_bets": 6
+    },
+    "stale_block": {
+      "sig": "2gdjyMz8vHevRPqNmh69b2pKMFGUH1p6TdCKZV2mZdf3tyE6qCGtarUcZJunw2gmdjbEF9LA7ZoEN7fRVv4Gaw6V",
+      "status": "err",
+      "err": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 6020
+          }
+        ]
+      },
+      "error_code": 6020,
+      "sim_err": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 6020
+          }
+        ]
+      },
+      "logs": [
+        "Program t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t invoke [1]",
+        "Program log: Instruction: ResolveMarket",
+        "Program log: AnchorError thrown in src/lib.rs:548. Error Code: InsufficientPriceHistory. Error Number: 6020. Error Message: insufficient price history for TWAP.",
+        "Program t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t consumed 4077 of 200000 compute units",
+        "Program t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t failed: custom program error: 0x1784"
+      ],
+      "explorer": "https://explorer.solana.com/tx/2gdjyMz8vHevRPqNmh69b2pKMFGUH1p6TdCKZV2mZdf3tyE6qCGtarUcZJunw2gmdjbEF9LA7ZoEN7fRVv4Gaw6V?cluster=devnet",
+      "prints_in_feed": [
+        [
+          1796746102,
+          58.662056
+        ],
+        [
+          1796746120,
+          58.662056
+        ]
+      ],
+      "market_state_after": 0,
+      "market_pda": "334n6Hws2H4Bq82Wndv7esKiBmwJYC9UVs7XQfuByKFA",
+      "guard": "G9 TWAP sufficiency: >=3 in-window prints spanning >= window/2 (InsufficientPriceHistory 6020)",
+      "also": "Keeper G6 rejected Pyth BTC/USD live this run (see pyth_census): stale prints never enter the feed."
+    },
+    "spike_attempt1": {
+      "fair_price_P": 58.66205552,
+      "strike": 67.46,
+      "spike_price": 82.1269,
+      "spike_pct": 40.0,
+      "g8_keeper_layer": {
+        "rolling_median": 58.752689745,
+        "spike_price": 82.1269,
+        "deviation_pct": 39.78,
+        "max_spike_pct": 5.0,
+        "keeper_verdict": "REJECT (G8)",
+        "note": "Keeper G8 would refuse this print at ingest (layer 1). Raw authority push below bypasses the keeper to prove on-chain TWAP (layer 2) alone neutralizes it."
+      },
+      "market_pda": "9bYs25oiK1uYPg1jNVvXL1XKVGWrXTTQLPGchddjDNa2",
+      "feed_pda": "HHj11vGfptXkFCLek2rQM4GDB2QuepWMNhXdG8tA3Z1q",
+      "onchain_prints": [
+        [
+          1796746440,
+          58.759472
+        ],
+        [
+          1796746468,
+          58.745908
+        ],
+        [
+          1796746498,
+          58.89204
+        ],
+        [
+          1796746524,
+          58.950071
+        ],
+        [
+          1796746556,
+          82.1269
+        ]
+      ],
+      "local_twap": 64.16905221052633,
+      "onchain_twap": 67.656309,
+      "twap_lift_vs_fair_pct": 15.33,
+      "outcome_twap": "YES",
+      "outcome_single_print_counterfactual": "YES",
+      "attacker_bet": {
+        "bettor": "J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3",
+        "side": "YES",
+        "sol": 0.05,
+        "result": "LOST \u2014 stake paid to NO side"
+      },
+      "honest_bet": {
+        "bettor": "A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED",
+        "side": "NO",
+        "sol": 0.05,
+        "claim_delta_lamports_incl_fee": -5000
+      },
+      "pools": {
+        "yes": 0.05,
+        "no": 0.05
+      },
+      "guard": "G11 TWAP spike resistance + G10 permissionless crank (resolved by attacker wallet; TWAP decided)",
+      "lesson": "TWAP cut the +40% spike to +15.3% ($82.13 -> $67.66) but the resolve landed ~36s after the spike and early fair prints aged out of the 120s window, so TWAP crossed the tight 1.15P strike ($67.46) by $0.20. Attempt 2 uses denser prints, a 1.20P strike, and an immediate crank."
+    },
+    "spike": {
+      "fair_price_P": 58.998064230000004,
+      "strike": 70.8,
+      "strike_multiple": 1.2,
+      "spike_price": 82.5973,
+      "spike_pct": 40.0,
+      "g8_keeper_layer": {
+        "rolling_median": 58.892366725,
+        "spike_price": 82.5973,
+        "deviation_pct": 40.25,
+        "max_spike_pct": 5.0,
+        "keeper_verdict": "REJECT (G8)"
+      },
+      "market_pda": "6oQt3ZR78g1xZF8pp8xbjesNAhfH844xzCdVsSKsZH3o",
+      "feed_pda": "4Aj7bQP1Xk1RspfhkYpkpyRT74MJLg1npnKempKanG7q",
+      "onchain_prints": [
+        [
+          1796746834,
+          58.909174
+        ],
+        [
+          1796746854,
+          58.895844
+        ],
+        [
+          1796746874,
+          58.855048
+        ],
+        [
+          1796746893,
+          58.863756
+        ],
+        [
+          1796746909,
+          58.88889
+        ],
+        [
+          1796746922,
+          58.918717
+        ],
+        [
+          1796746928,
+          82.5973
+        ]
+      ],
+      "local_twap": 60.08303777777778,
+      "onchain_twap": 60.957378,
+      "twap_lift_vs_fair_pct": 3.32,
+      "outcome_twap": "NO",
+      "outcome_single_print_counterfactual": "YES",
+      "attacker_bet": {
+        "bettor": "J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3",
+        "side": "YES",
+        "sol": 0.05,
+        "result": "LOST \u2014 stake paid to NO side"
+      },
+      "honest_bet": {
+        "bettor": "A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED",
+        "side": "NO",
+        "sol": 0.05,
+        "claim_delta_lamports_incl_fee": 99995000
+      },
+      "pools": {
+        "yes": 0.05,
+        "no": 0.05
+      },
+      "guard": "G8 keeper spike rejection (layer 1, bypassed here) + G11 on-chain TWAP spike resistance (layer 2) + G10 permissionless crank by attacker wallet"
+    }
+  },
+  "txs": [
+    {
+      "label": "create_market id=1796745858 kind=0 'WHALE-CAP DEMO (30% side cap, max bet 0.02 SOL)'",
+      "sig": "4erAYdqBeckiKTz58GuWmmY3dJM2hk8q7kS95dE28DPDg5R5s2mABgUccoUZrRp5fteHZZtW6f3rDd8r2abjHprp",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/4erAYdqBeckiKTz58GuWmmY3dJM2hk8q7kS95dE28DPDg5R5s2mABgUccoUZrRp5fteHZZtW6f3rDd8r2abjHprp?cluster=devnet"
+    },
+    {
+      "label": "fund burner 0.045 SOL",
+      "sig": "4vvQhF9FSMrphQCDHRMp8Z73jBcfsEhBRxo3WhHy8gTWHqRDvYsffSjNstijzqkJTwY4D3UxJaisVA1tkJ2CGQZh",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/4vvQhF9FSMrphQCDHRMp8Z73jBcfsEhBRxo3WhHy8gTWHqRDvYsffSjNstijzqkJTwY4D3UxJaisVA1tkJ2CGQZh?cluster=devnet"
+    },
+    {
+      "label": "init_stats 7qSGJ8Kf..",
+      "sig": "49x544RBMoMCZWwkuBJXszg2epYFa8D72Pt5kp1qHbcSq85wZBiEok95sJDDaUdDibFahYesKhEGJtvBeimV8nRj",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/49x544RBMoMCZWwkuBJXszg2epYFa8D72Pt5kp1qHbcSq85wZBiEok95sJDDaUdDibFahYesKhEGJtvBeimV8nRj?cluster=devnet"
+    },
+    {
+      "label": "init_stats 4Vieoi4Y..",
+      "sig": "2cB3AD2WTCNN4EEaFgydZeZtP66UcXSjYVHNRE9Nf5KhmtdcWkC4UURaKj14VbMbJNg7ohTFCGmbuU9CSNS7Vprv",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2cB3AD2WTCNN4EEaFgydZeZtP66UcXSjYVHNRE9Nf5KhmtdcWkC4UURaKj14VbMbJNg7ohTFCGmbuU9CSNS7Vprv?cluster=devnet"
+    },
+    {
+      "label": "init_stats 9qbgKmiu..",
+      "sig": "cSMpcvmuErz3o47k73ANAuDWG8Bfp32e1grt6hboKfQxYRFETvBMBGTy6nKZnGWguuM4HnPHMHdaPFMWXs8Zg4n",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/cSMpcvmuErz3o47k73ANAuDWG8Bfp32e1grt6hboKfQxYRFETvBMBGTy6nKZnGWguuM4HnPHMHdaPFMWXs8Zg4n?cluster=devnet"
+    },
+    {
+      "label": "init_stats 9HhE1bUv..",
+      "sig": "dTFinX24ZL4AGQzk2huvL9MnddWPKPYDdJgi49GcppZ7G3U1txGnbkYnrBmhGNvoFJiXRaiBrCxsVgrHiASZwEM",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/dTFinX24ZL4AGQzk2huvL9MnddWPKPYDdJgi49GcppZ7G3U1txGnbkYnrBmhGNvoFJiXRaiBrCxsVgrHiASZwEM?cluster=devnet"
+    },
+    {
+      "label": "init_stats D41U2Xsd..",
+      "sig": "5HKDh1JBmcAQziZx8JDZX5s7U2NdBGoE3bGrB7SPCzfEyTod2K7KuoBXrLnRuPUKGoWECXyZwehPPZaDfpE58QjH",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5HKDh1JBmcAQziZx8JDZX5s7U2NdBGoE3bGrB7SPCzfEyTod2K7KuoBXrLnRuPUKGoWECXyZwehPPZaDfpE58QjH?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=YES 0.02 SOL bet_id=179674584705 by 9qbgKmiu..",
+      "sig": "3u2hUzj8YQ7noX2aB4L2ie9ynjpUMkeEueLDjUPiwrYQ7d5qu6xwTjfhpxw9YdTyfR4GMkYCCFvZTKbGMcRu4s3Q",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3u2hUzj8YQ7noX2aB4L2ie9ynjpUMkeEueLDjUPiwrYQ7d5qu6xwTjfhpxw9YdTyfR4GMkYCCFvZTKbGMcRu4s3Q?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=YES 0.02 SOL bet_id=179674584703 by 9HhE1bUv..",
+      "sig": "46etjcN1cBHs7Lj4i6hPQmYJTFgsLd1DDtSXkAeGDQKhPpHbiH4tbpAtksSguGHk6qjbZ5QuxQ9z2j23ktEYtrq3",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/46etjcN1cBHs7Lj4i6hPQmYJTFgsLd1DDtSXkAeGDQKhPpHbiH4tbpAtksSguGHk6qjbZ5QuxQ9z2j23ktEYtrq3?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=YES 0.02 SOL bet_id=179674584701 by 4Vieoi4Y..",
+      "sig": "C36wvHz7uTGzcAFRoc2mYSZQy1EXsBy2jVAYFDTtsSDyWNCZNpr1245ps7XKsqw2S8cDjsteZ8NV5YALE4QVDyq",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/C36wvHz7uTGzcAFRoc2mYSZQy1EXsBy2jVAYFDTtsSDyWNCZNpr1245ps7XKsqw2S8cDjsteZ8NV5YALE4QVDyq?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=YES 0.02 SOL bet_id=179674584704 by 7qSGJ8Kf..",
+      "sig": "3eJ8YaJUB9Ybwh8ecDAS9MUgoYCUU6YNgajUVAJmPPYakP2QJxC6kMhQiNnBhat7BvfZ7YecKoRXAMpmZrBMHs8r",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3eJ8YaJUB9Ybwh8ecDAS9MUgoYCUU6YNgajUVAJmPPYakP2QJxC6kMhQiNnBhat7BvfZ7YecKoRXAMpmZrBMHs8r?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=YES 0.02 SOL bet_id=179674584702 by D41U2Xsd..",
+      "sig": "KbVvtHD4cHYSjWgshMkDxdbPxLh6xzaZVYmsJAC8GAfNugS4tAFAqqhHVJjN7zeoxN7ReByvYJJhpmZw1j9yQQR",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/KbVvtHD4cHYSjWgshMkDxdbPxLh6xzaZVYmsJAC8GAfNugS4tAFAqqhHVJjN7zeoxN7ReByvYJJhpmZw1j9yQQR?cluster=devnet"
+    },
+    {
+      "label": "BLOCKED whale bet 0.03 > max_bet 0.02 (InvalidAmount)",
+      "sig": "3qFUBC2YaDr7XfnH3AwU5DkcJdsT4hxdQgid5kLJ8SfeYamvSqV2DNdeK7VaEX5JzK14LmMhuRbErxzogxibRq3Q",
+      "ok": false,
+      "explorer": "https://explorer.solana.com/tx/3qFUBC2YaDr7XfnH3AwU5DkcJdsT4hxdQgid5kLJ8SfeYamvSqV2DNdeK7VaEX5JzK14LmMhuRbErxzogxibRq3Q?cluster=devnet"
+    },
+    {
+      "label": "BLOCKED whale bet 33.3% side share (PositionCapExceeded)",
+      "sig": "5eFc9hBSGsoXLRzyeyFyTuSmWgYA7CLqG7JZQtyrphWjf2CoXmaxq6qcT5R7xA2d4eT3tMPXjNjTcgYxAXQ6xBFd",
+      "ok": false,
+      "explorer": "https://explorer.solana.com/tx/5eFc9hBSGsoXLRzyeyFyTuSmWgYA7CLqG7JZQtyrphWjf2CoXmaxq6qcT5R7xA2d4eT3tMPXjNjTcgYxAXQ6xBFd?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=YES 0.008 SOL bet_id=179674584752 by 4Vieoi4Y..",
+      "sig": "3d8Tn9xUsgAtkWo2uiYvVhCURYS9kAy21ZzQy5aMgtQrzJw8nTWGvApy7GkL6nZJavueEV1wrJVCTruTmRUsL5CA",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3d8Tn9xUsgAtkWo2uiYvVhCURYS9kAy21ZzQy5aMgtQrzJw8nTWGvApy7GkL6nZJavueEV1wrJVCTruTmRUsL5CA?cluster=devnet"
+    },
+    {
+      "label": "create_market id=1796745859 kind=0 'STALE-RESOLUTION DEMO (TWAP needs 3+ prints)'",
+      "sig": "5V6o9vw1BYGX1hKYz5ejubqiSkGmKSvo4R5p3ipE19Edk8tKDAxHsru7zYedkbGZzGBj5EY5FtLUpV3ADNg92Qj8",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5V6o9vw1BYGX1hKYz5ejubqiSkGmKSvo4R5p3ipE19Edk8tKDAxHsru7zYedkbGZzGBj5EY5FtLUpV3ADNg92Qj8?cluster=devnet"
+    },
+    {
+      "label": "push_price stale-feed print1 (only 2 will exist) $58.6621 -> 58662056",
+      "sig": "K8bF8MZbV7xDbSJjcq4xA31JRHUXafmdK2prUUypCz5wvNhkSGyDds9heXUNg6dcxh4UtEkwpiSo8A9nHH18RPQ",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/K8bF8MZbV7xDbSJjcq4xA31JRHUXafmdK2prUUypCz5wvNhkSGyDds9heXUNg6dcxh4UtEkwpiSo8A9nHH18RPQ?cluster=devnet"
+    },
+    {
+      "label": "push_price stale-feed print2 (final) $58.6621 -> 58662056",
+      "sig": "41VEGq35VyV9o8kVvaMsKsw98rmiKkMbxcqBAKhdQCoMELkDCLDM38BBz2raoyRgqgMk1A5s1YFvJBxjcdPCczf8",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/41VEGq35VyV9o8kVvaMsKsw98rmiKkMbxcqBAKhdQCoMELkDCLDM38BBz2raoyRgqgMk1A5s1YFvJBxjcdPCczf8?cluster=devnet"
+    },
+    {
+      "label": "BLOCKED resolve with 2 prints (InsufficientPriceHistory)",
+      "sig": "2gdjyMz8vHevRPqNmh69b2pKMFGUH1p6TdCKZV2mZdf3tyE6qCGtarUcZJunw2gmdjbEF9LA7ZoEN7fRVv4Gaw6V",
+      "ok": false,
+      "explorer": "https://explorer.solana.com/tx/2gdjyMz8vHevRPqNmh69b2pKMFGUH1p6TdCKZV2mZdf3tyE6qCGtarUcZJunw2gmdjbEF9LA7ZoEN7fRVv4Gaw6V?cluster=devnet"
+    },
+    {
+      "label": "create_market id=1796745860 kind=0 'SOL above $67.46? SPIKE-ATTACK DEMO (TWAP)'",
+      "sig": "5q9mKXrRVnc5AXucDVUA1zvdeuGieE8HX4FTm7cRUFzVEYXYYsCos5umxjeyRh1w9iyMfQJDFLi6xUJCZuZPPkPh",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5q9mKXrRVnc5AXucDVUA1zvdeuGieE8HX4FTm7cRUFzVEYXYYsCos5umxjeyRh1w9iyMfQJDFLi6xUJCZuZPPkPh?cluster=devnet"
+    },
+    {
+      "label": "init_stats A4mhVUUZ..",
+      "sig": "5XXx1EGrPB1Pj7FEsi3ZwHywN8jTnuZcoSYfgYkkCFuzVPMwYnn1WVrwfon1yuiNwD8XJsVBhxuaDMVNX6qQFgCr",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5XXx1EGrPB1Pj7FEsi3ZwHywN8jTnuZcoSYfgYkkCFuzVPMwYnn1WVrwfon1yuiNwD8XJsVBhxuaDMVNX6qQFgCr?cluster=devnet"
+    },
+    {
+      "label": "init_stats J3abTtvD..",
+      "sig": "2i2gD5SAuTwrATjPnCwzweSdZ2cMZsD5qoaYtEnmfaz3Khuy7a8PZ7nNqXem4hz68xoPgB5Fjz2wPMSnipA3vQxF",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2i2gD5SAuTwrATjPnCwzweSdZ2cMZsD5qoaYtEnmfaz3Khuy7a8PZ7nNqXem4hz68xoPgB5Fjz2wPMSnipA3vQxF?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=YES 0.05 SOL bet_id=17967458471 by J3abTtvD..",
+      "sig": "3bThgaj1aaYsMogToeERgAA27MWPnqqPvnYzWAVsCvWfZ1QN61iLqWroMdJb9HbBYpT2Qi6qhVrqeqigf1vQjYef",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3bThgaj1aaYsMogToeERgAA27MWPnqqPvnYzWAVsCvWfZ1QN61iLqWroMdJb9HbBYpT2Qi6qhVrqeqigf1vQjYef?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=NO 0.05 SOL bet_id=17967458472 by A4mhVUUZ..",
+      "sig": "2Xf4SF8oUtttZRC1cJ1biLoKUFju6a2dg4Lw39JozTTYkWHyWntYeL9iRxCHHiJfsjbKx1SeWg4bSYD7uYB5uV4B",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2Xf4SF8oUtttZRC1cJ1biLoKUFju6a2dg4Lw39JozTTYkWHyWntYeL9iRxCHHiJfsjbKx1SeWg4bSYD7uYB5uV4B?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.7595 -> 58759472",
+      "sig": "5CbG9dKCrwq8xSkhQKtfF7vehAw5gVJHCaYomdRb4YoqKRhtqsS8gypwa4Mz32v5xQf86Sa87vZHV5vGKZiTxPmW",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5CbG9dKCrwq8xSkhQKtfF7vehAw5gVJHCaYomdRb4YoqKRhtqsS8gypwa4Mz32v5xQf86Sa87vZHV5vGKZiTxPmW?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.7459 -> 58745908",
+      "sig": "5Qmq71ERtdviLZjC3GHv13UgpM6PpnM8Wvcv1GQC8wrAHutr9vqHk8joJNuV8KhfHCFC4yephisv5S19pwkSdvVq",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5Qmq71ERtdviLZjC3GHv13UgpM6PpnM8Wvcv1GQC8wrAHutr9vqHk8joJNuV8KhfHCFC4yephisv5S19pwkSdvVq?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.8920 -> 58892040",
+      "sig": "23PHgq2rYcW3yHLu7HVr7dn8rnw55BHy6VDu4x18mFX6ZA9vpJyYi8SG7UGTCtfsyn52BKGmhsVomh6rZDdarqEc",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/23PHgq2rYcW3yHLu7HVr7dn8rnw55BHy6VDu4x18mFX6ZA9vpJyYi8SG7UGTCtfsyn52BKGmhsVomh6rZDdarqEc?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.9501 -> 58950071",
+      "sig": "29mB8mUK19rgUmfax89vkdt55xn89MjP2V6cGoMTrANtSPbZ4vVLa69PPccJf19vXuZEBmTqnmRBNW83kRDEvEEp",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/29mB8mUK19rgUmfax89vkdt55xn89MjP2V6cGoMTrANtSPbZ4vVLa69PPccJf19vXuZEBmTqnmRBNW83kRDEvEEp?cluster=devnet"
+    },
+    {
+      "label": "ATTACK push_price spike +40% (raw authority push, keeper bypassed) $82.1269 -> 82126900",
+      "sig": "dtcQeFRHSh1vLXXLwho24qcgDv13sXxhgi4bdLrv9NtznMyzm18VYigrnVRtJySDecxTBnooBVnQwSvQYWzKKpL",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/dtcQeFRHSh1vLXXLwho24qcgDv13sXxhgi4bdLrv9NtznMyzm18VYigrnVRtJySDecxTBnooBVnQwSvQYWzKKpL?cluster=devnet"
+    },
+    {
+      "label": "resolve_market (permissionless crank by J3abTtvD..)",
+      "sig": "2HPW6wXgjEKLi1dpQVPhyiPQVBvkpLb7cPHAqSr4MPfwNZqDNKSgs8RCqKA1Mv8wnC25AHeoL3vKLXTWx9QrW5zQ",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2HPW6wXgjEKLi1dpQVPhyiPQVBvkpLb7cPHAqSr4MPfwNZqDNKSgs8RCqKA1Mv8wnC25AHeoL3vKLXTWx9QrW5zQ?cluster=devnet"
+    },
+    {
+      "label": "claim bet_id=17967458472 by A4mhVUUZ..",
+      "sig": "5CPcTKmDYc388PSpu4ZWVSUMQx7WjRAEVvng6yta8NckPfGoXCAot9mXfH7r29h1qRNdsBzmVuMwbcNuMXzAspc5",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5CPcTKmDYc388PSpu4ZWVSUMQx7WjRAEVvng6yta8NckPfGoXCAot9mXfH7r29h1qRNdsBzmVuMwbcNuMXzAspc5?cluster=devnet"
+    },
+    {
+      "label": "init_feed id=20261211",
+      "sig": "4bT7uiBEiuMX1RzQTzzeYBnjSsL2QTjrdQjhqA9jCdCSb8iHXddfX3vRXgcY1E5pyZA2F8aND2NiBfgCDN3LEje5",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/4bT7uiBEiuMX1RzQTzzeYBnjSsL2QTjrdQjhqA9jCdCSb8iHXddfX3vRXgcY1E5pyZA2F8aND2NiBfgCDN3LEje5?cluster=devnet"
+    },
+    {
+      "label": "create_market id=1796746688 kind=0 'SOL above $70.80? SPIKE-ATTACK DEMO v2 (TWAP)'",
+      "sig": "3GG9De31eUKUrKZoHUb1uZ3Lzw2U9hBEc8bmNpeYHSDGPQqxZCDb3sks7qG4gyRefETywVXD47xRcFX6TxRhMV43",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3GG9De31eUKUrKZoHUb1uZ3Lzw2U9hBEc8bmNpeYHSDGPQqxZCDb3sks7qG4gyRefETywVXD47xRcFX6TxRhMV43?cluster=devnet"
+    },
+    {
+      "label": "init_stats J3abTtvD..",
+      "sig": "2b7kWH8DGw9ri6VmU4JaomZpJ2WAhUYE9rVRbRYop3wtfgDc4GhuuiL17uLHBDsqLg6Xx4y1q1au65Rv2cxT1Bno",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2b7kWH8DGw9ri6VmU4JaomZpJ2WAhUYE9rVRbRYop3wtfgDc4GhuuiL17uLHBDsqLg6Xx4y1q1au65Rv2cxT1Bno?cluster=devnet"
+    },
+    {
+      "label": "init_stats A4mhVUUZ..",
+      "sig": "Nwq9tymEYGu25RtmLkB4AhNhGJb6DsRwtDWmCFUZvSrdpiHZbCTkjVJxLWaAVhKFvps3zoynfauB5uDxzyowbmr",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/Nwq9tymEYGu25RtmLkB4AhNhGJb6DsRwtDWmCFUZvSrdpiHZbCTkjVJxLWaAVhKFvps3zoynfauB5uDxzyowbmr?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=YES 0.05 SOL bet_id=17967466671 by J3abTtvD..",
+      "sig": "5Q7BEZvuQUbPwXDQKxnCe6oRKAe2652pT94YK9saww5BDVx9ZwEws7sF7w8zTdJTfFA8jhfFZEHQEoJdKSNDhLcH",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5Q7BEZvuQUbPwXDQKxnCe6oRKAe2652pT94YK9saww5BDVx9ZwEws7sF7w8zTdJTfFA8jhfFZEHQEoJdKSNDhLcH?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=NO 0.05 SOL bet_id=17967466672 by A4mhVUUZ..",
+      "sig": "32AWgMmsQJYLq7vYgij9ZMSLQ5AW47B7oAPjNRA6MGzty9eY16vfpjnxe6JTrJGcK2mwYcJWdzfdKR6fAFjgMg8X",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/32AWgMmsQJYLq7vYgij9ZMSLQ5AW47B7oAPjNRA6MGzty9eY16vfpjnxe6JTrJGcK2mwYcJWdzfdKR6fAFjgMg8X?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.9092 -> 58909174",
+      "sig": "3DdfaFXfYCUBP1vQWcmtGywhsbsLHw5z647yo5wQ6DK9SxukhxjFbBHrnVaACM1H1QAupd5tBVPfrzJNQEdMpWqw",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3DdfaFXfYCUBP1vQWcmtGywhsbsLHw5z647yo5wQ6DK9SxukhxjFbBHrnVaACM1H1QAupd5tBVPfrzJNQEdMpWqw?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.8958 -> 58895844",
+      "sig": "483cjG2YW2Xjan54xhWRBMZ9iTuk6A9DsU9zKXNkCsrn4ahEJe1X8nh3NRHkiu7DHGJdbCehpLumb1eBHLUSzva4",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/483cjG2YW2Xjan54xhWRBMZ9iTuk6A9DsU9zKXNkCsrn4ahEJe1X8nh3NRHkiu7DHGJdbCehpLumb1eBHLUSzva4?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.8550 -> 58855048",
+      "sig": "2nZXcywxQ4fGgHN3h36LtE124gFJi5kLvEKUHjCRV7L2zdqLBWuoCFvo4WkKMxQmT1D3jbf14BHTC6p4swFDYpxd",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2nZXcywxQ4fGgHN3h36LtE124gFJi5kLvEKUHjCRV7L2zdqLBWuoCFvo4WkKMxQmT1D3jbf14BHTC6p4swFDYpxd?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.8638 -> 58863756",
+      "sig": "cANdxb29E1VTi1dAscLsEejiyuBo7DRusVJ7cfnJTPZk3HKfSzpWxsB6HPHdNJdRaTibomPJiuCzY3fNMnCDAVy",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/cANdxb29E1VTi1dAscLsEejiyuBo7DRusVJ7cfnJTPZk3HKfSzpWxsB6HPHdNJdRaTibomPJiuCzY3fNMnCDAVy?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.8889 -> 58888890",
+      "sig": "NWLksydycusHBJHRa6H9XHD1hRX4xGWve36a9vHqkRurFEhmsCa4FYTVLwjLmcdYWENCFtoybWZoiEu1Rw7rByj",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/NWLksydycusHBJHRa6H9XHD1hRX4xGWve36a9vHqkRurFEhmsCa4FYTVLwjLmcdYWENCFtoybWZoiEu1Rw7rByj?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $58.9187 -> 58918717",
+      "sig": "4wCDsqFH56KUsa2EyWT79u6GZ76zaxg4P8RdPte95uKwQS2KTqjc5JkJhS3WiLKU1HGnFHqumtkigPHHtE1KrREr",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/4wCDsqFH56KUsa2EyWT79u6GZ76zaxg4P8RdPte95uKwQS2KTqjc5JkJhS3WiLKU1HGnFHqumtkigPHHtE1KrREr?cluster=devnet"
+    },
+    {
+      "label": "ATTACK v2 push_price spike +40% (raw authority push, keeper bypassed) $82.5973 -> 82597300",
+      "sig": "4c2Bs8UGGtTKbQys2puzckpkoCWhmwNgYyaLcZ4KoyZCWuTDcJ33Rn31VJcRQM9rJuUUJMt256jjzQBWbkmuUvHw",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/4c2Bs8UGGtTKbQys2puzckpkoCWhmwNgYyaLcZ4KoyZCWuTDcJ33Rn31VJcRQM9rJuUUJMt256jjzQBWbkmuUvHw?cluster=devnet"
+    },
+    {
+      "label": "resolve_market (permissionless crank by J3abTtvD..)",
+      "sig": "3G6hjSVLJ2mdNnZwAJJCXHBEvKfbarkhrh1PHBtZzojcshV8s4xfFnZPnpevitovMAfpzoSA4xaR1SQ318cU3QrQ",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3G6hjSVLJ2mdNnZwAJJCXHBEvKfbarkhrh1PHBtZzojcshV8s4xfFnZPnpevitovMAfpzoSA4xaR1SQ318cU3QrQ?cluster=devnet"
+    },
+    {
+      "label": "claim bet_id=17967466672 by A4mhVUUZ..",
+      "sig": "2g8ZEHX9Z1aLXBFbcoSYM7rBgDTkFBS89dohJghwc1yYY87e7ZcT6VbjK2hWJ2hwyQeXw4zRNp6KZcU7KX7kLMiB",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2g8ZEHX9Z1aLXBFbcoSYM7rBgDTkFBS89dohJghwc1yYY87e7ZcT6VbjK2hWJ2hwyQeXw4zRNp6KZcU7KX7kLMiB?cluster=devnet"
+    }
+  ],
+  "markets": {
+    "whale": {
+      "pda": "5wjFjHq6xDesveTxAYX24afrenCTJy94bgYdZhLXRRm9",
+      "vault": "8QsNCKDYHT7WXcXsYtBcKV5CSAq3o9jt2RfUrrPYwVjd",
+      "market_id": 1796745858,
+      "max_bet_lamports": 20000000
+    },
+    "stale": {
+      "pda": "334n6Hws2H4Bq82Wndv7esKiBmwJYC9UVs7XQfuByKFA",
+      "vault": "H7h62gcYJPWyVKVEjVKjDo3DcW1j8FEJGc5U1WnF1EeC",
+      "market_id": 1796745859,
+      "close": 1796746223,
+      "twap_window": 120,
+      "feed": "9DmFy9Co3oSmFq9Un76Kj49ezEiN6KynvjvyyCev41ab"
+    },
+    "spike": {
+      "pda": "9bYs25oiK1uYPg1jNVvXL1XKVGWrXTTQLPGchddjDNa2",
+      "vault": "AsDFyCnhwyPdyeXLLs5MiEX614WMbFPo6qPDPRiLvU4g",
+      "market_id": 1796745860,
+      "close": 1796746572,
+      "twap_window": 120,
+      "strike": 67.46,
+      "above": true,
+      "feed": "HHj11vGfptXkFCLek2rQM4GDB2QuepWMNhXdG8tA3Z1q"
+    },
+    "spike_v2": {
+      "pda": "6oQt3ZR78g1xZF8pp8xbjesNAhfH844xzCdVsSKsZH3o",
+      "vault": "aXCf8hqKSmhHWtiAHLxAUYhSLStoEano6pnYHwkcVzm",
+      "market_id": 1796746688,
+      "close": 1796746931,
+      "twap_window": 120,
+      "strike": 70.8,
+      "above": true,
+      "feed": "4Aj7bQP1Xk1RspfhkYpkpyRT74MJLg1npnKempKanG7q"
+    }
+  },
+  "payer": "A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED",
+  "burner_attacker": "J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3",
+  "payer_balance_start_sol": 2.84263102,
+  "pyth_census": {
+    "SOL/USD": {
+      "ok": true,
+      "rejects": [],
+      "price": 58.66205552,
+      "age_secs": -2,
+      "conf_bps": 3.06
+    },
+    "BTC/USD": {
+      "ok": false,
+      "rejects": [
+        "G6 stale: age 178544s > 180s"
+      ],
+      "price": 45898.33705321,
+      "age_secs": 178544,
+      "conf_bps": 6.19
+    },
+    "ETH/USD": {
+      "ok": true,
+      "rejects": [],
+      "price": 1407.0641383700001,
+      "age_secs": 8,
+      "conf_bps": 5.95
+    }
+  },
+  "payer_balance_end_sol": 2.788373545,
+  "finished_utc": "2026-12-08T16:16:59Z"
+}

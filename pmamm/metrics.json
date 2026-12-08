@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-08T19:02:13.420796Z",
+  "stateFile": "state.json",
+  "stateActions": 192,
+  "mint": "3swKRxeF5JGg6ZdiVTMvx4nMQchWuUzGBmqj5TgmcbXR",
+  "program": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "ourWallets": [
+    "4yY8LQPLbdSEpdwDQY5ktMBaPU7YVo9A6VbGfcShpVr6",
+    "HPkVcGbvusiwW9YnMBSvyuxtgPuUNdSgJDyTLzn2YH9p",
+    "BdcVmuVtsSAbYHEczYbLo9ERLtmRFZfkgSD3J7daL6xS",
+    "CXLJPFjGcMexzowbeaVsPBdLJCFSryxHbcf9UusCRuw8",
+    "GdLSnHm3RoSrAyqpiMjXX6VQeHek9D9De9Gy6UQpu12P",
+    "7c3pswdv8WUk8966qxj2dASDDoxb9CNxfyppRYsoccxX",
+    "GXJWobmN6k5GxfEH2qy5d5votaBJUBToiZmgNHXiwx6P",
+    "GcnDH8DE6BbFXu2Q5aXmiPbvAsst77kBPYZumQbUbUgn",
+    "A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED"
+  ],
+  "counts": {
+    "mint-testusdc": 8,
+    "fund-sol": 7,
+    "create-market": 19,
+    "lp-deposit": 20,
+    "swap": 93,
+    "swap-sell": 2,
+    "create-group": 1,
+    "attach-leg": 3,
+    "create-vault": 1,
+    "vault-commit": 5,
+    "launch-vault-market": 1,
+    "claim-committer": 3,
+    "resolve": 6,
+    "claim-winnings": 16,
+    "claim-lp-residuals": 6,
+    "redeem-pair": 1
+  },
+  "marketsCreated": 19,
+  "swapsVerified": 95,
+  "swapVolumeUsdc": 1440.44,
+  "daoFeesUsdc": 14.404416,
+  "creatorFeesUsdc": 14.404417,
+  "external": {
+    "txs": 0,
+    "wallets": [],
+    "volumeUsdc": 0
+  },
+  "method": "Buys: per-swap pre/post token-balance deltas recomputed from devnet RPC (qa-verify3, 93/93, fee=2.0000% of recorded amount on every buy). Sells: individual getTransaction summed deltas (pool gross-out 5.888665+4.553017; DAO 0.058886+0.045530; creator 0.058887+0.045530). Volume = gross flow (buy trader-out + sell pool-out); fees = exactly 2% of gross volume. External: full market-signature scan (91 non-recorded candidate txs signer-checked) + judging-market and PerpGuard-program signer checks, all 0 external. Batch getTransactions fee deltas proved unreliable under RPC 429 saturation tonight and were not used."
+}

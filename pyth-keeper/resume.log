@@ -1,0 +1,46 @@
+feed prints on-chain: [(1796739220, 59.887971), (1796739324, 59.829612)]
+payer bal 0.209489925 burner bal 0.3
+A close 1796739578 B close 1796739758 now 1796739486
+  init_stats A4mhVUUZ..: sig=2SnAk16xWjD9p9eY7AJYydMSWK8tA4So6BSXGkeVs4YKgg7qxE9cuSkRAQhHx5CCMAxjpP2dRxD9yEQMsjPNjJRF -> ok
+  init_stats J3abTtvD..: sig=3qtCjTzwkSHctaRU2Vjxf56fWJUFByshtPXaiTtaFkJYc7AdefBEhoN5f8R52LsYSq5sBxnHD1YjmRaNCCgDbgSm -> ok
+  place_bet side=YES 0.08 SOL bet_id=17967392941 by A4mhVUUZ..: sig=vSaqp3XbxuaoqJVQxH1GJW13x2Hg9tJhvdQ6rM2ynWHyWni5U21o9wN9nQCF4W29HdMCLK2RBMED5EkWhoX9qNm -> ok
+  place_bet side=NO 0.08 SOL bet_id=17967392942 by J3abTtvD..: sig=3rXMUPMPzf5zbejAGyCndHQ9m5sfEyDoxF96Z1GSQYanx3WdEKLjCuR1Q8UUhMvewfpKsFHjEcFVCVtaMp1ZerCS -> ok
+  init_stats A4mhVUUZ..: sig=3LzHyqoqVjFxJxoCKuUjnJgnvxG3c5iY4LFrQDduF2p7bxaFNjbiYhH28ngSn7YihgtWgBUDWLeqMhkKDhiSNyMe -> ok
+  init_stats J3abTtvD..: sig=57frwyoupAsBfqTdJuNxvSKu8N62eFTDT7opLRB4AEKp3cxvtFkr8rhxdRb7ybLdpq9RHNYUAn7YGA2pFDfEkEz4 -> ok
+  place_bet side=YES 0.05 SOL bet_id=17967392943 by A4mhVUUZ..: sig=634GjZftnCkamZvUX7tN8f84VVgSSKFke8wQxeYY23tG9h4wxEfD5Y9mYv1gejphEB2rmojg9v7zzR6uVnRz5i95 -> ok
+  place_bet side=NO 0.09 SOL bet_id=17967392944 by J3abTtvD..: sig=pcQvYw3CqCz1zG1HsnA8nyLQbTWrvQMdK9S6aunpTPpAFu6RXcb88B8BgbFPXubURCy39GTZ1fvmKNEyxqywyx8 -> ok
+  seed_vault 0.15 SOL: sig=4megDFbbQCYNrMJwbbrwrU3q8q5EKTfMG65Q8oRxLiP5fXUMqMjVDQPPm8EwMPomj7x9ZghKkaDLKzLq5kj8y6KK -> ok
+== push loop ==
+  market A resolve check ready=False twap=None (only 0 in-window prints)
+Pyth SOL/USD $59.7180 age 7s conf 2.1bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.7180 -> 59718034: sig=2sVFN9tbMebBq7hEf5xYhXVmZAxGw5zMNqce754AsTJZe5qvpmaF2qVrBDEnHss9Yeb1Uc3Xic7RQotdDiBEVMaL -> ok
+  market A resolve check ready=False twap=None (only 1 in-window prints)
+Pyth SOL/USD $59.7335 age 9s conf 2.6bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.7335 -> 59733464: sig=4egW1eCACmrtPNTL5GfwXB65buvByVYv8YqtSmeey2sD6tdUjBTrkUuLChkDVQrCVHKEiA8zAhp72PSzdbu7wxRJ -> ok
+  market A resolve check ready=False twap=None (only 2 in-window prints)
+  market B resolve check ready=False twap=None (only 2 in-window prints)
+Pyth SOL/USD $59.7330 age 1s conf 2.4bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.7330 -> 59733031: sig=5VtikBqbQmfRN8LKW4U6kavFibbKN6MzQxUFTj1Zpc9yPhae69Hnzk93VnPNmLuMgT8UrnA48Nrhkw2hyUe98AKt -> ok
+  perp pre-trade G9/G10 ready twap=59.7264 (3 prints, span 112s)
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 0 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 1 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 2 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 3 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 4 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 5 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 6 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 7 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 8 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 9 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 10 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 11 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 12 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+  open_perp LONG 0.06 SOL 2x pos=1796739294 send attempt 13 error: {'code': -32002, 'message': 'Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1784', 'data': {'accounts': None, 'err': {'InstructionError': [0, {'Custom': 6020}]}, 'fee': 5000, 'innerInstructions': None, 'loadedAccountsDataSize': 345046, 'loadedAddresses': None,
+Traceback (most recent call last):
+  File "/home/hatch/workspace/hackathons/solana-perpguard/pyth-keeper/resume_cycle.py", line 54, in <module>
+    pg.open_perp(pg.payer, mP, vP, feed, RUN, 1, 60_000_000, 2)
+  File "/home/hatch/workspace/hackathons/solana-perpguard/pyth-keeper/perpguard_pyth_keeper.py", line 409, in open_perp
+    self.send([trader_kp],
+  File "/home/hatch/workspace/hackathons/solana-perpguard/pyth-keeper/perpguard_pyth_keeper.py", line 339, in send
+    raise RuntimeError(f"{label} failed: {res}")
+RuntimeError: open_perp LONG 0.06 SOL 2x pos=1796739294 failed: ('failed', None)

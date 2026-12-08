@@ -1,0 +1,14 @@
+{
+ "sig": "2F9HNn96JyeD8AzemFQFHLSBsP4M5Y3quKjeqWeWdAxWfViAKeAKSZWSUtnpzjPtG6ZqZ7mt9Eacq9ArjC1drL8c",
+ "market": "C4S1zUyPkuCcQ89toHq6YQRdWyS6LWkKfQzfESLLe1tj",
+ "side": "yes",
+ "amountUsdc": 2,
+ "priceBefore": 0.5374909446933392,
+ "priceAfter": 0.5401184631022738,
+ "impactBps": 26.275184089346038,
+ "estOut": 3.6408525985259415,
+ "minOut": 3604444,
+ "probes": 1,
+ "yesBalAfter": 31.908929,
+ "ts": "2026-12-08T15:32:24.976Z"
+}

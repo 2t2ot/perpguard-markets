@@ -1,0 +1,649 @@
+{
+  "run_id": 1796739294,
+  "note": "Completed via recover2.py after open_perp clock-skew TWAP failure (Custom 6020) interrupted resume_cycle.py; all txs below are confirmed signatures.",
+  "program": "t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t",
+  "payer": "A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED",
+  "burner": "J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3",
+  "prior_txs_from_interrupted_runs": [
+    {
+      "label": "init_feed id=20261208",
+      "sig": "4ArsGaYZg3aGqdhqAyQFoDxsjpcfPvNExFtryR9Y3YJagYP9A5sQHRbHbmXkEoJNmxgK9cojpNs2dmj9jCWhixaB"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.8296",
+      "sig": "RgxoPfod8G1yhguisNTp6kgHxh68J2ddxehYf8bGo5soy6RVfFSvyxj8rgbhDnL7NnnR59adWSGu9wwVzb389hR"
+    },
+    {
+      "label": "create_market A id=1796739294",
+      "sig": "26zzyohR8ZGsMz3osEiJNk92Aa27M1pjvrQRJ2eiesPDz6VeUhVKJHTaACMgaeLAKRsnY5FQvbAYCsLaEC9ZRbQD"
+    },
+    {
+      "label": "create_market B id=1796739295",
+      "sig": "4WLRvHT4URPpWq9oPAHMHdjdcUxn22QpLwbGZECiQ7CwQugeKEuaHDdeUKjXarKN2ZVwTbHofofoTTGyV7EtjfZP"
+    },
+    {
+      "label": "create_market perp id=1796739296",
+      "sig": "2QriaEtpwc4g5SrvHd4w86myNaAtCcfHPzNFbjebmitrH6rZspvPS4oYib8Wm8hhS9RqR4xxFrm4rRjMJ2xn3Nfs"
+    },
+    {
+      "label": "create_market diagnostic id=999001 PDA Gu5nhmMA9GuFqamVjiFsLx6ztg4Att3T22N6Y6nHsxcu",
+      "sig": "ZHYnUDzSFgD8xWDnif6ZLZxp5LCjbyN3FGR5HZJa8KDh1nR1Dnygsz7LhTtvzpsW1mK7DxWdTuUzMrrY8ZqxuDm"
+    },
+    {
+      "label": "init_stats A payer",
+      "sig": "2SnAk16xWjD9p9eY7AJYydMSWK8tA4So6BSXGkeVs4YKgg7qxE9cuSkRAQhHx5CCMAxjpP2dRxD9yEQMsjPNjJRF"
+    },
+    {
+      "label": "init_stats A burner",
+      "sig": "3qtCjTzwkSHctaRU2Vjxf56fWJUFByshtPXaiTtaFkJYc7AdefBEhoN5f8R52LsYSq5sBxnHD1YjmRaNCCgDbgSm"
+    },
+    {
+      "label": "place_bet A YES 0.08",
+      "sig": "vSaqp3XbxuaoqJVQxH1GJW13x2Hg9tJhvdQ6rM2ynWHyWni5U21o9wN9nQCF4W29HdMCLK2RBMED5EkWhoX9qNm"
+    },
+    {
+      "label": "place_bet A NO 0.08",
+      "sig": "3rXMUPMPzf5zbejAGyCndHQ9m5sfEyDoxF96Z1GSQYanx3WdEKLjCuR1Q8UUhMvewfpKsFHjEcFVCVtaMp1ZerCS"
+    },
+    {
+      "label": "init_stats B payer",
+      "sig": "3LzHyqoqVjFxJxoCKuUjnJgnvxG3c5iY4LFrQDduF2p7bxaFNjbiYhH28ngSn7YihgtWgBUDWLeqMhkKDhiSNyMe"
+    },
+    {
+      "label": "init_stats B burner",
+      "sig": "57frwyoupAsBfqTdJuNxvSKu8N62eFTDT7opLRB4AEKp3cxvtFkr8rhxdRb7ybLdpq9RHNYUAn7YGA2pFDfEkEz4"
+    },
+    {
+      "label": "place_bet B YES 0.05",
+      "sig": "634GjZftnCkamZvUX7tN8f84VVgSSKFke8wQxeYY23tG9h4wxEfD5Y9mYv1gejphEB2rmojg9v7zzR6uVnRz5i95"
+    },
+    {
+      "label": "place_bet B NO 0.09",
+      "sig": "pcQvYw3CqCz1zG1HsnA8nyLQbTWrvQMdK9S6aunpTPpAFu6RXcb88B8BgbFPXubURCy39GTZ1fvmKNEyxqywyx8"
+    },
+    {
+      "label": "seed_vault perp 0.15 SOL",
+      "sig": "4megDFbbQCYNrMJwbbrwrU3q8q5EKTfMG65Q8oRxLiP5fXUMqMjVDQPPm8EwMPomj7x9ZghKkaDLKzLq5kj8y6KK"
+    },
+    {
+      "label": "push_price Pyth $59.7180",
+      "sig": "2sVFN9tbMebBq7hEf5xYhXVmZAxGw5zMNqce754AsTJZe5qvpmaF2qVrBDEnHss9Yeb1Uc3Xic7RQotdDiBEVMaL"
+    },
+    {
+      "label": "push_price Pyth $59.7335",
+      "sig": "4egW1eCACmrtPNTL5GfwXB65buvByVYv8YqtSmeey2sD6tdUjBTrkUuLChkDVQrCVHKEiA8zAhp72PSzdbu7wxRJ"
+    },
+    {
+      "label": "push_price Pyth $59.7330",
+      "sig": "5VtikBqbQmfRN8LKW4U6kavFibbKN6MzQxUFTj1Zpc9yPhae69Hnzk93VnPNmLuMgT8UrnA48Nrhkw2hyUe98AKt"
+    }
+  ],
+  "feed": {
+    "pda": "Er6jDofrQyp15uGTixXPjJdNXjNDUdMUgZUb4kUVWUsv",
+    "feed_id": 20261208,
+    "pyth_source": "Pyth devnet push PriceUpdateV2 SOL/USD 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "onchain_prints": [
+      [
+        1796739788,
+        59.733031
+      ],
+      [
+        1796740051,
+        59.650001
+      ],
+      [
+        1796740089,
+        59.713279
+      ],
+      [
+        1796740122,
+        59.815001
+      ],
+      [
+        1796740155,
+        59.782527
+      ],
+      [
+        1796740218,
+        59.883285
+      ],
+      [
+        1796740249,
+        60.062879
+      ],
+      [
+        1796740280,
+        59.960508
+      ],
+      [
+        1796740310,
+        59.940335
+      ],
+      [
+        1796740373,
+        59.902611
+      ],
+      [
+        1796740403,
+        59.840577
+      ],
+      [
+        1796740435,
+        59.843058
+      ],
+      [
+        1796740464,
+        59.815191
+      ],
+      [
+        1796740501,
+        59.852991
+      ],
+      [
+        1796740529,
+        59.943602
+      ],
+      [
+        1796740602,
+        59.86049
+      ]
+    ]
+  },
+  "markets": {
+    "A": {
+      "pda": "6fAP5pWSxTW1ho1vQcbRTuJPj6c9Z7RcbwQL75U2MrpT",
+      "vault": "88CPpCmHJQYti16UezqaRMAkdB6SussKTNqpMLMUcuHg",
+      "market_id": 1796739294,
+      "close": 1796739578,
+      "twap_window": 120,
+      "strike": 60.0,
+      "above": true,
+      "question": "SOL above $60.00 in 4 min? (Pyth TWAP)",
+      "bets": [
+        {
+          "bettor": "A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED",
+          "bet_id": 17967392941,
+          "side": "YES",
+          "sol": 0.08,
+          "claim_delta_lamports_incl_fee": -5000
+        },
+        {
+          "bettor": "J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3",
+          "bet_id": 17967392942,
+          "side": "NO",
+          "sol": 0.08,
+          "claim_delta_lamports_incl_fee": 159995000
+        }
+      ]
+    },
+    "B": {
+      "pda": "A4Y2FfgDST3Vp1dcWXrqjtH2rFzohGPZJsB8HVMS9TaZ",
+      "vault": "DZtfw5aa3L54ZrJoVwFMfnoVfhYx2qWqCcLE3skP4rzT",
+      "market_id": 1796739295,
+      "close": 1796739758,
+      "twap_window": 180,
+      "strike": 60.5,
+      "above": false,
+      "question": "SOL below $60.50 in 7 min? (Pyth TWAP)",
+      "bets": [
+        {
+          "bettor": "A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED",
+          "bet_id": 17967392943,
+          "side": "YES",
+          "sol": 0.05,
+          "claim_delta_lamports_incl_fee": 139995000
+        },
+        {
+          "bettor": "J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3",
+          "bet_id": 17967392944,
+          "side": "NO",
+          "sol": 0.09,
+          "claim_delta_lamports_incl_fee": -5000
+        }
+      ]
+    }
+  },
+  "resolutions": {
+    "B": {
+      "outcome": "YES",
+      "resolved_twap": 59.735888,
+      "local_twap": 59.734906886614176,
+      "yes_pool_sol": 0.05,
+      "no_pool_sol": 0.09,
+      "total_bets": 2
+    },
+    "A": {
+      "outcome": "NO",
+      "resolved_twap": 59.988731,
+      "local_twap": 59.96185442086207,
+      "yes_pool_sol": 0.08,
+      "no_pool_sol": 0.08,
+      "total_bets": 2
+    }
+  },
+  "perp": {
+    "pda": "FYQB1njEUupGi3KzV4cDPsBdd1xdzDziYw3oA6VjstW8",
+    "vault": "22ENn7StRCdaC85JTRbxhDB3D1dGeVSyGU5kxdAmCLYL",
+    "market_id": 1796739296,
+    "opened": true,
+    "closed": true,
+    "entry_twap_local": 59.85399847225226,
+    "opened_at": 1796740486,
+    "payer_balance_delta_close_lamports": 30026470
+  },
+  "judge_market": {
+    "pda": "GGwecNLEJcBdM1zktwfPo9FzkXPdRgJNQ5TguMpFLEcE",
+    "vault": "YAmEotBxrGxGi6VG5gf37hoHMTAW1Nv1D6kSXDkuLiv",
+    "market_id": 1796739297,
+    "close": 1796747761,
+    "twap_window": 300,
+    "strike": 60.0,
+    "above": true,
+    "resolve_cmd": "python3 perpguard_pyth_keeper.py daemon 20 6 && python3 perpguard_pyth_keeper.py resolve GGwecNLEJcBdM1zktwfPo9FzkXPdRgJNQ5TguMpFLEcE"
+  },
+  "guard_log": [
+    {
+      "ts": 1796739183,
+      "feed": "BTC/USD",
+      "ok": false,
+      "rejects": [
+        "G6 stale: age 171862s > 180s"
+      ],
+      "price": 45898.33705321,
+      "age_secs": 171862,
+      "source": "cycle.log guard census"
+    },
+    {
+      "ts": 1796739106,
+      "feed": "BTC/USD",
+      "ok": false,
+      "rejects": [
+        "G6 stale: age 171785s > 180s"
+      ],
+      "price": 45898.33705321,
+      "age_secs": 171785,
+      "source": "resume census (first interrupted run)"
+    },
+    {
+      "ts": 1796739299,
+      "feed": "BTC/USD",
+      "ok": false,
+      "rejects": [
+        "G6 stale: age 171978s > 180s"
+      ],
+      "price": 45898.33705321,
+      "age_secs": 171978,
+      "source": "cycle2.log guard census"
+    },
+    {
+      "ts": 1796739299,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.87115872,
+      "age_secs": 28,
+      "source": "cycle2.log guard census"
+    },
+    {
+      "ts": 1796739299,
+      "feed": "ETH/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 1448.137785,
+      "age_secs": 32,
+      "source": "cycle2.log guard census"
+    },
+    {
+      "ts": 1796740046,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.650001,
+      "age_secs": 27,
+      "conf_bps": 3.84,
+      "publish_time": 1796740017,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740083,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.713278620000004,
+      "age_secs": 18,
+      "conf_bps": 3.64,
+      "publish_time": 1796740062,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740117,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.81500122,
+      "age_secs": 7,
+      "conf_bps": 4.01,
+      "publish_time": 1796740107,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740150,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.78252726,
+      "age_secs": 11,
+      "conf_bps": 2.76,
+      "publish_time": 1796740137,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740213,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.88328459,
+      "age_secs": 14,
+      "conf_bps": 2.79,
+      "publish_time": 1796740197,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740245,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 60.06287922,
+      "age_secs": 0,
+      "conf_bps": 4.02,
+      "publish_time": 1796740242,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740275,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.96050796,
+      "age_secs": 12,
+      "conf_bps": 2.34,
+      "publish_time": 1796740261,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740305,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.94033521,
+      "age_secs": 3,
+      "conf_bps": 2.72,
+      "publish_time": 1796740300,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740369,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.902611220000004,
+      "age_secs": 12,
+      "conf_bps": 2.57,
+      "publish_time": 1796740355,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740398,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.840576920000004,
+      "age_secs": 17,
+      "conf_bps": 1.88,
+      "publish_time": 1796740379,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740430,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.8430585,
+      "age_secs": 6,
+      "conf_bps": 1.58,
+      "publish_time": 1796740422,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740460,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.815191,
+      "age_secs": 5,
+      "conf_bps": 3.31,
+      "publish_time": 1796740453,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740496,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.85299146,
+      "age_secs": 24,
+      "conf_bps": 4.01,
+      "publish_time": 1796740471,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740524,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.94360188,
+      "age_secs": 10,
+      "conf_bps": 2.9,
+      "publish_time": 1796740512,
+      "exponent": -8,
+      "verification": 1
+    },
+    {
+      "ts": 1796740597,
+      "feed": "SOL/USD",
+      "ok": true,
+      "rejects": [],
+      "price": 59.86049009,
+      "age_secs": 17,
+      "conf_bps": 2.09,
+      "publish_time": 1796740578,
+      "exponent": -8,
+      "verification": 1
+    }
+  ],
+  "txs": [
+    {
+      "label": "push_price Pyth SOL/USD $59.6500 -> 59650001",
+      "sig": "6Qzs477azm4KvTqf8eHN61GH7Eqt4fsahkocWzw6fZmKQjpfdvPXtqWPzZZet8YphLvbTvC5urTeEDc7bwaQ6VH",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/6Qzs477azm4KvTqf8eHN61GH7Eqt4fsahkocWzw6fZmKQjpfdvPXtqWPzZZet8YphLvbTvC5urTeEDc7bwaQ6VH?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.7133 -> 59713279",
+      "sig": "2EQ6yrAvWjXE551aP8tYrvhUhKYT5KCuSf7Hakxdr8U2gCPGanjfkY2twAdt5NimAizuzt7PGdN3qW7RwrmN4AZ2",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2EQ6yrAvWjXE551aP8tYrvhUhKYT5KCuSf7Hakxdr8U2gCPGanjfkY2twAdt5NimAizuzt7PGdN3qW7RwrmN4AZ2?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.8150 -> 59815001",
+      "sig": "CAod8QxQxYRWmFy8FEehVcwC6xwtcWEKxCWnYvL2CsppADyuegFXjAvtCkbXPWcsGuEgyBwwaU85UBTAecG5ZFs",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/CAod8QxQxYRWmFy8FEehVcwC6xwtcWEKxCWnYvL2CsppADyuegFXjAvtCkbXPWcsGuEgyBwwaU85UBTAecG5ZFs?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.7825 -> 59782527",
+      "sig": "3xRdvvaJBjfSHVQD3d6Xk4tMmPNzACwadk1wGsg1rzPvSVye3SBV2ouVr7rZBvMLpTwvnTTXWJoBfBGeAsJVvTte",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3xRdvvaJBjfSHVQD3d6Xk4tMmPNzACwadk1wGsg1rzPvSVye3SBV2ouVr7rZBvMLpTwvnTTXWJoBfBGeAsJVvTte?cluster=devnet"
+    },
+    {
+      "label": "resolve_market (permissionless crank by J3abTtvD..)",
+      "sig": "4Vpm6VgYYTvJwKuVfHKrDA6hC9BrekKEaCcqWjhGkciM9U9VhLSyG8xLk9cW95LpXMdN7xx9U7dhCr8bZj4JPdPW",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/4Vpm6VgYYTvJwKuVfHKrDA6hC9BrekKEaCcqWjhGkciM9U9VhLSyG8xLk9cW95LpXMdN7xx9U7dhCr8bZj4JPdPW?cluster=devnet"
+    },
+    {
+      "label": "claim bet_id=17967392943 by A4mhVUUZ..",
+      "sig": "kbgpEUDGEHn3zbMhHADfuBzRhEF2mgGmdcRGu3pceasBTXjZzc7RyM6YhX16CnciVfJuP71Y1G7DVUC6yJgpiwc",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/kbgpEUDGEHn3zbMhHADfuBzRhEF2mgGmdcRGu3pceasBTXjZzc7RyM6YhX16CnciVfJuP71Y1G7DVUC6yJgpiwc?cluster=devnet"
+    },
+    {
+      "label": "claim bet_id=17967392944 by J3abTtvD..",
+      "sig": "2VaWVMqbsipjbgUYNfFaqyd8AEnXrrvpNYNobptP34AuxX2DFRc9YvsYLAkQ2kFCjb73tjtrsEAyQMGNHG7vAjT8",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2VaWVMqbsipjbgUYNfFaqyd8AEnXrrvpNYNobptP34AuxX2DFRc9YvsYLAkQ2kFCjb73tjtrsEAyQMGNHG7vAjT8?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.8833 -> 59883285",
+      "sig": "3jL3gS5xyBGEUsCnMghzfEdGuUANZbr7para4xEN7k1mVEkAmYcWiVu3qH53qNub63Q9Fe3tTfnCSy7r4MrRvSW5",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3jL3gS5xyBGEUsCnMghzfEdGuUANZbr7para4xEN7k1mVEkAmYcWiVu3qH53qNub63Q9Fe3tTfnCSy7r4MrRvSW5?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $60.0629 -> 60062879",
+      "sig": "2dMz1GRXs7f1nJJPyvwz3E7Wowu9Wrt5nQNrfVx4zHhAMK94jNJdKFYAAQxx9gZRJWR3Hy6CoSZUw7mx75D7a6QM",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2dMz1GRXs7f1nJJPyvwz3E7Wowu9Wrt5nQNrfVx4zHhAMK94jNJdKFYAAQxx9gZRJWR3Hy6CoSZUw7mx75D7a6QM?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.9605 -> 59960508",
+      "sig": "4rcAMRc4DwkH5SE5WjDwexwJD8wS7t1FwyvGeW9vDdQGLWj2mNfaHgLVgkzAkpdiNUnL1qNuBfhYhPjj4eHeXsFE",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/4rcAMRc4DwkH5SE5WjDwexwJD8wS7t1FwyvGeW9vDdQGLWj2mNfaHgLVgkzAkpdiNUnL1qNuBfhYhPjj4eHeXsFE?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.9403 -> 59940335",
+      "sig": "2qZ2RHa3ezZsnjPrxZc1LGUQuZKTjUU79gVohztSCxWFJsbQfRQ9SL2Yxcm2x4uuhi947HA4vx4XjtyExZLoJ8YW",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2qZ2RHa3ezZsnjPrxZc1LGUQuZKTjUU79gVohztSCxWFJsbQfRQ9SL2Yxcm2x4uuhi947HA4vx4XjtyExZLoJ8YW?cluster=devnet"
+    },
+    {
+      "label": "resolve_market (permissionless crank by J3abTtvD..)",
+      "sig": "5XyYELKfGMsFTH9249GAXVngUUqWkbpf359oytbixNUmiN3HgVtjoZ8Mo3Tozgt5YqNyz5aXa1Ssn1ZySegnEVAR",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5XyYELKfGMsFTH9249GAXVngUUqWkbpf359oytbixNUmiN3HgVtjoZ8Mo3Tozgt5YqNyz5aXa1Ssn1ZySegnEVAR?cluster=devnet"
+    },
+    {
+      "label": "claim bet_id=17967392941 by A4mhVUUZ..",
+      "sig": "HU8ujrvayB2qQ46L8kKcFYqC6nFT7NdKE9boxp2MfYo1TFS2ze2einjr9EPbV2KBRacx8A4HhqLwDcb57nP993n",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/HU8ujrvayB2qQ46L8kKcFYqC6nFT7NdKE9boxp2MfYo1TFS2ze2einjr9EPbV2KBRacx8A4HhqLwDcb57nP993n?cluster=devnet"
+    },
+    {
+      "label": "claim bet_id=17967392942 by J3abTtvD..",
+      "sig": "5K7Ywu5p2Es3gN8U9SgrKNBaMPCvBiWZrxQRoqRYN4AXE7d8vhsvgDiB49nYkiKhr7785CpvoNbWvvWeLg5dpKmp",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5K7Ywu5p2Es3gN8U9SgrKNBaMPCvBiWZrxQRoqRYN4AXE7d8vhsvgDiB49nYkiKhr7785CpvoNbWvvWeLg5dpKmp?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.9026 -> 59902611",
+      "sig": "5eMUsd2TL2HTgoe9rpLZAWE1GLbJ1h5fu4ouG3fAaUYMqxYb1Es2FXYru2NCv8m6brGoYg67zch2MCH1Ua7eCgEE",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5eMUsd2TL2HTgoe9rpLZAWE1GLbJ1h5fu4ouG3fAaUYMqxYb1Es2FXYru2NCv8m6brGoYg67zch2MCH1Ua7eCgEE?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.8406 -> 59840577",
+      "sig": "2g6X5U4HYXoViPXNK8u6EWs4t9rJHwQD9hrqY1zA5ScBJoWg2byoVm8nhVvGjatga7X7pk3SVCgkqbApQyHo8gvQ",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2g6X5U4HYXoViPXNK8u6EWs4t9rJHwQD9hrqY1zA5ScBJoWg2byoVm8nhVvGjatga7X7pk3SVCgkqbApQyHo8gvQ?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.8431 -> 59843058",
+      "sig": "2xARqcGbgJ5zxK8xFpXtP3A2xoEfqe4Zcw8NjJ6ZeSjx68iW6EEmmqHuUmaw8s8SeoKb1Gf1RJMzarcmJw9R5mSN",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2xARqcGbgJ5zxK8xFpXtP3A2xoEfqe4Zcw8NjJ6ZeSjx68iW6EEmmqHuUmaw8s8SeoKb1Gf1RJMzarcmJw9R5mSN?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.8152 -> 59815191",
+      "sig": "2GZS6kUdbH9mfDvXz98U7PVZc6HksEn4dMGNmNFEW1KNN2SpBANdXUARgtBCNpkH4GawgjwFg9GXU4wvHVLpdLqF",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2GZS6kUdbH9mfDvXz98U7PVZc6HksEn4dMGNmNFEW1KNN2SpBANdXUARgtBCNpkH4GawgjwFg9GXU4wvHVLpdLqF?cluster=devnet"
+    },
+    {
+      "label": "open_perp LONG 0.03 SOL 2x pos=1796739294",
+      "sig": "qLAgRU5KwYsdJCP1W6GAncikmZSNRU8MKh1WdHVxbmj54i5BtpjRPPoTPHh7tYQsxJL8kAbfbDqaPir6QcsJS3p",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/qLAgRU5KwYsdJCP1W6GAncikmZSNRU8MKh1WdHVxbmj54i5BtpjRPPoTPHh7tYQsxJL8kAbfbDqaPir6QcsJS3p?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.8530 -> 59852991",
+      "sig": "3ridQoSm8BQYqX3WUHwnN96eiTdgxSS4guLTKpuN9wbsQoMx5iwCHEN7zwhYy7AESjDABQ2HH6EZKCqQHDeV6Ljp",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/3ridQoSm8BQYqX3WUHwnN96eiTdgxSS4guLTKpuN9wbsQoMx5iwCHEN7zwhYy7AESjDABQ2HH6EZKCqQHDeV6Ljp?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.9436 -> 59943602",
+      "sig": "5pKTpYdZgurQiG676wwrPFmxeMreYxpYpLRKqiAAcAtfposzx5dk5jh2KRFBhCRn3eCRivNaUF69WYXFAXZi6jSV",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5pKTpYdZgurQiG676wwrPFmxeMreYxpYpLRKqiAAcAtfposzx5dk5jh2KRFBhCRn3eCRivNaUF69WYXFAXZi6jSV?cluster=devnet"
+    },
+    {
+      "label": "close_perp pos=1796739294",
+      "sig": "5pcLnrqqZPKMwt8WowBkJFhTBULYfaqPnGhYiL7TiwNQ21cJ5aLDTzkG39sW41vtbvpG8HFtHe6QYnDzs2PbTyc9",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5pcLnrqqZPKMwt8WowBkJFhTBULYfaqPnGhYiL7TiwNQ21cJ5aLDTzkG39sW41vtbvpG8HFtHe6QYnDzs2PbTyc9?cluster=devnet"
+    },
+    {
+      "label": "create_market id=1796739297 kind=0 'SOL above $60.00 in 2 hours? (Pyth TWAP)'",
+      "sig": "4XRc3X9pEccSUyVR93HmHtWkLznSSPTtHrt7PdKhr3nBCuvgyMgRoyZ3HfDkk7bzvJYDEYwwno8wn4AiRtuNHrTn",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/4XRc3X9pEccSUyVR93HmHtWkLznSSPTtHrt7PdKhr3nBCuvgyMgRoyZ3HfDkk7bzvJYDEYwwno8wn4AiRtuNHrTn?cluster=devnet"
+    },
+    {
+      "label": "init_stats A4mhVUUZ..",
+      "sig": "5mHHVwsgHLV5EDjcPnAteWiQXtejRSWJmx9RKwitVq4h3cLrvuiPRnt67AWti6PcHEkYovTKz2tZvWHd52XmUbnT",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5mHHVwsgHLV5EDjcPnAteWiQXtejRSWJmx9RKwitVq4h3cLrvuiPRnt67AWti6PcHEkYovTKz2tZvWHd52XmUbnT?cluster=devnet"
+    },
+    {
+      "label": "init_stats J3abTtvD..",
+      "sig": "34Ciz5fRFToTXpZyRpQSebofZQzWwdzdohrQnpfPTRD7eywL1HxiPKHGyyNA4Q8rScPQPadwtZVtStxoazAYXxnY",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/34Ciz5fRFToTXpZyRpQSebofZQzWwdzdohrQnpfPTRD7eywL1HxiPKHGyyNA4Q8rScPQPadwtZVtStxoazAYXxnY?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=YES 0.05 SOL bet_id=17967392945 by A4mhVUUZ..",
+      "sig": "Vf5gJMsAuA9f1W79Gwjg9V99qjYKiWpkTRksMYpR8KttHqMa2DRpXZoZcb4uFdAhPPUGSfeZenV77xfCxM4s3qR",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/Vf5gJMsAuA9f1W79Gwjg9V99qjYKiWpkTRksMYpR8KttHqMa2DRpXZoZcb4uFdAhPPUGSfeZenV77xfCxM4s3qR?cluster=devnet"
+    },
+    {
+      "label": "place_bet side=NO 0.05 SOL bet_id=17967392946 by J3abTtvD..",
+      "sig": "5xuUTSzH1hbqJxVJxfpXcoGHTbwFmpSXEwhbFVdmj5H2Ew2RghEGT3U1gvHLQEFjXsWBcUuh9QfF52L7XFuQuomB",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/5xuUTSzH1hbqJxVJxfpXcoGHTbwFmpSXEwhbFVdmj5H2Ew2RghEGT3U1gvHLQEFjXsWBcUuh9QfF52L7XFuQuomB?cluster=devnet"
+    },
+    {
+      "label": "push_price Pyth SOL/USD $59.8605 -> 59860490",
+      "sig": "2B13BkEBDyETYea7xxAHmw7ePuc9tmuw1enASbER3SzEFt4VrhqP1PtnbDUp3hobz8FkWWUG8MoeVyhqeJ8dSs8g",
+      "ok": true,
+      "explorer": "https://explorer.solana.com/tx/2B13BkEBDyETYea7xxAHmw7ePuc9tmuw1enASbER3SzEFt4VrhqP1PtnbDUp3hobz8FkWWUG8MoeVyhqeJ8dSs8g?cluster=devnet"
+    }
+  ],
+  "tx_count_ok_recover2": 28,
+  "guard_note": "BTC/USD devnet feed was ~47.7h stale all evening; rejected on G6 in every census (cycle.log, cycle2.log). SOL/USD accepted throughout (age 0-28s, ~2-4bps confidence)."
+}

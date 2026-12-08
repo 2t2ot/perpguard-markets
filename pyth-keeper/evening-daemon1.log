@@ -1,0 +1,11 @@
+Pyth SOL/USD $59.8100 age 17s conf 1.8bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8100 -> 59810040: sig=2YvUNPmCmjKqMnhRbPzKL5YtPQzqEexGBdJzp6F6mBY9YmQJRNEJL4a6DLeCm8Ei5S5qUnaBcrwnrADnN41JdBWU -> ok
+Pyth SOL/USD $59.6371 age 3s conf 2.1bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.6371 -> 59637099: sig=3u8N8BvqeZxZTuorPVrWmnKwE2HWz83CjbS2vNFcPJu2YNqroREUgbc6MyENGetCifRndvrzTjneDW7VAzW8mww1 -> ok
+Pyth SOL/USD $59.5600 age 6s conf 2.6bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.5600 -> 59560001: sig=2Z2TrJe5VGvV4mV9T9Hjdno1h1AgiKMJZtGENHj6i48qasaoX2omsiUZdkyAqPxuEXqfpKNaGuTowbnq41AFCD3g -> ok
+Pyth SOL/USD $59.6040 age 7s conf 1.9bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.6040 -> 59604021: sig=5w8ZvVMF9SL8RNofdTGyxfRwG7DaM2beZNBBhAVi1mWEseWiN3HzD4J2ZMYSUfBcQ8yFstikimFbTkRQu7yiTV5A -> ok
+Pyth SOL/USD $59.6036 age 4s conf 2.5bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.6036 -> 59603633: sig=2e7moq1zXH7UF75UHrp8BnPYtSMupcb9Pwhp71Hw1XEJoSUqnP1CN7RYJy8bG5mwMf8B4MA8Ky2pyRfBLzXzKWPS -> ok
+daemon done

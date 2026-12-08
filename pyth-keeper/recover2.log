@@ -1,0 +1,75 @@
+prints on-chain: [(1796739220, 59.887971), (1796739324, 59.829612), (1796739690, 59.718034), (1796739743, 59.733464), (1796739788, 59.733031)]
+payer 2.4630961 SOL burner 0.12772945 SOL
+A: state=0 outcome=0 yes=0.08 no=0.08 close=1796739578 twapwin=120
+B: state=0 outcome=0 yes=0.05 no=0.09 close=1796739758 twapwin=180
+P: state=0 outcome=0 yes=0.0 no=0.0 close=1796746538 twapwin=120
+  A ready=False twap=None (0 inw prints < 4)
+  B ready=False twap=None (0 inw prints < 4)
+Pyth SOL/USD $59.6500 age 27s conf 3.8bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.6500 -> 59650001: sig=6Qzs477azm4KvTqf8eHN61GH7Eqt4fsahkocWzw6fZmKQjpfdvPXtqWPzZZet8YphLvbTvC5urTeEDc7bwaQ6VH -> ok
+  A ready=False twap=None (1 inw prints < 4)
+  B ready=False twap=None (1 inw prints < 4)
+Pyth SOL/USD $59.7133 age 18s conf 3.6bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.7133 -> 59713279: sig=2EQ6yrAvWjXE551aP8tYrvhUhKYT5KCuSf7Hakxdr8U2gCPGanjfkY2twAdt5NimAizuzt7PGdN3qW7RwrmN4AZ2 -> ok
+  A ready=False twap=None (2 inw prints < 4)
+  B ready=False twap=None (2 inw prints < 4)
+Pyth SOL/USD $59.8150 age 7s conf 4.0bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8150 -> 59815001: sig=CAod8QxQxYRWmFy8FEehVcwC6xwtcWEKxCWnYvL2CsppADyuegFXjAvtCkbXPWcsGuEgyBwwaU85UBTAecG5ZFs -> ok
+  A ready=False twap=None (3 inw prints < 4)
+  B ready=False twap=None (3 inw prints < 4)
+Pyth SOL/USD $59.7825 age 11s conf 2.8bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.7825 -> 59782527: sig=3xRdvvaJBjfSHVQD3d6Xk4tMmPNzACwadk1wGsg1rzPvSVye3SBV2ouVr7rZBvMLpTwvnTTXWJoBfBGeAsJVvTte -> ok
+  A ready=False twap=None (3 inw prints < 4)
+  B ready=True twap=59.734906886614176 (4 prints, span 127s)
+  resolve_market (permissionless crank by J3abTtvD..): sig=4Vpm6VgYYTvJwKuVfHKrDA6hC9BrekKEaCcqWjhGkciM9U9VhLSyG8xLk9cW95LpXMdN7xx9U7dhCr8bZj4JPdPW -> ok
+  B RESOLVED YES TWAP $59.7359
+  claim bet_id=17967392943 by A4mhVUUZ..: sig=kbgpEUDGEHn3zbMhHADfuBzRhEF2mgGmdcRGu3pceasBTXjZzc7RyM6YhX16CnciVfJuP71Y1G7DVUC6yJgpiwc -> ok
+    claim YES delta 139995000
+  claim bet_id=17967392944 by J3abTtvD..: sig=2VaWVMqbsipjbgUYNfFaqyd8AEnXrrvpNYNobptP34AuxX2DFRc9YvsYLAkQ2kFCjb73tjtrsEAyQMGNHG7vAjT8 -> ok
+    claim NO delta -5000
+Pyth SOL/USD $59.8833 age 14s conf 2.8bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8833 -> 59883285: sig=3jL3gS5xyBGEUsCnMghzfEdGuUANZbr7para4xEN7k1mVEkAmYcWiVu3qH53qNub63Q9Fe3tTfnCSy7r4MrRvSW5 -> ok
+  A ready=False twap=None (3 inw prints < 4)
+Pyth SOL/USD $60.0629 age 0s conf 4.0bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $60.0629 -> 60062879: sig=2dMz1GRXs7f1nJJPyvwz3E7Wowu9Wrt5nQNrfVx4zHhAMK94jNJdKFYAAQxx9gZRJWR3Hy6CoSZUw7mx75D7a6QM -> ok
+  A ready=False twap=None (3 inw prints < 4)
+Pyth SOL/USD $59.9605 age 12s conf 2.3bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.9605 -> 59960508: sig=4rcAMRc4DwkH5SE5WjDwexwJD8wS7t1FwyvGeW9vDdQGLWj2mNfaHgLVgkzAkpdiNUnL1qNuBfhYhPjj4eHeXsFE -> ok
+  A ready=False twap=None (3 inw prints < 4)
+Pyth SOL/USD $59.9403 age 3s conf 2.7bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.9403 -> 59940335: sig=2qZ2RHa3ezZsnjPrxZc1LGUQuZKTjUU79gVohztSCxWFJsbQfRQ9SL2Yxcm2x4uuhi947HA4vx4XjtyExZLoJ8YW -> ok
+  A ready=True twap=59.96185442086207 (4 prints, span 116s)
+  resolve_market (permissionless crank by J3abTtvD..): sig=5XyYELKfGMsFTH9249GAXVngUUqWkbpf359oytbixNUmiN3HgVtjoZ8Mo3Tozgt5YqNyz5aXa1Ssn1ZySegnEVAR -> ok
+  A RESOLVED NO TWAP $59.9887
+  claim bet_id=17967392941 by A4mhVUUZ..: sig=HU8ujrvayB2qQ46L8kKcFYqC6nFT7NdKE9boxp2MfYo1TFS2ze2einjr9EPbV2KBRacx8A4HhqLwDcb57nP993n -> ok
+    claim YES delta -5000
+  claim bet_id=17967392942 by J3abTtvD..: sig=5K7Ywu5p2Es3gN8U9SgrKNBaMPCvBiWZrxQRoqRYN4AXE7d8vhsvgDiB49nYkiKhr7785CpvoNbWvvWeLg5dpKmp -> ok
+    claim NO delta 159995000
+  perp ready=False twap=None (3 inw prints < 4) payer_bal=2.491803
+Pyth SOL/USD $59.9026 age 12s conf 2.6bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.9026 -> 59902611: sig=5eMUsd2TL2HTgoe9rpLZAWE1GLbJ1h5fu4ouG3fAaUYMqxYb1Es2FXYru2NCv8m6brGoYg67zch2MCH1Ua7eCgEE -> ok
+  perp ready=False twap=None (3 inw prints < 4) payer_bal=2.491798
+Pyth SOL/USD $59.8406 age 17s conf 1.9bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8406 -> 59840577: sig=2g6X5U4HYXoViPXNK8u6EWs4t9rJHwQD9hrqY1zA5ScBJoWg2byoVm8nhVvGjatga7X7pk3SVCgkqbApQyHo8gvQ -> ok
+  perp ready=False twap=None (3 inw prints < 4) payer_bal=2.491793
+Pyth SOL/USD $59.8431 age 6s conf 1.6bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8431 -> 59843058: sig=2xARqcGbgJ5zxK8xFpXtP3A2xoEfqe4Zcw8NjJ6ZeSjx68iW6EEmmqHuUmaw8s8SeoKb1Gf1RJMzarcmJw9R5mSN -> ok
+  perp ready=False twap=None (3 inw prints < 4) payer_bal=2.491788
+Pyth SOL/USD $59.8152 age 5s conf 3.3bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8152 -> 59815191: sig=2GZS6kUdbH9mfDvXz98U7PVZc6HksEn4dMGNmNFEW1KNN2SpBANdXUARgtBCNpkH4GawgjwFg9GXU4wvHVLpdLqF -> ok
+  perp ready=True twap=59.85399847225226 (4 prints, span 111s) payer_bal=2.491783
+  open_perp LONG 0.03 SOL 2x pos=1796739294: sig=qLAgRU5KwYsdJCP1W6GAncikmZSNRU8MKh1WdHVxbmj54i5BtpjRPPoTPHh7tYQsxJL8kAbfbDqaPir6QcsJS3p -> ok
+Pyth SOL/USD $59.8530 age 24s conf 4.0bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8530 -> 59852991: sig=3ridQoSm8BQYqX3WUHwnN96eiTdgxSS4guLTKpuN9wbsQoMx5iwCHEN7zwhYy7AESjDABQ2HH6EZKCqQHDeV6Ljp -> ok
+Pyth SOL/USD $59.9436 age 10s conf 2.9bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.9436 -> 59943602: sig=5pKTpYdZgurQiG676wwrPFmxeMreYxpYpLRKqiAAcAtfposzx5dk5jh2KRFBhCRn3eCRivNaUF69WYXFAXZi6jSV -> ok
+  close_perp pos=1796739294: sig=5pcLnrqqZPKMwt8WowBkJFhTBULYfaqPnGhYiL7TiwNQ21cJ5aLDTzkG39sW41vtbvpG8HFtHe6QYnDzs2PbTyc9 -> ok
+== judge market ==
+  create_market id=1796739297 kind=0 'SOL above $60.00 in 2 hours? (Pyth TWAP)': sig=4XRc3X9pEccSUyVR93HmHtWkLznSSPTtHrt7PdKhr3nBCuvgyMgRoyZ3HfDkk7bzvJYDEYwwno8wn4AiRtuNHrTn -> ok
+  init_stats A4mhVUUZ..: sig=5mHHVwsgHLV5EDjcPnAteWiQXtejRSWJmx9RKwitVq4h3cLrvuiPRnt67AWti6PcHEkYovTKz2tZvWHd52XmUbnT -> ok
+  init_stats J3abTtvD..: sig=34Ciz5fRFToTXpZyRpQSebofZQzWwdzdohrQnpfPTRD7eywL1HxiPKHGyyNA4Q8rScPQPadwtZVtStxoazAYXxnY -> ok
+  place_bet side=YES 0.05 SOL bet_id=17967392945 by A4mhVUUZ..: sig=Vf5gJMsAuA9f1W79Gwjg9V99qjYKiWpkTRksMYpR8KttHqMa2DRpXZoZcb4uFdAhPPUGSfeZenV77xfCxM4s3qR -> ok
+  place_bet side=NO 0.05 SOL bet_id=17967392946 by J3abTtvD..: sig=5xuUTSzH1hbqJxVJxfpXcoGHTbwFmpSXEwhbFVdmj5H2Ew2RghEGT3U1gvHLQEFjXsWBcUuh9QfF52L7XFuQuomB -> ok
+Pyth SOL/USD $59.8605 age 17s conf 2.1bps verif 1 -> ACCEPT, pushing
+  push_price Pyth SOL/USD $59.8605 -> 59860490: sig=2B13BkEBDyETYea7xxAHmw7ePuc9tmuw1enASbER3SzEFt4VrhqP1PtnbDUp3hobz8FkWWUG8MoeVyhqeJ8dSs8g -> ok
+EVIDENCE DONE txs_ok=28/28 judge=GGwecNLEJcBdM1zktwfPo9FzkXPdRgJNQ5TguMpFLEcE resolutions={'B': {'outcome': 'YES', 'resolved_twap': 59.735888, 'local_twap': 59.734906886614176, 'yes_pool_sol': 0.05, 'no_pool_sol': 0.09, 'total_bets': 2}, 'A': {'outcome': 'NO', 'resolved_twap': 59.988731, 'local_twap': 59.96185442086207, 'yes_pool_sol': 0.08, 'no_pool_sol': 0.08, 'total_bets': 2}}

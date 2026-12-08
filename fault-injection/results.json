@@ -1,0 +1,183 @@
+{
+  "evidence": {
+    "main_market": "HrAtXWVouwAaCd8dYPCKHAdsSLzFaPtcQYaV3uZnXKNk",
+    "fault_feed": "HHj11vGfptXkFCLek2rQM4GDB2QuepWMNhXdG8tA3Z1q",
+    "payer_balance_start_sol": 5.360151195,
+    "kill_test": {
+      "rc_killed": -9,
+      "state_after_kill": 0,
+      "rc_restart": 0,
+      "state_after_restart": 1,
+      "out_killed_tail": "",
+      "out_restart_tail": "hsA54XKDYPe1yX7w4aUBFasQF1Sx\", \"latency_ms\": 7262, \"result\": \"ok\", \"label\": \"resolve_market (permissionless crank by J3abTtvD..)\"}\n{\"ts\": \"2026-12-08T17:20:51Z\", \"event\": \"RESOLVED\", \"market\": \"HrAtXWVouwAaCd8dYPCKHAdsSLzFaPtcQYaV3uZnXKNk\", \"tx\": \"5zavKRfvWwarcXyqp7jzorG6V6m4dk6HeetSNAvtm2PPYiDePNYTMk6RAUhqhsA54XKDYPe1yX7w4aUBFasQF1Sx\", \"latency_ms\": null, \"result\": \"resolved\", \"outcome\": \"YES\", \"resolved_twap\": 59.130181, \"local_twap\": 59.12981225531914}\n{\"ts\": \"2026-12-08T17:20:53Z\", \"event\": \"RESOLVE_DONE\", \"market\": \"HrAtXWVouwAaCd8dYPCKHAdsSLzFaPtcQYaV3uZnXKNk\", \"tx\": \"5zavKRfvWwarcXyqp7jzorG6V6m4dk6HeetSNAvtm2PPYiDePNYTMk6RAUhqhsA54XKDYPe1yX7w4aUBFasQF1Sx\", \"latency_ms\": null, \"result\": \"5zavKRfvWwarcXyqp7jzorG6V6m4dk6HeetSNAvtm2PPYiDePNYTMk6RAUhqhsA54XKDYPe1yX7w4aUBFasQF1Sx\", \"outcome\": \"YES\", \"resolved_twap\": 59.130181}\n{\"ts\": \"2026-12-08T17:20:53Z\", \"event\": \"EXIT\", \"market\": null, \"tx\": null, \"latency_ms\": null, \"result\": \"ok\", \"mode\": \"resolve\", \"shutdown_requested\": false}\n",
+      "out_recovery_tail": "\"result\": \"ok\", \"mode\": \"resolve\", \"pid\": 177228, \"rpc_endpoints\": 6, \"kill_switch\": null}\n{\"ts\": \"2026-12-08T17:21:04Z\", \"event\": \"RECOVERY_SCAN\", \"market\": \"HrAtXWVouwAaCd8dYPCKHAdsSLzFaPtcQYaV3uZnXKNk\", \"tx\": null, \"latency_ms\": null, \"result\": \"ok\", \"source\": \"on-chain only\", \"market_state\": 1, \"market_resolved\": true}\n{\"ts\": \"2026-12-08T17:21:06Z\", \"event\": \"RESOLVE_CHECK\", \"market\": \"HrAtXWVouwAaCd8dYPCKHAdsSLzFaPtcQYaV3uZnXKNk\", \"tx\": null, \"latency_ms\": null, \"result\": \"checking\", \"state\": 1, \"close_time\": 1796750178, \"now\": 1796750466, \"twap_window\": 300, \"paused\": 0}\n{\"ts\": \"2026-12-08T17:21:06Z\", \"event\": \"DUPLICATE_RESOLVE_SKIPPED\", \"market\": \"HrAtXWVouwAaCd8dYPCKHAdsSLzFaPtcQYaV3uZnXKNk\", \"tx\": null, \"latency_ms\": null, \"result\": \"already resolved on-chain; no tx sent\", \"outcome\": \"YES\", \"resolved_twap\": 59.130181}\n{\"ts\": \"2026-12-08T17:21:06Z\", \"event\": \"EXIT\", \"market\": null, \"tx\": null, \"latency_ms\": null, \"result\": \"ok\", \"mode\": \"resolve\", \"shutdown_requested\": false}\n"
+    },
+    "run1_raw_txs": {
+      "fault double-submit bet": {
+        "tx": "5oafjQj7yAAtdJUkaxPbwCAUAWfxYYa1a2ysguSfPiCKGvPPiUXvPm1Uh4VKSL2qzfX9bxSvsVQLHztvLNrU2Xet",
+        "result": "err"
+      },
+      "fault concurrent bet 1": {
+        "tx": "pTLDroXAnneYyJtfwPSbTUDyjCfFGEXDo9gjTxxHsPvgrYA1pykyNftVht1j1n2b99mW6E5irGh4zbQjaFMKuH7",
+        "result": "ok"
+      },
+      "fault concurrent bet 2": {
+        "tx": "5iB6k3qMe2Pt2EHgZsgsuGdHLwnQPBjrtJCLPAMekzbWNHRhEw9P7652oGRvHFVpu4pvMUgzjN91tjVPH9rQ4uYg",
+        "result": "ok"
+      },
+      "fault concurrent bet 3": {
+        "tx": "3FErxa9FsgFWYDuGLqziqeMwyNfophb4P3LMTqJB8KkKs7393Bz2aa438vas8D3Die36KJKRXXnjSfPxi2o1sA7Q",
+        "result": "ok"
+      },
+      "fault concurrent bet 5": {
+        "tx": "64gSN5BHHVRG4eoBHTrBRQYiDWx99XqCABTJpryCNDAYs8hceix5Gnj6AtHBNDkLKZ28MWu66sUbaehx9Vt6Tcbf",
+        "result": "ok"
+      },
+      "fault concurrent bet 4": {
+        "tx": "kpRv7B8sK7ASbpwFSXus4zVBTEwLHYvrXcyap9D8ZP6owyvB5jLAHjgVmEah4nuwmuzrfzj2N8LkFkrQgHXRdKC",
+        "result": "ok"
+      },
+      "fault concurrent bet 0": {
+        "tx": "57zBha9ijzPmWidbLb8qJpcJi1ypFV3yB8E4WZoagMrwsvGBM1NRYemEvTv1BoNDF3nS76G3cMxjeNqfFyp7WtM8",
+        "result": "ok"
+      },
+      "fault raw resolve stale market": {
+        "tx": "5n4sWRaB2rhYVebXuFBsmtbtm948in627UuPX1SxeoLfogbz8BEL3wSjp8Aonb6ZNzM1adLEHm618DKfpWRFTVid",
+        "result": "err"
+      },
+      "fault set_paused by burner": {
+        "tx": "rs2wReBhcPFFafzaVkW88rKL1XgHAZDwtaGhJ49idGVuHj5AXZSrE9K1HbrPv4ndM3AHsrE8NYRXnNjmN2H7Tt9",
+        "result": "err"
+      },
+      "fault attested resolve by burner": {
+        "tx": "3dVZNRrdt64Wy7rVYFFrEpTKzUMzJqx56D6ncq1iQGop36F9NfnGA3pJf3yViFwny55HvQdoA8vzLV6TY2LbBUJB",
+        "result": "err"
+      }
+    },
+    "payer_balance_end_sol": 5.420126195
+  },
+  "results": [
+    {
+      "id": "a1",
+      "name": "Stale BTC feed rejected at ingest (G6), no push tx",
+      "expected": "(see recovery2.log)",
+      "observed": "ok=False rejects=['G6 stale: age 182770s > 180s'] txs_delta=0 prints 16->16",
+      "pass": true,
+      "evidence": {
+        "source": "recovery2.log"
+      }
+    },
+    {
+      "id": "a2",
+      "name": "Stale/insufficient TWAP",
+      "expected": "(see run.log)",
+      "observed": "keeper halts; raw resolve reverts 6020: keeper=halted-twap-not-ready keeper_txs=0 raw=err code=6020 state=0",
+      "pass": true,
+      "evidence": {
+        "source": "run.log"
+      }
+    },
+    {
+      "id": "b",
+      "name": "RPC outage: exponential backoff, zero sends, clean recovery",
+      "expected": "RPC_RETRY backoffs grow, RPC_OUTAGE, 0 TX_SENT; recovery = DUPLICATE_RESOLVE_SKIPPED",
+      "observed": "backoffs=[0.94, 1.32, 2.26, 4.46, 8.16, 0.83, 1.41, 2.16, 4.36, 8.39] tx_events=0 outage=True recovery_skip=True",
+      "pass": true,
+      "evidence": {
+        "dead_rc": 1,
+        "recovery_rc": 0
+      }
+    },
+    {
+      "id": "c1",
+      "name": "Attested resolve by non-authority rejected (OnlyAuthority 6018)",
+      "expected": "(see run.log)",
+      "observed": "res=err code=6018 state=0",
+      "pass": true,
+      "evidence": {
+        "source": "run.log"
+      }
+    },
+    {
+      "id": "c2",
+      "name": "Claim by wrong signer rejected (bet PDA seeds bind bettor)",
+      "expected": "tx errors on-chain; no payout to wrong signer",
+      "observed": "res=err err={'InstructionError': [0, {'Custom': 2006}]}",
+      "pass": true,
+      "evidence": {
+        "tx": "4JpQv2T1SpbyS2eEEiRM6Skrj6xzK7DFfPr5zFspwX9efRhjy7mrM7thk4j6RCdNy8xmCRvb88tT5A2KtfrSftfe",
+        "custom_code": 2006
+      }
+    },
+    {
+      "id": "c3",
+      "name": "set_paused by non-authority rejected",
+      "expected": "(see run.log)",
+      "observed": "res=err err={'InstructionError': [0, {'Custom': 2001}]} paused=0",
+      "pass": true,
+      "evidence": {
+        "source": "run.log"
+      }
+    },
+    {
+      "id": "d",
+      "name": "6 concurrent bets -> exact pool accounting",
+      "expected": "(see run.log)",
+      "observed": "landed=6/6 YES=90000000 NO=60000000 total_bets=7",
+      "pass": true,
+      "evidence": {
+        "source": "run.log"
+      }
+    },
+    {
+      "id": "e",
+      "name": "Keeper SIGKILL mid-resolution -> restart: exactly one resolution, no double-pay",
+      "expected": "resolved once; wiped-local-state run skips duplicate from chain state; payouts == parimutuel math; double-claim = 6014",
+      "observed": "state kill=0 restart=1 recovery_from_chain=True outcome=YES twap=$59.1302 paid=60000000 pool=60000000 payouts_ok=True double_claim_code=6014",
+      "pass": true,
+      "evidence": {
+        "claims": [
+          {
+            "bettor": "A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED",
+            "side": 1,
+            "expected": 60000000,
+            "delta_incl_fee": 59995000,
+            "tx": "4M3EDDRa9YbSgKuZF4zGoDAkoawhSHCmMJR9ScXzhKdzVxLLqsXQ1fCfWxAvyw8acjHgemg4qEg73zG5EyVR6cNS"
+          },
+          {
+            "bettor": "J3abTtvDYs28rautwzBaNZ5z8WbQrE5QnHy8Ck5TjEE3",
+            "side": 2,
+            "expected": 0,
+            "delta_incl_fee": -5000,
+            "tx": "2uV59RxEZqWym7yCDxkGGkt46noZ2BMwVM5rj6XKWojBt1TQdgqojQi1JjAm9y1pVZBSABrFz8d2sS1Awhpo9XUp"
+          }
+        ],
+        "double_claim_tx": "31A78uXMXQqxi2Ww3evjGwecarf95WnNUnGJcEe5w7JZbK8KeiEW3MtC87oMQyU44rsfr6KjNhqifChaWiqqDVsj"
+      }
+    },
+    {
+      "id": "f",
+      "name": "Double-submit bet (same bet_id) reverts, single debit",
+      "expected": "(see run.log)",
+      "observed": "second=err err={'InstructionError': [0, {'Custom': 0}]} pool (30000000, 0, 1) -> (30000000, 0, 1)",
+      "pass": true,
+      "evidence": {
+        "source": "run.log"
+      }
+    },
+    {
+      "id": "g",
+      "name": "Kill switch stops sends; SIGTERM shuts down gracefully",
+      "expected": "PERPGUARD_HALT=1 -> KILL_SWITCH, 0 sends; daemon SIGTERM -> SHUTDOWN_REQUESTED + exit 0",
+      "observed": "kill_switch_ok=True (resolve+daemon, 0 sends) sigterm_ok=True daemon_rc=0",
+      "pass": true,
+      "evidence": {
+        "note": "First g run failed because resolve checked duplicate-state before the kill switch; keeper fixed to check kill switch first, re-verified here.",
+        "resolve_tail": "\"result\": \"halted\", \"reason\": \"env PERPGUARD_HALT\"}\n{\"ts\": \"2026-12-08T17:25:22Z\", \"event\": \"HALT\", \"market\": \"HrAtXWVouwAaCd8dYPCKHAdsSLzFaPtcQYaV3uZnXKNk\", \"tx\": null, \"latency_ms\": null, \"result\": \"kill switch active; resolve not sent\"}\n{\"ts\": \"2026-12-08T17:25:22Z\", \"event\": \"EXIT\", \"market\": null, \"tx\": null, \"latency_ms\": null, \"result\": \"ok\", \"mode\": \"resolve\", \"shutdown_requested\": false}\n",
+        "daemon_tail": "\", \"event\": \"SHUTDOWN\", \"market\": null, \"tx\": null, \"latency_ms\": null, \"result\": \"daemon exiting after shutdown request\"}\n{\"ts\": \"2026-12-08T17:25:51Z\", \"event\": \"DAEMON_DONE\", \"market\": null, \"tx\": null, \"latency_ms\": null, \"result\": \"ok\"}\n{\"ts\": \"2026-12-08T17:25:51Z\", \"event\": \"EXIT\", \"market\": null, \"tx\": null, \"latency_ms\": null, \"result\": \"ok\", \"mode\": \"daemon\", \"shutdown_requested\": true}\n"
+      }
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}
