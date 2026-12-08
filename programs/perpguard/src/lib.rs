@@ -27,7 +27,7 @@
 use anchor_lang::prelude::*;
 use anchor_lang::system_program;
 
-declare_id!("PGrd111111111111111111111111111111111111111");
+declare_id!("t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t");
 
 pub const PRICE_SCALE: u128 = 1_000_000;
 pub const FEED_RING: usize = 16;
@@ -232,7 +232,7 @@ pub mod perpguard {
         } else {
             stats.no_total = wallet_after;
         }
-        
+
         let m = &mut ctx.accounts.market;
         if side == SIDE_YES {
             m.yes_pool = pool_after;
