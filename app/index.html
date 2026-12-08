@@ -119,6 +119,66 @@
     </div>
   </section>
 
+
+  <section class="card" id="attacklab" style="border-color:#7c2d12">
+    <h2>🧪 ATTACK LAB — try to manipulate settlement yourself</h2>
+    <div class="small" style="margin-bottom:8px">Interactive simulator on <b>real current state</b>: live Pyth SOL price (guarded fetch above), the selected market's on-chain TWAP window, strike, pools and caps, and its feed's actual print cadence. The math mirrors the program's <code>compute_twap</code> and <code>place_bet</code> caps exactly (time-weighted prints; ≥3 prints spanning ≥½ window; 30% side-share cap when the side pool exceeds 4× max bet). <b>Read-only simulation — this panel sends no transactions.</b> Two attacker types are modeled honestly: <b>(a) feed-manipulation attacker</b> — must get spike prints into the feed (the honest keeper's G8 check rejects &gt;5% deviations at ingest, so layer-1 cost is moving real Pyth spot or compromising the feed authority; the TWAP-layer cost below is layer 2, keeper bypassed — exactly what tonight's v2 proof tested); <b>(b) whale attacker</b> — tries to buy the outcome, hits the 30% cap wall, and cannot move a TWAP settlement at any bet size.</div>
+    <div class="row" style="margin-bottom:8px">
+      <button class="big" id="labReplayBtn">▶ Replay tonight's real attack (+40% spike, v2)</button>
+      <button class="secondary" id="labLiveBtn">↻ Load live state</button>
+      <span class="small" id="labStateLine">Loading live state…</span>
+    </div>
+    <div class="grid">
+      <div><label>Market (PerpGuard TWAP markets, live)</label><select id="labMarket" style="width:100%"><option value="synthetic">Synthetic: SOL above 1.20× live Pyth (v2 shape)</option></select></div>
+      <div><label>Spike size: <b id="labSpikeVal">+40%</b></label><input id="labSpike" type="range" min="5" max="100" step="1" value="40" style="width:100%"></div>
+      <div><label>Spike duration: <b id="labDurVal">9s</b> (<span id="labPrintsVal">1 print</span>)</label><input id="labDur" type="range" min="0" max="120" step="1" value="9" style="width:100%"></div>
+      <div><label>Attacker bet: <b id="labBetVal">0.05 SOL</b></label><input id="labBet" type="range" min="0.01" max="2" step="0.01" value="0.05" style="width:100%"></div>
+    </div>
+    <div id="labChart" style="margin-top:10px"></div>
+    <div class="grid" style="margin-top:10px">
+      <div class="stat"><span>Fair price (live Pyth)</span><b id="labFair">–</b></div>
+      <div class="stat"><span>Spike print</span><b id="labSpikePrice">–</b></div>
+      <div class="stat"><span>Strike</span><b id="labStrike">–</b></div>
+      <div class="stat"><span>TWAP without spike</span><b id="labTwapWithout">–</b></div>
+      <div class="stat"><span>TWAP with spike</span><b id="labTwapWith">–</b></div>
+      <div class="stat"><span>TWAP lift</span><b id="labLift">–</b></div>
+      <div class="stat"><span>Outcome (TWAP)</span><b id="labOutcome">–</b></div>
+      <div class="stat"><span>Single-print oracle would say</span><b id="labSingle">–</b></div>
+    </div>
+    <div id="labVerdict" style="margin-top:10px"></div>
+    <div class="grid" style="margin-top:10px">
+      <div class="guard">💸 <b>Manipulation cost (feed attacker, TWAP layer)</b><br><span class="small" id="labMc">–</span></div>
+      <div class="guard">🐋 <b>Whale attacker vs the 30% cap wall</b><br><span class="small" id="labWhale">–</span><div id="labWhaleBar" style="margin-top:6px"></div></div>
+    </div>
+    <div class="small" style="margin-top:8px" id="labReplayLinks"></div>
+  </section>
+
+  <section class="card" id="candleclose">
+    <h2>🕯 Candle-close markets — "the last moment doesn't matter, because nobody knows it"</h2>
+    <div class="row" style="margin-bottom:8px"><span class="pill amber">Roadmap — program v2 design, not live on devnet yet</span><span class="small">Checked Dec 8: no candle-close market exists on-chain today; TWAP markets above are the live defense. This panel is the design, labeled as such.</span></div>
+    <div class="small" style="margin-bottom:8px">TWAP already dilutes a last-second spike. Candle-close removes the attacker's timing entirely: the effective close is <b>drawn from the hash of the window-end slot</b> — a hash that does not exist while betting is open, so the drawn slot inside the closing window is unknowable to every bettor. A spike timed "at the bell" is aiming at a moment nobody knows — to be safe the attacker must sustain the spike across the <i>whole</i> candidate interval, multiplying the manipulation cost above by the interval length. Bets placed after the drawn slot are refunded in full and never counted; settlement TWAP still ends at the resolve crank, so both defenses stack.</div>
+    <svg viewBox="0 0 640 120" style="width:100%;max-width:640px;background:#030712;border:1px solid #1f2937;border-radius:8px" role="img" aria-label="Candle-close timeline: betting window, TWAP window, hidden drawn close instant revealed after the window ends">
+      <rect x="20" y="45" width="600" height="14" fill="#1f2937"/>
+      <rect x="20" y="45" width="360" height="14" fill="#065f46"/>
+      <rect x="380" y="45" width="180" height="14" fill="#92400e"/>
+      <text x="20" y="35" fill="#9ca3af" font-size="11">betting open</text>
+      <text x="380" y="35" fill="#f59e0b" font-size="11">candidate close interval</text>
+      <line x1="470" y1="30" x2="470" y2="75" stroke="#f87171" stroke-dasharray="4 3"/>
+      <text x="455" y="25" fill="#f87171" font-size="12">? drawn close</text>
+      <text x="470" y="92" fill="#9ca3af" font-size="11" text-anchor="middle">hash committed at creation · revealed after window end</text>
+      <text x="20" y="92" fill="#34d399" font-size="11">TWAP prints accumulate</text>
+      <text x="560" y="92" fill="#9ca3af" font-size="11">settle</text>
+    </svg>
+    <div class="small" style="margin-top:8px">Why it works: (1) the drawn slot is unknowable during the window (it derives from a future slot hash), so there is no "last second" to snipe; (2) sustaining a spike across the whole interval costs interval-length × the per-second TWAP weight — see the Manipulation Cost figures above; (3) the keeper G8 check and TWAP sufficiency rules still apply at settlement. Shipping plan: program v2 adds the candle config + draw/settle instructions; the Attack Lab gains a drawn-close mode. Until then, TWAP + caps are the live, proven layer.</div>
+  </section>
+
+  <section class="card" id="blinks">
+    <h2>⚡ Blinks / Solana Actions — bet from a link</h2>
+    <div class="small" style="margin-bottom:8px">Solana Actions groundwork, honest about static hosting: <b>GET metadata is live</b> (static JSON per open market, Actions-spec shaped) and <b>actions.json</b> maps <code>/market/*</code> to it. A spec <b>POST</b> transaction endpoint cannot run on GitHub Pages, so the transaction builder runs <b>in this page</b> (same guarded pm-AMM path as manual trading) — open a Blink link and the bet card below pre-fills. Hosted-POST roadmap: <a href="https://github.com/2t2ot/perpguard-markets/blob/main/BLINKS.md" target="_blank" rel="noopener">BLINKS.md ↗</a>.</div>
+    <div class="row"><a href="actions.json" target="_blank" rel="noopener">actions.json ↗</a><span class="small" id="blinkList">Loading market action links…</span></div>
+    <div id="blinkCard" style="margin-top:10px"></div>
+  </section>
+
   <section class="card" id="pmamm">
     <h2>Trade on the real pm-AMM <span class="pill" id="pmMode">loading…</span></h2>
     <div class="sub" style="max-width:none">These are live markets on the real <b>PREDICT pm-AMM program</b> (<a href="https://explorer.solana.com/address/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet" target="_blank" rel="noopener">GV1F…N16y ↗</a>) — Paradigm's dynamic pm-AMM with time-decaying liquidity. Prices, pools, swaps and claims below are read from and written to devnet directly from your browser. Our markets settle in <b>PerpGuard test-USDC</b> (the canonical mUSDC faucet hit its daily cap; same program, same instructions — collateral is a per-market parameter). Canonical mUSDC markets from the reference-app ecosystem are listed separately and are faucet-funded.</div>
@@ -437,6 +497,118 @@ function twapDetail(feed, now, window) {
   return { twap: ok ? Number(w / dt) / 1e6 : null, used, span, ok, pts };
 }
 function twapOf(feed, now, window) { return twapDetail(feed, now, window).twap; }
+// PerpGuard Attack Lab math — mirrors on-chain compute_twap (programs/perpguard/src/lib.rs)
+// and the place_bet caps (MAX_SIDE_SHARE_BPS=3000, active when pool_after > 4*max_bet).
+// Pure functions: runs in the demo page and in the node harness. No transactions, read-only.
+(function (root) {
+  "use strict";
+  function twapFromPrints(prints, now, windowSecs) {
+    // prints: [[ts, priceUsd], ...] oldest->newest. Weight = time until next print (or now),
+    // exactly like compute_twap: prints older than now-window are skipped.
+    let w = 0, dt = 0, used = 0, first = 0;
+    for (let i = 0; i < prints.length; i++) {
+      const ts = prints[i][0], price = prints[i][1];
+      if (ts < now - windowSecs) continue;
+      const next = i + 1 < prints.length ? prints[i + 1][0] : now;
+      const d = Math.max(0, next - ts);
+      if (!used) first = ts;
+      w += price * d; dt += d; used++;
+    }
+    const span = used ? now - first : 0;
+    const ok = used >= 3 && dt > 0 && span >= windowSecs / 2;
+    return { twap: dt > 0 ? w / dt : null, used: used, span: span, ok: ok, totalWeight: dt };
+  }
+  function outcomeOf(twap, strike, above) {
+    if (twap === null || !(strike > 0)) return null;
+    return above ? (twap >= strike ? "YES" : "NO") : (twap < strike ? "YES" : "NO");
+  }
+  // Build a print series over [0, window]: fair prints every cadence, then a spike segment
+  // of spikeSecs at the end (spike prints every cadence, first one exactly at window-spikeSecs).
+  function buildScenario(o) {
+    const W = o.window, c = Math.max(1, o.cadence), D = Math.min(Math.max(0, o.spikeSecs), W);
+    const spikePrice = o.fair * (1 + o.spikePct / 100);
+    const prints = [];
+    const spikeStart = W - D;
+    for (let t = 0; t < spikeStart; t += c) prints.push([t, o.fair]);
+    if (D > 0) { for (let t = spikeStart; t < W; t += c) prints.push([t, spikePrice]); }
+    else if (!prints.length || prints[prints.length - 1][0] < W) prints.push([Math.max(0, W - c), o.fair]);
+    const withSpike = twapFromPrints(prints, W, W);
+    const fairPrints = []; for (let t = 0; t < W; t += c) fairPrints.push([t, o.fair]);
+    const without = twapFromPrints(fairPrints, W, W);
+    const spikePrints = D > 0 ? Math.ceil(D / c) : 0;
+    return { prints: prints, spikePrice: spikePrice, spikePrints: spikePrints,
+      twapWith: withSpike.twap, twapWithout: without.twap, okWith: withSpike.ok, usedWith: withSpike.used,
+      liftPct: (withSpike.twap && o.fair > 0) ? (withSpike.twap / o.fair - 1) * 100 : null,
+      outcomeWith: outcomeOf(withSpike.twap, o.strike, o.above),
+      outcomeWithout: outcomeOf(without.twap, o.strike, o.above),
+      singlePrintOutcome: outcomeOf(spikePrice, o.strike, o.above) };
+  }
+  // Manipulation cost: TWAP lift from a sustained spike = spikePct * (spikeSecs / window)
+  // (time-weighting). Invert: seconds & prints needed for a target lift.
+  function manipulationCost(o) {
+    const s = Math.abs(o.spikePct), t = Math.abs(o.targetPct);
+    if (!(s > 0) || !(o.window > 0)) return { secs: null, prints: null, feasible: false };
+    const secs = o.window * t / s;
+    const prints = secs > 0 ? Math.max(1, Math.ceil(secs / Math.max(1, o.cadence))) : 0;
+    return { secs: secs, prints: prints, feasible: secs <= o.window };
+  }
+  function flipCost(o) {
+    // Signed TWAP move (%) needed to reach the strike from fair.
+    if (!(o.fair > 0) || !(o.strike > 0)) return { neededPct: null, secs: null, prints: null, feasible: false, direction: null };
+    const needed = (o.strike / o.fair - 1) * 100; // + means TWAP must rise to strike
+    const upHelps = o.above ? needed > 0 : needed < 0; // up-spike moves toward YES only for "above" markets below strike
+    const already = o.above ? o.fair >= o.strike : o.fair < o.strike;
+    if (already) return { neededPct: needed, secs: 0, prints: 0, feasible: true, direction: "already" };
+    if (!upHelps) return { neededPct: needed, secs: null, prints: null, feasible: false, direction: "down-spike-needed" };
+    const mc = manipulationCost({ window: o.window, cadence: o.cadence, spikePct: o.spikePct, targetPct: Math.abs(needed) });
+    return { neededPct: needed, secs: mc.secs, prints: mc.prints, feasible: mc.feasible, direction: "up" };
+  }
+  // Whale cap: mirrors place_bet — bet <= maxBet; if pool_after > 4*maxBet then
+  // (existing+bet)/(sidePool+bet) <= 30%.
+  function whaleCap(o) {
+    const side = Math.max(0, o.sidePool), maxBet = Math.max(0, o.maxBet), bet = Math.max(0, o.bet), ex = Math.max(0, o.existing || 0);
+    const poolAfter = side + bet;
+    const sharePct = poolAfter > 0 ? (ex + bet) / poolAfter * 100 : 0;
+    const capActive = poolAfter > 4 * maxBet;
+    let maxAllowed = maxBet;
+    if (side + maxBet > 4 * maxBet) { // cap binds at max bet: solve (ex+B)/(side+B)<=0.30
+      maxAllowed = Math.min(maxBet, Math.max(0, (0.30 * side - ex) / 0.70));
+    }
+    const blockedAbs = bet > maxBet;
+    const blockedShare = capActive && sharePct > 30;
+    const totalBefore = side + Math.max(0, o.otherPool);
+    const impliedBefore = totalBefore > 0 ? side / totalBefore * 100 : 50;
+    const totalAfter = totalBefore + bet;
+    const impliedAfter = totalAfter > 0 ? (side + bet) / totalAfter * 100 : 50;
+    return { sharePct: sharePct, capActive: capActive, maxAllowed: maxAllowed,
+      blocked: blockedAbs || blockedShare, blockedAbs: blockedAbs, blockedShare: blockedShare,
+      impliedBefore: impliedBefore, impliedAfter: impliedAfter,
+      payoutMultiple: (side + bet) > 0 ? totalAfter / (side + bet) : null };
+  }
+  // Tonight's real v2 attack (guard-demo/evidence.json proofs.spike): 7 on-chain prints,
+  // resolve cranked at close+2 (on-chain clock 1796746937) -> TWAP $60.957378.
+  const V2_REPLAY = {
+    fair: 58.99806423, strike: 70.8, above: true, window: 120, spikePct: 40, spikeSecs: 9, betSol: 0.05,
+    prints: [[1796746834, 58.909174], [1796746854, 58.895844], [1796746874, 58.855048], [1796746893, 58.863756], [1796746909, 58.88889], [1796746922, 58.918717], [1796746928, 82.5973]],
+    resolveTs: 1796746937, spikePrice: 82.5973, onchainTwap: 60.957378,
+    market: "6oQt3ZR78g1xZF8pp8xbjesNAhfH844xzCdVsSKsZH3o",
+    txs: { spike: "4c2Bs8UGGtTKbQys2puzckpkoCWhmwNgYyaLcZ4KoyZCWuTDcJ33Rn31VJcRQM9rJuUUJMt256jjzQBWbkmuUvHw",
+      resolve: "3G6hjSVLJ2mdNnZwAJJCXHBEvKfbarkhrh1PHBtZzojcshV8s4xfFnZPnpevitovMAfpzoSA4xaR1SQ318cU3QrQ",
+      claim: "2g8ZEHX9Z1aLXBFbcoSYM7rBgDTkFBS89dohJghwc1yYY87e7ZcT6VbjK2hWJ2hwyQeXw4zRNp6KZcU7KX7kLMiB" }
+  };
+  function replayV2() {
+    const r = twapFromPrints(V2_REPLAY.prints, V2_REPLAY.resolveTs, V2_REPLAY.window);
+    return { twap: r.twap, used: r.used, span: r.span, ok: r.ok,
+      liftPct: (r.twap / V2_REPLAY.fair - 1) * 100,
+      outcome: outcomeOf(r.twap, V2_REPLAY.strike, true),
+      singlePrintOutcome: outcomeOf(V2_REPLAY.spikePrice, V2_REPLAY.strike, true) };
+  }
+  const api = { twapFromPrints: twapFromPrints, outcomeOf: outcomeOf, buildScenario: buildScenario,
+    manipulationCost: manipulationCost, flipCost: flipCost, whaleCap: whaleCap, V2_REPLAY: V2_REPLAY, replayV2: replayV2 };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.LabMath = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
 function fmtCountdown(closeTime) {
   const left = Number(closeTime) - Math.floor(Date.now() / 1000);
   if (left <= 0) return "closed";
@@ -501,6 +673,7 @@ function renderMarkets() {
       <div class="bar"><div style="width:${pct}%"></div></div>
       <div class="small">YES ${yes.toFixed(3)} SOL · NO ${no.toFixed(3)} SOL · implied YES ${pct}% · ${m.totalBets} bets</div>
       ${thr}${rtwap}
+      ${m.resolveMode === 0 && m.kind === 0 ? (() => { const mc = LabMath.manipulationCost({ window: Number(m.twapWindow), cadence: 20, spikePct: 40, targetPct: 5 }); const px = window.__pythPrice; const atRisk = px ? " · ≈ $" + (Number(m.maxBet) / LAMPORTS * px).toFixed(2) + " at risk (max capped bet)" : ""; return '<div class="small">🛡 Manipulation cost: moving TWAP +5% needs a +40% spike sustained ≥' + Math.ceil(mc.secs) + 's (' + mc.prints + ' print' + (mc.prints > 1 ? 's' : '') + ' @20s keeper cadence)' + atRisk + ' — <a href="#attacklab">try it in the Attack Lab</a></div>'; })() : ""}
       <div class="small">${m.state === 1 ? "Closed" : "Closes in <b data-close=\"" + m.closeTime + "\">" + fmtCountdown(m.closeTime) + "</b>"}</div>
       <div class="row"><button data-trade="${m.addr}">Trade this market</button>
       <a href="${EXPLORER(m.addr)}" target="_blank" rel="noopener">Explorer ↗</a></div>
@@ -733,7 +906,7 @@ async function fetchPythSol() {
 async function showPythNow() {
   try {
     const p = await fetchPythSol();
-    $("pythNow").textContent = "$" + p.price.toFixed(2) + " · " + p.age + "s · " + p.confBps.toFixed(1) + "bps ✓G1-G7";
+    window.__pythPrice = p.price; $("pythNow").textContent = "$" + p.price.toFixed(2) + " · " + p.age + "s · " + p.confBps.toFixed(1) + "bps ✓G1-G7";
     const ap = $("attackPyth"); if (ap) ap.textContent = "SOL/USD $" + p.price.toFixed(2) + " accepted (age " + p.age + "s, " + p.confBps.toFixed(1) + " bps, G1–G7 ✓)";
   } catch (e) { $("pythNow").textContent = "guard: " + e.message; const ap = $("attackPyth"); if (ap) ap.textContent = "guard rejected current print: " + e.message; }
 }
@@ -1209,6 +1382,168 @@ setInterval(() => {
 async function refreshTick() { await loadAll(); await loadPmMarkets(); loadPmAmm(); lastLiveTs = Date.now(); }
 setInterval(refreshTick, 30000);
 loadAll(); loadPmAmm(); showPythNow(); loadPmMarkets(); setTimeout(loadActivity, 4000);
+
+// ===== Attack Lab (read-only simulation; math = LabMath, mirrors compute_twap + place_bet caps) =====
+const labState = { mode: "live", fair: null, fairSrc: "", window: 120, strike: null, above: true, cadence: 20, cadenceSrc: "keeper cadence 20s (default)", yes: 0.05, no: 0.05, maxBet: 0.5, label: "Synthetic: SOL above 1.20× live Pyth (v2 shape)", feedPrints: null };
+const labFmt = (v, d) => (v === null || v === undefined || !isFinite(v)) ? "–" : "$" + Number(v).toFixed(d === undefined ? 2 : d);
+const labNum = (v, d) => (v === null || v === undefined || !isFinite(v)) ? "–" : Number(v).toFixed(d === undefined ? 2 : d);
+function labPopulateMarkets() {
+  const sel = $("labMarket"); if (!sel) return;
+  const cur = sel.value;
+  const opts = ['<option value="synthetic">Synthetic: SOL above 1.20× live Pyth (v2 shape)</option>'];
+  (allMarkets || []).filter(m => m.kind === 0 && m.resolveMode === 0).forEach(m => {
+    opts.push('<option value="' + m.addr + '">' + esc(m.question) + (m.state === 1 ? " (resolved)" : "") + '</option>');
+  });
+  sel.innerHTML = opts.join("");
+  if (cur) sel.value = cur;
+}
+async function labLoadLive() {
+  labState.mode = "live"; $("labReplayLinks").innerHTML = "";
+  labPopulateMarkets();
+  try {
+    const p = await fetchPythSol();
+    labState.fair = p.price; labState.fairSrc = "live Pyth SOL/USD (age " + p.age + "s, " + p.confBps.toFixed(1) + " bps, G1–G7 ✓)";
+  } catch (e) {
+    labState.fair = LabMath.V2_REPLAY.fair; labState.fairSrc = "snapshot fallback: v2 fair price $" + LabMath.V2_REPLAY.fair.toFixed(2) + " (Pyth fetch failed: " + e.message + ")";
+  }
+  const sel = $("labMarket").value;
+  const m = (allMarkets || []).find(x => x.addr === sel);
+  if (m) {
+    labState.window = Number(m.twapWindow) || 120;
+    labState.strike = Number(m.threshold) / 1e6; labState.above = m.above;
+    labState.yes = Number(m.yes) / LAMPORTS; labState.no = Number(m.no) / LAMPORTS;
+    labState.maxBet = Number(m.maxBet) / LAMPORTS; labState.label = m.question;
+    labState.cadence = 20; labState.cadenceSrc = "keeper cadence 20s (feed unread)";
+    try {
+      const fi = await conn().getAccountInfo(m.feed);
+      if (fi) {
+        const feed = decodeFeed(fi.data); const pts = feedPoints(feed);
+        labState.feedPrints = pts.length;
+        if (pts.length > 1) {
+          const gaps = []; for (let i = 1; i < pts.length; i++) gaps.push(pts[i][0] - pts[i - 1][0]);
+          gaps.sort((a, b) => a - b);
+          const med = gaps[Math.floor(gaps.length / 2)];
+          if (med > 0) { labState.cadence = Math.min(60, Math.max(5, med)); labState.cadenceSrc = "median gap of " + pts.length + " on-chain feed prints"; }
+        }
+      }
+    } catch (e) { /* cadence stays labeled default */ }
+  } else {
+    labState.window = 120; labState.strike = labState.fair * 1.2; labState.above = true;
+    labState.yes = 0.05; labState.no = 0.05; labState.maxBet = 0.5;
+    labState.label = "Synthetic: SOL above 1.20× live Pyth (v2 shape)"; labState.feedPrints = null;
+    labState.cadence = 20; labState.cadenceSrc = "keeper cadence 20s (v2 prints were 13–20s apart)";
+  }
+  $("labDur").max = labState.window;
+  $("labStateLine").textContent = labState.label + " · window " + labState.window + "s · cadence " + labState.cadence + "s (" + labState.cadenceSrc + ") · " + labState.fairSrc;
+  labRender();
+}
+function labChart(prints, t0, t1, twapWith, twapWithout, strike) {
+  const W = 640, H = 170, pad = 34;
+  const prices = prints.map(p => p[1]).concat([strike, twapWith || 0, twapWithout || 0]).filter(v => v > 0);
+  let lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
+  const rng = (hi - lo) || 1; lo -= rng * 0.08; hi += rng * 0.08;
+  const X = t => pad + (t - t0) / Math.max(1, t1 - t0) * (W - pad - 8);
+  const Y = v => H - 22 - (v - lo) / (hi - lo) * (H - 44);
+  let path = "";
+  prints.forEach((p, i) => {
+    const nx = i + 1 < prints.length ? prints[i + 1][0] : t1;
+    path += (i === 0 ? "M" : "L") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1) + " L" + X(nx).toFixed(1) + " " + Y(p[1]).toFixed(1) + " ";
+  });
+  const line = (v, color, dash, label) => v ? '<line x1="' + pad + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - 8) + '" y2="' + Y(v).toFixed(1) + '" stroke="' + color + '" stroke-dasharray="' + dash + '"/><text x="' + (W - 10) + '" y="' + (Y(v) - 3).toFixed(1) + '" fill="' + color + '" font-size="10" text-anchor="end">' + label + " " + labFmt(v) + "</text>" : "";
+  return '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;max-width:640px;background:#030712;border:1px solid #1f2937;border-radius:8px">' +
+    '<path d="' + path + '" fill="none" stroke="#34d399" stroke-width="2"/>' +
+    line(strike, "#f87171", "5 3", "strike") + line(twapWith, "#f59e0b", "2 2", "TWAP w/ spike") + line(twapWithout, "#60a5fa", "2 4", "TWAP no spike") +
+    '<text x="' + pad + '" y="' + (H - 6) + '" fill="#9ca3af" font-size="10">print price held until next print (time-weighting) · resolve at right edge</text></svg>';
+}
+function labRender() {
+  const spikePct = parseFloat($("labSpike").value), dur = parseFloat($("labDur").value), bet = parseFloat($("labBet").value);
+  $("labSpikeVal").textContent = "+" + spikePct + "%";
+  $("labDurVal").textContent = dur + "s";
+  $("labBetVal").textContent = bet.toFixed(2) + " SOL";
+  const fair = labState.fair, strike = labState.strike, W = labState.window, cad = labState.cadence;
+  let r, prints, t0, t1;
+  if (labState.mode === "replay") {
+    const rp = LabMath.replayV2();
+    r = { twapWith: rp.twap, twapWithout: LabMath.V2_REPLAY.fair, liftPct: rp.liftPct, outcomeWith: rp.outcome, outcomeWithout: "NO", singlePrintOutcome: rp.singlePrintOutcome, spikePrice: LabMath.V2_REPLAY.spikePrice, spikePrints: 1 };
+    prints = LabMath.V2_REPLAY.prints; t0 = prints[0][0] - 6; t1 = LabMath.V2_REPLAY.resolveTs;
+    $("labPrintsVal").textContent = "1 spike print (held 9s to resolve)";
+  } else {
+    r = LabMath.buildScenario({ fair: fair, window: W, cadence: cad, spikePct: spikePct, spikeSecs: dur, strike: strike, above: labState.above });
+    prints = r.prints; t0 = 0; t1 = W;
+    $("labPrintsVal").textContent = r.spikePrints + " spike print" + (r.spikePrints === 1 ? "" : "s");
+  }
+  $("labFair").textContent = labFmt(fair) + (labState.mode === "replay" ? " (v2 fair)" : "");
+  $("labSpikePrice").textContent = labFmt(r.spikePrice);
+  $("labStrike").textContent = labFmt(strike) + (labState.above ? " (YES if TWAP ≥)" : " (YES if TWAP <)");
+  $("labTwapWithout").textContent = labFmt(r.twapWithout);
+  $("labTwapWith").textContent = labFmt(r.twapWith);
+  $("labLift").textContent = (r.liftPct === null ? "–" : "+" + r.liftPct.toFixed(2) + "% (spike was +" + spikePct + "%)");
+  const flipped = r.outcomeWith !== r.outcomeWithout;
+  $("labOutcome").innerHTML = (r.outcomeWith || "–") + (flipped ? ' <span class="pill red">FLIPPED</span>' : ' <span class="pill green">unchanged</span>');
+  $("labSingle").textContent = (r.singlePrintOutcome || "–") + (r.singlePrintOutcome !== r.outcomeWith ? " — TWAP saved the market" : "");
+  $("labChart").innerHTML = labChart(prints, t0, t1, r.twapWith, r.twapWithout, strike);
+  const atRiskUsd = bet * fair;
+  $("labVerdict").innerHTML = flipped
+    ? '<div class="guard" style="border-color:#7f1d1d">⚠ <b>Outcome flips at these settings</b> — sustained +' + spikePct + "% for " + dur + "s moves TWAP enough. That is the point of the Manipulation Cost below: it prices exactly how long the attacker must hold the spike, in prints and seconds, while the keeper G8 layer rejects the first print and their bet stays at risk.</div>"
+    : '<div class="guard" style="border-color:#065f46">✅ <b>Attack fails:</b> a +' + spikePct + "% spike held " + dur + "s moves settlement TWAP only " + (r.liftPct === null ? "–" : "+" + r.liftPct.toFixed(2) + "%") + " — outcome <b>" + r.outcomeWith + ", unchanged</b>. The attacker's " + bet.toFixed(2) + " SOL bet (≈ " + labFmt(atRiskUsd) + " at risk) is lost to the honest side, exactly as in tonight's v2 proof.</div>";
+  const mc5 = LabMath.manipulationCost({ window: W, cadence: cad, spikePct: spikePct, targetPct: 5 });
+  const fc = LabMath.flipCost({ fair: fair, strike: strike, above: labState.above, window: W, cadence: cad, spikePct: spikePct });
+  const cappedAtRisk = labState.maxBet * fair;
+  const feesUsd = (mc5.prints || 0) * 0.000005 * fair;
+  let mcTxt = "Cost to move TWAP by +5% ≈ <b>" + labFmt(cappedAtRisk) + " at risk</b> (max capped bet " + labState.maxBet.toFixed(3) + " SOL — lost if TWAP holds) + <b>" + mc5.prints + " print" + (mc5.prints === 1 ? "" : "s") + " sustained over " + Math.ceil(mc5.secs) + "s</b> at +" + spikePct + "% (print fees ≈ " + labFmt(feesUsd, 4) + "). Window " + W + "s · cadence " + cad + "s. Layer 1 (keeper G8) rejects a +" + spikePct + "% print at ingest (&gt;5% deviation) — this is the layer-2 TWAP cost with the keeper bypassed.";
+  if (fc.direction === "already") mcTxt += "<br>Flip cost: fair price already settles " + r.outcomeWithout + " — an up-spike only widens the margin.";
+  else if (fc.direction === "down-spike-needed") mcTxt += "<br>Flip cost: an <b>up</b>-spike cannot flip this market (needs TWAP " + labNum(fc.neededPct, 1) + "%); a down-spike of the same size faces the identical time-weighting.";
+  else mcTxt += "<br>Cost to <b>flip the outcome</b>: TWAP must move " + labNum(fc.neededPct, 1) + "% → sustain +" + spikePct + "% for <b>" + Math.ceil(fc.secs) + "s (" + fc.prints + " prints)</b>" + (fc.feasible ? "." : " — longer than the whole window: impossible in one window at this spike size.");
+  $("labMc").innerHTML = mcTxt;
+  const wc = LabMath.whaleCap({ sidePool: labState.yes, otherPool: labState.no, maxBet: labState.maxBet, bet: bet, existing: 0 });
+  $("labWhale").innerHTML = "YES pool " + labState.yes.toFixed(3) + " SOL · NO pool " + labState.no.toFixed(3) + " SOL · max bet " + labState.maxBet.toFixed(3) + " SOL. A fresh wallet betting <b>" + bet.toFixed(2) + " SOL</b> on YES would hold <b>" + wc.sharePct.toFixed(1) + "%</b> of the YES side → " +
+    (wc.blocked ? "<b>BLOCKED on-chain</b> (" + (wc.blockedAbs ? "InvalidAmount 6011: over max bet" : "PositionCapExceeded 6012: over the 30% cap") + "). Max allowed here: <b>" + wc.maxAllowed.toFixed(3) + " SOL</b>." : "<b>allowed</b> (within caps) — implied YES moves " + wc.impliedBefore.toFixed(1) + "% → " + wc.impliedAfter.toFixed(1) + "%, payout multiple " + labNum(wc.payoutMultiple, 2) + "×.") +
+    " Either way the bet cannot move settlement: oracle markets resolve from TWAP, not from pool odds.";
+  const shareClamped = Math.min(100, wc.sharePct);
+  $("labWhaleBar").innerHTML = '<div style="position:relative;height:14px;background:#1f2937;border-radius:6px;overflow:hidden"><div style="width:' + shareClamped.toFixed(1) + '%;height:100%;background:' + (wc.blocked ? "#dc2626" : "#059669") + '"></div><div style="position:absolute;left:30%;top:0;bottom:0;width:2px;background:#f59e0b"></div></div><div class="small">side share ' + wc.sharePct.toFixed(1) + '% · amber line = 30% cap wall' + (wc.capActive ? "" : " (cap activates once side pool &gt; 4× max bet)") + "</div>";
+}
+function labReplay() {
+  labState.mode = "replay";
+  labState.fair = LabMath.V2_REPLAY.fair; labState.strike = LabMath.V2_REPLAY.strike; labState.above = true;
+  labState.window = 120; labState.cadence = 20; labState.yes = 0.05; labState.no = 0.05; labState.maxBet = 0.5;
+  $("labSpike").value = 40; $("labDur").value = 9; $("labBet").value = 0.05;
+  $("labStateLine").textContent = "REPLAY: tonight's real v2 attack — 7 on-chain prints, spike $82.5973 at 1796746928, resolve cranked at close+2 (on-chain 1796746937), strike $70.80 (1.20× fair $59.00).";
+  const T = s => '<a href="https://explorer.solana.com/tx/' + s + '?cluster=devnet" target="_blank" rel="noopener">';
+  $("labReplayLinks").innerHTML = "Receipts: " + T(LabMath.V2_REPLAY.txs.spike) + "spike print tx ↗</a> · " + T(LabMath.V2_REPLAY.txs.resolve) + "settlement tx ↗</a> · " + T(LabMath.V2_REPLAY.txs.claim) + "honest claim tx ↗</a> · " + '<a href="https://explorer.solana.com/address/' + LabMath.V2_REPLAY.market + '?cluster=devnet" target="_blank" rel="noopener">demo market ↗</a> — attacker bet YES 0.05 SOL and lost it; honest NO bettor claimed 0.100 SOL. Drag the sliders to leave replay mode and attack the live state.';
+  labRender();
+}
+["labSpike", "labDur", "labBet"].forEach(id => { const el = $(id); if (el) el.addEventListener("input", () => { if (labState.mode === "replay") { labState.mode = "live"; $("labReplayLinks").innerHTML = ""; } labRender(); }); });
+if ($("labReplayBtn")) $("labReplayBtn").onclick = labReplay;
+if ($("labLiveBtn")) $("labLiveBtn").onclick = labLoadLive;
+if ($("labMarket")) $("labMarket").addEventListener("change", labLoadLive);
+setTimeout(labLoadLive, 2500);
+setInterval(labPopulateMarkets, 15000);
+// ===== Blinks in-page flow (GET metadata static; tx built in-page — see BLINKS.md) =====
+function blinkShow() {
+  const q = new URLSearchParams(location.search);
+  if (!q.get("blink")) { blinkListLinks(); return; }
+  const mkt = q.get("market") || "", side = (q.get("side") || "yes").toLowerCase(), amt = q.get("amount") || "5";
+  const snap = (typeof PM_SNAP !== "undefined" ? PM_SNAP.markets : []).find(m => m.addr === mkt);
+  const title = snap ? snap.name : "PerpGuard market";
+  $("blinkCard").innerHTML = '<div class="guard" style="border-color:#1d4ed8">⚡ <b>Blink: ' + esc(title) + '</b><br><span class="small">Bet ' + (side === "no" ? "NO" : "YES") + " · $" + esc(amt) + ' test-USDC on devnet. This page builds the transaction in your browser (static hosting has no Actions POST endpoint — hosted-POST roadmap in BLINKS.md). The same PerpGuard guard checks run before signing.</span><div class="row" style="margin-top:8px"><button class="big" id="blinkConfirm">Confirm bet</button><span class="small" id="blinkMsg"></span></div></div>';
+  document.getElementById("blinks").scrollIntoView();
+  $("blinkConfirm").onclick = () => {
+    pmSel = mkt; pmSide = side === "no" ? "no" : "yes"; pmMode = "buy";
+    $("pmAmount").value = amt;
+    if (typeof pmRenderTrade === "function") pmRenderTrade();
+    document.getElementById("pmamm").scrollIntoView();
+    if (!wallet) { $("blinkMsg").textContent = "Connect a wallet (⚡ Try instantly or Phantom) — your bet is pre-filled below."; return; }
+    if (typeof pmExec === "function") pmExec();
+  };
+  blinkListLinks();
+}
+function blinkListLinks() {
+  const el = $("blinkList"); if (!el || typeof PM_SNAP === "undefined") return;
+  const open = PM_SNAP.markets.filter(m => !m.resolved);
+  el.innerHTML = open.map(m => '<a href="actions/market/' + m.addr + '.json" target="_blank" rel="noopener">' + esc(m.name) + ' ↗</a>').join(" · ");
+}
+setTimeout(blinkShow, 1500);
+
 log("PerpGuard ready. Judges: 1) live metrics 2) ⚡ Try instantly (burner) or connect wallet 3) trade the real pm-AMM 4) ATTACK BLOCKED guards 5) verify on Explorer.");
 </script>
 </body>
