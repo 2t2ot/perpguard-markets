@@ -10,7 +10,7 @@
   body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0b0f14; color:#e6edf3; }
   header { padding:20px; border-bottom:1px solid #1f2937; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
   h1 { font-size:22px; margin:0; } h1 span { color:#34d399; }
-  .sub { color:#9ca3af; font-size:13px; max-width:640px; }
+  .sub { color:#9ca3af; font-size:13px; max-width:680px; }
   main { max-width:980px; margin:0 auto; padding:16px; display:grid; gap:16px; }
   .card { background:#111827; border:1px solid #1f2937; border-radius:12px; padding:16px; }
   .card h2 { margin:0 0 10px; font-size:16px; }
@@ -19,11 +19,35 @@
   input, select { background:#0b0f14; color:#e6edf3; border:1px solid #374151; border-radius:8px; padding:8px; min-width:0; }
   button { background:#065f46; color:#ecfdf5; border:1px solid #059669; border-radius:8px; padding:9px 14px; cursor:pointer; font-weight:600; }
   button.secondary { background:#1f2937; border-color:#4b5563; color:#e6edf3; }
+  button.big { font-size:15px; padding:12px 20px; }
+  button.yes { background:#065f46; border-color:#34d399; }
+  button.no { background:#7f1d1d; border-color:#f87171; }
+  button.sel { outline:2px solid #fbbf24; outline-offset:1px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
   .stat { background:#0b0f14; border:1px solid #1f2937; border-radius:10px; padding:10px; }
   .stat b { display:block; font-size:18px; } .stat span { font-size:11px; color:#9ca3af; }
+  .stat a { color:#34d399; text-decoration:none; }
   #log { white-space:pre-wrap; font-family:ui-monospace, monospace; font-size:12px; background:#030712; border:1px solid #1f2937; border-radius:10px; padding:10px; max-height:220px; overflow:auto; }
   .pill { font-size:11px; border:1px solid #374151; border-radius:999px; padding:2px 8px; color:#9ca3af; }
+  .pill.green { color:#34d399; border-color:#065f46; } .pill.amber { color:#fbbf24; border-color:#92400e; }
+  .pill.red { color:#f87171; border-color:#7f1d1d; } .pill.blue { color:#60a5fa; border-color:#1e3a5f; }
+  a { color:#60a5fa; }
+  .tour { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  .step { background:#0b0f14; border:1px solid #1f2937; border-radius:10px; padding:12px; }
+  .step b.num { display:inline-block; background:#065f46; color:#ecfdf5; border-radius:50%; width:22px; height:22px; text-align:center; line-height:22px; margin-right:6px; font-size:13px; }
+  .mkt { background:#0b0f14; border:1px solid #1f2937; border-radius:10px; padding:12px; display:grid; gap:6px; }
+  .mkt .q { font-weight:700; font-size:15px; }
+  .bar { height:10px; border-radius:5px; background:#7f1d1d; overflow:hidden; }
+  .bar > div { height:100%; background:#059669; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border:1px solid #1f2937; padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#0b0f14; color:#9ca3af; font-weight:600; }
+  .guard { background:#0b0f14; border:1px solid #065f46; border-radius:10px; padding:10px; font-size:13px; }
+  .guard b { color:#34d399; }
+  code, pre { font-family:ui-monospace, monospace; font-size:12px; }
+  pre { background:#030712; border:1px solid #1f2937; border-radius:10px; padding:10px; overflow:auto; white-space:pre-wrap; }
+  details summary { cursor:pointer; color:#9ca3af; font-size:13px; }
+  .small { font-size:12px; color:#9ca3af; }
 </style>
 </head>
 <body>
@@ -31,25 +55,165 @@
   <div>
     <h1>Perp<span>Guard</span> Markets</h1>
     <div class="sub">Prediction markets + perp-lite on Solana with manipulation-resistant resolution:
-    TWAP-oracle settlement, per-wallet caps, idempotent bets, permissionless liquidation. Devnet demo.</div>
+    TWAP-oracle settlement, per-wallet caps, idempotent bets, permissionless liquidation. <b>Devnet demo</b> — test SOL only, no real funds.</div>
   </div>
-  <div class="row"><span class="pill">devnet</span><button id="connectBtn">Connect wallet</button></div>
+  <div class="row"><span class="pill green">Solana devnet</span><button id="burnerBtn" class="big">⚡ Try instantly — no wallet needed</button><button id="connectBtn" class="big secondary">Connect Phantom/Solflare</button></div>
 </header>
 <main>
   <section class="card">
+    <h2>🏆 For judges — verify everything in 60 seconds</h2>
+    <div class="tour">
+      <div class="step"><b class="num">1</b><b>Live metrics (10s)</b><br><span class="small">Markets, trades, volume and resolutions read live from devnet RPC — every number links to Solana Explorer.</span><br><a href="#metrics">↓ Live metrics</a></div>
+      <div class="step"><b class="num">2</b><b>One-click trade (30s)</b><br><span class="small">No wallet extension? Hit <b>⚡ Try instantly</b> — a devnet burner wallet is created and funded in your browser, then YES/NO in one click. Caps, cutoff and idempotency enforced on-chain.</span><br><a href="#trade">↓ Trade panel</a></div>
+      <div class="step"><b class="num">3</b><b>Resolution proof (10s)</b><br><span class="small">TWAP prints, the ≥3-prints rule, settled markets and payout transactions — a last-second spike can't decide the outcome.</span><br><a href="#resolution">↓ Resolution proof</a></div>
+      <div class="step"><b class="num">4</b><b>Verify on Explorer (10s)</b><br><span class="small">Both programs, every market and every trade are public on devnet.</span><br><a href="https://explorer.solana.com/address/t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t?cluster=devnet" target="_blank" rel="noopener">PerpGuard program ↗</a><br><a href="https://explorer.solana.com/address/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet" target="_blank" rel="noopener">pm-AMM program ↗</a></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="pill amber">Need test SOL?</span>
+      <a href="https://faucet.solana.com/" target="_blank" rel="noopener">faucet.solana.com ↗</a>
+      <a href="https://solfaucet.com/" target="_blank" rel="noopener">solfaucet.com ↗</a>
+      <span class="small">or use the in-page airdrop button in Setup below.</span>
+    </div>
+  </section>
+
+  <section class="card" id="metrics">
+    <h2>Live on devnet <span class="pill" id="metricsMode">loading…</span></h2>
+    <div class="grid">
+      <div class="stat"><span>Markets created</span><b id="mMarkets">–</b></div>
+      <div class="stat"><span>Trades (bets + perp positions)</span><b id="mBets">–</b></div>
+      <div class="stat"><span>Pool volume (current pools)</span><b id="mVolume">–</b></div>
+      <div class="stat"><span>Markets resolved</span><b id="mResolved">–</b></div>
+      <div class="stat"><span>External wallets traded</span><b id="mExternal">–</b></div>
+      <div class="stat"><span>Network fees (sampled txs)</span><b id="mFees">–</b></div>
+    </div>
+    <div class="small" id="walletSplit" style="margin-top:8px"></div>
+    <div class="grid" style="margin-top:10px">
+      <div class="stat"><span>pm-AMM program accounts</span><b id="pmAccounts">–</b></div>
+      <div class="stat"><span>pm-AMM recent txs (≤1000 window)</span><b id="pmTxs">–</b></div>
+      <div class="stat"><span>pm-AMM program</span><b><a href="https://explorer.solana.com/address/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet" target="_blank" rel="noopener">GV1F…N16y ↗</a></b></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="small">Program:</span>
+      <a href="https://explorer.solana.com/address/t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t?cluster=devnet" target="_blank" rel="noopener"><code>t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t</code> ↗</a>
+      <button class="secondary" id="refreshAllBtn">↻ Refresh live data</button>
+      <span class="small" id="metricsStamp"></span>
+    </div>
+    <div class="small">Numbers are read live from the devnet RPC (<code>getProgramAccounts</code>) and count this program's on-chain accounts. If the RPC is unreachable, a labeled snapshot from demo seeding is shown instead.</div>
+  </section>
+
+  <section class="card" id="markets">
+    <h2>Live markets</h2>
+    <div id="marketList" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><span class="small">Loading markets from devnet…</span></div>
+  </section>
+
+  <section class="card" id="activity">
+    <h2>Recent on-chain activity — who traded?</h2>
+    <div class="small">Latest PerpGuard transactions from devnet RPC, decoded by instruction. <b>Team</b> = our deploy/seed wallets; <b>External</b> = everyone else (judges, testers, burner wallets). This panel is the public counter for external trades.</div>
+    <div id="activityList" style="margin-top:8px"><span class="small">Loading recent transactions…</span></div>
+    <div class="row" style="margin-top:8px">
+      <button class="secondary" id="refreshActivityBtn">↻ Refresh activity</button>
+      <button class="secondary" id="copyActivityBtn">Copy external-trade list (CSV)</button>
+      <span class="small" id="activityStamp"></span>
+    </div>
+  </section>
+
+  <section class="card">
     <h2>1 · Setup</h2>
+    <div id="burnerStatus" class="guard" style="display:none;margin-bottom:10px"></div>
     <div class="grid">
       <div><label>Program ID (devnet)</label><input id="programId" size="46" value="t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t"></div>
       <div><label>RPC</label><input id="rpc" value="https://api.devnet.solana.com" size="34"></div>
       <div><label>Wallet</label><input id="walletAddr" readonly placeholder="not connected" size="34"></div>
+      <div><label>Wallet balance</label><input id="walletBal" readonly placeholder="—" size="20"></div>
     </div>
     <div class="row" style="margin-top:10px">
       <button class="secondary" id="airdropBtn">Airdrop 2 devnet SOL</button>
-      <span class="sub">Need devnet SOL for rent + bets. Airdrop is rate-limited; retry if it fails.</span>
+      <span class="sub">Need devnet SOL for rent + bets. Airdrop is rate-limited; retry or use <a href="https://faucet.solana.com/" target="_blank" rel="noopener">faucet.solana.com</a>. Set your wallet network to <b>Devnet</b>.</span>
     </div>
   </section>
+
+  <section class="card" id="trade">
+    <h2>2 · Trade — guarded bet in one click</h2>
+    <div class="row">
+      <input id="marketAddr" size="48" placeholder="market address (or click “Trade this market” above)">
+      <button class="secondary" id="loadMarketBtn">Load</button>
+      <button class="secondary" id="refreshBtn">Refresh</button>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div class="stat"><span>YES pool</span><b id="yesPool">–</b></div>
+      <div class="stat"><span>NO pool</span><b id="noPool">–</b></div>
+      <div class="stat"><span>Implied YES</span><b id="odds">–</b></div>
+      <div class="stat"><span>State</span><b id="mState">–</b></div>
+      <div class="stat"><span>Betting closes in</span><b id="countdown">–</b></div>
+      <div class="stat"><span>Feed TWAP now</span><b id="twapNow">–</b></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="big yes sel" id="sideYesBtn">YES</button>
+      <button class="big no" id="sideNoBtn">NO</button>
+      <input id="betAmount" type="number" step="0.05" value="0.2" style="width:110px">
+      <span class="small">SOL</span>
+      <button class="secondary" data-amt="0.1">0.1</button>
+      <button class="secondary" data-amt="0.25">0.25</button>
+      <button class="secondary" data-amt="0.5">0.5</button>
+      <button class="secondary" id="amtMaxBtn">Max</button>
+      <select id="betSide" style="display:none"><option value="1">YES</option><option value="2">NO</option></select>
+      <input id="myBetId" readonly placeholder="bet id (auto)" size="16" title="Idempotency key — each bet ID can be placed once">
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="big" id="placeBetBtn">Place guarded bet</button>
+      <button class="secondary" id="cancelBetBtn">Cancel bet (−2% fee)</button>
+      <button class="secondary" id="resolveBtn">Resolve market</button>
+      <select id="attestedOutcome" title="Attested-mode outcome (authority only)"><option value="1">Attested: YES</option><option value="2">Attested: NO</option></select>
+      <button id="claimBtn">Claim payout</button>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="guard">🛡 <b>Max bet cap</b><br><span id="guardMaxBet">Load a market to see its cap.</span></div>
+      <div class="guard">🛡 <b>30% side-pool cap</b><br><span id="guardShare">Once a side pool exceeds 4× the max bet, no wallet may hold over 30% of that side. Whale-proof by construction.</span></div>
+      <div class="guard">🛡 <b>Cutoff enforced on-chain</b><br><span id="guardCutoff">Bets revert after close time (on-chain Clock) — no last-second sniping window.</span></div>
+      <div class="guard">🛡 <b>Idempotent bets</b><br>Your bet ID is inside the bet's PDA seeds: double-submitting the same bet reverts instead of double-debiting you.</div>
+    </div>
+    <div class="sub" style="margin-top:8px">Payouts are parimutuel: winners split the real pool pro-rata. Empty winning side → everyone refunded. Cancel before close for a 2% pool fee. Oracle markets resolve permissionlessly from TWAP — anyone can crank, nobody can steer.</div>
+  </section>
+
+  <section class="card" id="resolution">
+    <h2>3 · Resolution — TWAP prints, not last-second prices</h2>
+    <div id="twapPanel"><span class="small">Load a market above to see its feed prints and TWAP computation.</span></div>
+    <h2 style="margin-top:16px">Resolved markets &amp; payout proof</h2>
+    <div id="resolvedList"><span class="small">Loading…</span></div>
+  </section>
+
   <section class="card">
-    <h2>2 · Price feed (keeper)</h2>
+    <h2>4 · Create a market</h2>
+    <div class="grid">
+      <div><label>Market ID</label><input id="marketId" type="number" value="1"></div>
+      <div><label>Kind</label><select id="kind"><option value="0">Prediction</option><option value="1">Perp-lite</option></select></div>
+      <div><label>Resolution mode</label><select id="resolveMode"><option value="0">Oracle (TWAP — trustless)</option><option value="1">Attested (authority decides)</option></select></div>
+      <div><label>Question</label><input id="question" value="SOL above $145 at close?" size="30"></div>
+      <div><label>Closes in (minutes)</label><input id="closeMins" type="number" value="5"></div>
+      <div><label>Max bet (SOL)</label><input id="maxBet" type="number" step="0.1" value="1"></div>
+      <div><label>TWAP window (secs)</label><input id="twapWindow" type="number" value="120"></div>
+      <div><label>Threshold USD (oracle mode)</label><input id="threshold" type="number" step="0.01" value="145"></div>
+      <div><label>YES if price is</label><select id="above"><option value="1">above threshold</option><option value="0">below threshold</option></select></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="createMarketBtn">Create market</button>
+    <span class="small">Oracle mode: outcome is computed from the TWAP — there is no admin override. Attested mode: the market authority attests the outcome (for non-price questions).</span></div>
+    <details style="margin-top:10px"><summary>Prefer scripts? Create &amp; verify from the CLI</summary>
+    <pre>git clone https://github.com/2t2ot/perpguard-markets && cd perpguard-markets
+node tests/sim.test.js        # 25 invariant tests mirroring the on-chain math
+
+# Inspect every PerpGuard account on devnet (markets, bets, feeds):
+curl -s https://api.devnet.solana.com -H 'Content-Type: application/json' -d '{
+  "jsonrpc":"2.0","id":1,"method":"getProgramAccounts",
+  "params":["t7PY3LsLQKv3u4appFRVWBCc4gcAQvDjsaUzi6CRA7t",{"encoding":"base64"}]}'
+
+# Anchor source: programs/perpguard/src/lib.rs
+# create_market(market_id, kind, resolve_mode, question, close_time,
+#               max_bet_lamports, twap_window_secs, threshold_price, threshold_is_above)</pre>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>5 · Price feed (keeper)</h2>
     <div class="grid">
       <div><label>Feed ID</label><input id="feedId" type="number" value="1"></div>
       <div><label>SOL price USD (manual)</label><input id="priceUsd" type="number" step="0.01" value="142.50"></div>
@@ -61,52 +225,11 @@
       <button class="secondary" id="fetchPriceBtn">Fetch live SOL price</button>
       <button class="secondary" id="autoPushBtn">Auto-push every 20s: OFF</button>
     </div>
-    <div class="sub">TWAP needs at least 3 prints spanning at least half the window. Auto-push, then create a market with a 60-120s window for the demo.</div>
+    <div class="sub">TWAP needs at least 3 prints spanning at least half the window. Demo keeper pushes prices; production would feed Pyth/Switchboard into the same TWAP logic. Try it: spike the last print to $200 — the TWAP barely moves (see Resolution panel).</div>
   </section>
+
   <section class="card">
-    <h2>3 · Create market</h2>
-    <div class="grid">
-      <div><label>Market ID</label><input id="marketId" type="number" value="1"></div>
-      <div><label>Kind</label><select id="kind"><option value="0">Prediction</option><option value="1">Perp-lite</option></select></div>
-      <div><label>Question</label><input id="question" value="SOL above $145 at close?" size="30"></div>
-      <div><label>Closes in (minutes)</label><input id="closeMins" type="number" value="5"></div>
-      <div><label>Max bet (SOL)</label><input id="maxBet" type="number" step="0.1" value="1"></div>
-      <div><label>TWAP window (secs)</label><input id="twapWindow" type="number" value="120"></div>
-      <div><label>Threshold USD (oracle mode)</label><input id="threshold" type="number" step="0.01" value="145"></div>
-      <div><label>YES if price is</label><select id="above"><option value="1">above threshold</option><option value="0">below threshold</option></select></div>
-    </div>
-    <div class="row" style="margin-top:10px"><button id="createMarketBtn">Create market</button></div>
-  </section>
-  <section class="card">
-    <h2>4 · Market</h2>
-    <div class="row">
-      <input id="marketAddr" size="48" placeholder="market address">
-      <button class="secondary" id="loadMarketBtn">Load</button>
-      <button class="secondary" id="refreshBtn">Refresh</button>
-    </div>
-    <div class="grid" style="margin-top:10px">
-      <div class="stat"><span>YES pool</span><b id="yesPool">–</b></div>
-      <div class="stat"><span>NO pool</span><b id="noPool">–</b></div>
-      <div class="stat"><span>Implied YES</span><b id="odds">–</b></div>
-      <div class="stat"><span>State</span><b id="mState">–</b></div>
-      <div class="stat"><span>Closes in</span><b id="countdown">–</b></div>
-      <div class="stat"><span>Feed TWAP</span><b id="twapNow">–</b></div>
-    </div>
-    <div class="grid" style="margin-top:10px">
-      <div><label>Bet amount (SOL)</label><input id="betAmount" type="number" step="0.05" value="0.2"></div>
-      <div><label>Side</label><select id="betSide"><option value="1">YES</option><option value="2">NO</option></select></div>
-      <div><label>My bet ID</label><input id="myBetId" readonly placeholder="auto"></div>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <button id="placeBetBtn">Place bet</button>
-      <button class="secondary" id="cancelBetBtn">Cancel bet (-2%)</button>
-      <button class="secondary" id="resolveBtn">Resolve (TWAP)</button>
-      <button id="claimBtn">Claim payout</button>
-    </div>
-    <div class="sub">Bets are idempotent: each bet ID can be placed once. Oracle markets resolve permissionlessly from TWAP — try spiking the last print; TWAP barely moves.</div>
-  </section>
-  <section class="card">
-    <h2>5 · Perp-lite</h2>
+    <h2>6 · Perp-lite (1–3×, TWAP-settled)</h2>
     <div class="grid">
       <div><label>Seed vault (SOL, backing)</label><input id="seedAmount" type="number" step="0.1" value="2"></div>
       <div><label>Margin (SOL)</label><input id="margin" type="number" step="0.05" value="0.3"></div>
@@ -120,20 +243,59 @@
       <button class="secondary" id="closePerpBtn">Close position</button>
       <button class="secondary" id="liquidateBtn">Liquidate (keeper)</button>
     </div>
-    <div class="sub">Positions liquidate at 80% margin loss; the keeper earns 1% of margin. Entry/exit use TWAP, feed must be fresh (under 180s).</div>
+    <div class="sub">Positions liquidate at 80% margin loss; the keeper earns 1% of margin — liquidation is permissionless, so anyone can keep the venue solvent. Entry/exit use TWAP and require a fresh feed (&lt;180s), so stale-price trading is impossible. Losses clamp to margin; aggregate notional is capped by vault backing.</div>
   </section>
+
+  <section class="card">
+    <h2>Why pm-AMM (parimutuel) pricing?</h2>
+    <p class="sub" style="max-width:none">PerpGuard uses parimutuel (pm-AMM style) pooled pricing: all bets form one pool, implied odds are just pool shares, and winners split the real pool. No market maker, no inventory risk, and the venue is <b>solvent by construction</b> — payouts can never exceed what was actually bet.</p>
+    <table>
+      <tr><th></th><th>Order book</th><th>LMSR</th><th>Constant-product AMM</th><th>Parimutuel (PerpGuard)</th></tr>
+      <tr><td><b>Liquidity needed</b></td><td>Market makers on both sides</td><td>Subsidized liquidity parameter</td><td>LP capital in pools</td><td>None — bettors fund the pool</td></tr>
+      <tr><td><b>Can the venue go insolvent?</b></td><td>No (matched trades)</td><td>Yes — bounded loss is subsidized</td><td>No, but LPs eat adverse selection</td><td>No — winners split the actual pool</td></tr>
+      <tr><b>Price manipulation</b></td><td>Thin books are easy to move</td><td>Costly but possible near close</td><td>Whale trades shift price directly</td><td>Price <i>is</i> pool share; caps limit whale share to 30%</td></tr>
+      <tr><td><b>Settlement trust</b></td><td>Depends on oracle</td><td>Depends on oracle</td><td>Depends on oracle</td><td>TWAP oracle, permissionless crank, no admin override</td></tr>
+      <tr><td><b>Small retail bets</b></td><td>Spread + fees hurt</td><td>Fine</td><td>Slippage on thin pools</td><td>Fine — pooled odds, tiny Solana fees</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Why PerpGuard guards?</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="guard">🎯 <b>TWAP spike resistance</b><br>Oracle markets settle on a time-weighted average of ≥3 prints spanning ≥½ the window. In our invariant tests, a manipulated <b>$200 last print</b> against a $142.50 market moves settlement only to <b>$143.70</b> (~1%) — the spike is diluted, not decisive.</div>
+      <div class="guard">🐋 <b>Whale caps</b><br>Absolute max bet per market <i>plus</i> a 30% side-pool share cap per wallet once pools deepen. One wallet can't own a side or bully the odds.</div>
+      <div class="guard">🔁 <b>Idempotent bets</b><br>Client-supplied bet IDs live inside PDA seeds. Retry a transaction safely: a duplicate bet reverts instead of double-debiting.</div>
+      <div class="guard">🤖 <b>Keeper liquidation</b><br>Perp-lite positions liquidate at 80% margin loss with a 1% bounty — permissionless, so solvency doesn't depend on the operator being awake.</div>
+      <div class="guard">⏰ <b>Fresh-feed rule</b><br>Perp entry, exit and liquidation all require a price print &lt;180s old. No trading on stale prices.</div>
+      <div class="guard">🔓 <b>Permissionless resolution</b><br>Anyone can crank oracle resolution; the outcome is computed, not chosen. Attested mode exists for non-price questions and is labeled as authority-trusted.</div>
+    </div>
+    <p class="small" style="margin-top:10px">Honest limits: devnet only; the demo keeper pushes prices (production: Pyth/Switchboard into the same TWAP logic); perp-lite is pool-backed, not an order book. Source, tests and design notes: <a href="https://github.com/2t2ot/perpguard-markets" target="_blank" rel="noopener">github.com/2t2ot/perpguard-markets ↗</a></p>
+  </section>
+
   <section class="card"><h2>Log</h2><div id="log"></div></section>
 </main>
 <script type="module">
-import { Connection, PublicKey, Transaction, TransactionInstruction, SystemProgram } from "https://esm.sh/@solana/web3.js@1.98.4?bundle";
+import { Connection, PublicKey, Transaction, TransactionInstruction, SystemProgram, Keypair } from "https://esm.sh/@solana/web3.js@1.98.4?bundle";
 const $ = id => document.getElementById(id);
 const log = m => { $("log").textContent += m + "\n"; $("log").scrollTop = 1e9; };
 const LAMPORTS = 1e9;
-let wallet = null, autoTimer = null, marketCache = null;
+const EXPLORER = a => "https://explorer.solana.com/address/" + a + "?cluster=devnet";
+const TXLINK = s => "https://explorer.solana.com/tx/" + s + "?cluster=devnet";
+let wallet = null, autoTimer = null, marketCache = null, allMarkets = [], feedCache = null;
+// Snapshot fallback (demo seeding, Dec 8 2026) — replaced live by RPC data when reachable.
+const SNAPSHOT = { asOf: "Dec 8, 2026 ~16:30 EET (demo seeding)", markets: 9, bets: 11, volumeSol: 2.15, resolved: 2, perps: 1, feeds: 2, payoutTx: "5GnWKDSgsiqeg5C1gCQRJex4svVq5f1k33yqs5ERQvQPiqcWgULQVihAzRHAwbiA92WB4n9uEUtBF3yH2uptFcSj", resolvedMarket: "CG9eH4QG41RMod7jgWCMBUc61NuB2fW2NvoBMDGVD3c6" };
+// Team wallets (deploy + demo-seeding) — every other signer counts as external.
+const TEAM_WALLETS = new Set(["A4mhVUUZqPecB6LojUk5DygdbckdPDZZHNeDE5XJk6ED", "7YV15J4YT1RvkQwQrypvKb1wcw2LwTKvGzGhw67xJ3rZ", "DdQ26t1Q94rP55oj5wFYx86oP1sUwSYAghYPGCsM56as"]);
+const PMAMM_PROGRAM = "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y";
+let activityRows = [];
 function conn() { return new Connection($("rpc").value.trim(), "confirmed"); }
 function programId() { return new PublicKey($("programId").value.trim()); }
 async function disc(name) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("global:" + name));
+  return new Uint8Array(h).slice(0, 8);
+}
+async function acctDisc(name) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("account:" + name));
   return new Uint8Array(h).slice(0, 8);
 }
 function u64le(v) { const b = new Uint8Array(8); new DataView(b.buffer).setBigUint64(0, BigInt(v), true); return b; }
@@ -153,7 +315,7 @@ async function send(tx, label) {
   const sig = await conn().sendRawTransaction(signed.serialize());
   log(label + " sent: " + sig);
   await conn().confirmTransaction(sig, "confirmed");
-  log(label + " confirmed https://explorer.solana.com/tx/" + sig + "?cluster=devnet");
+  log(label + " confirmed " + TXLINK(sig));
   return sig;
 }
 function feedPda() { return pda([new TextEncoder().encode("feed"), wallet.publicKey.toBytes(), u64le($("feedId").value)]); }
@@ -182,9 +344,13 @@ function decodeFeed(data) {
   for (let i = 0; i < 16; i++) { stamps.push(Number(dv.getBigInt64(o, true))); o += 8; }
   return { head, count, prices, stamps };
 }
-function twapOf(feed, now, window) {
+function feedPoints(feed) {
   const pts = []; const start = (feed.head + 16 - feed.count) % 16;
   for (let i = 0; i < feed.count; i++) { const idx = (start + i) % 16; pts.push([feed.stamps[idx], feed.prices[idx]]); }
+  return pts;
+}
+function twapDetail(feed, now, window) {
+  const pts = feedPoints(feed);
   let w = 0n, dt = 0n, used = 0, first = 0;
   for (let i = 0; i < pts.length; i++) {
     const [ts, price] = pts[i]; if (ts < now - window) continue;
@@ -193,8 +359,175 @@ function twapOf(feed, now, window) {
     if (!used) first = ts;
     w += price * d; dt += d; used++;
   }
-  if (used < 3 || dt === 0n || now - first < window / 2) return null;
-  return Number(w / dt) / 1e6;
+  const span = used ? now - first : 0;
+  const ok = used >= 3 && dt > 0n && span >= window / 2;
+  return { twap: ok ? Number(w / dt) / 1e6 : null, used, span, ok, pts };
+}
+function twapOf(feed, now, window) { return twapDetail(feed, now, window).twap; }
+function fmtCountdown(closeTime) {
+  const left = Number(closeTime) - Math.floor(Date.now() / 1000);
+  if (left <= 0) return "closed";
+  if (left < 3600) return Math.floor(left / 60) + "m " + (left % 60) + "s";
+  return Math.floor(left / 3600) + "h " + Math.floor((left % 3600) / 60) + "m";
+}
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+async function loadAll() {
+  try {
+    const names = ["Market", "PriceFeed", "Bet", "PerpPosition"];
+    const discs = {};
+    for (const n of names) discs[n] = [...await acctDisc(n)].join(",");
+    const accts = await conn().getProgramAccounts(programId());
+    let bets = 0, perps = 0, feeds = 0, volume = 0;
+    allMarkets = [];
+    for (const a of accts) {
+      const d = [...a.account.data.slice(0, 8)].join(",");
+      if (d === discs.Market) {
+        const m = decodeMarket(a.account.data); m.addr = a.pubkey.toString();
+        allMarkets.push(m);
+        volume += Number(m.yes) + Number(m.no) + Number(m.notional);
+      } else if (d === discs.Bet) bets++;
+      else if (d === discs.PerpPosition) perps++;
+      else if (d === discs.PriceFeed) feeds++;
+    }
+    allMarkets.sort((x, y) => Number(y.marketId) - Number(x.marketId));
+    const resolved = allMarkets.filter(m => m.state === 1).length;
+    $("mMarkets").textContent = allMarkets.length;
+    $("mBets").textContent = bets + perps;
+    $("mVolume").textContent = (volume / LAMPORTS).toFixed(3) + " SOL";
+    $("mResolved").textContent = resolved;
+    $("metricsMode").textContent = "live · devnet RPC";
+    $("metricsMode").className = "pill green";
+    $("metricsStamp").textContent = "updated " + new Date().toLocaleTimeString();
+    renderMarkets(); renderResolved();
+  } catch (e) {
+    $("mMarkets").textContent = SNAPSHOT.markets;
+    $("mBets").textContent = SNAPSHOT.bets;
+    $("mVolume").textContent = SNAPSHOT.volumeSol.toFixed(3) + " SOL";
+    $("mResolved").textContent = SNAPSHOT.resolved;
+    $("metricsMode").textContent = "snapshot · RPC unreachable";
+    $("metricsMode").className = "pill amber";
+    $("metricsStamp").textContent = "snapshot as of " + SNAPSHOT.asOf;
+    $("marketList").innerHTML = '<span class="small">Live market list needs the devnet RPC — check your connection and hit “Refresh live data”.</span>';
+    log("loadAll error: " + e.message);
+  }
+}
+function renderMarkets() {
+  if (!allMarkets.length) { $("marketList").innerHTML = '<span class="small">No markets on-chain yet — create the first one below (section 4).</span>'; return; }
+  $("marketList").innerHTML = allMarkets.map(m => {
+    const yes = Number(m.yes) / LAMPORTS, no = Number(m.no) / LAMPORTS;
+    const pct = (yes + no) > 0 ? Math.round(100 * yes / (yes + no)) : 50;
+    const state = m.state === 1 ? (m.outcome === 1 ? '<span class="pill green">Resolved YES</span>' : '<span class="pill red">Resolved NO</span>')
+      : (m.paused ? '<span class="pill amber">Paused</span>' : '<span class="pill green">Open</span>');
+    const kind = m.kind === 1 ? '<span class="pill blue">Perp-lite</span>' : '<span class="pill">Prediction</span>';
+    const mode = m.resolveMode === 1 ? '<span class="pill amber">Attested</span>' : '<span class="pill blue">Oracle TWAP</span>';
+    const thr = m.resolveMode === 0 && m.kind === 0 ? `<div class="small">YES if TWAP ${m.above ? "≥" : "<"} $${(Number(m.threshold) / 1e6).toFixed(2)} · window ${m.twapWindow}s</div>` : "";
+    const rtwap = m.state === 1 && m.resolvedTwap > 0n ? `<div class="small">Settled at TWAP $${(Number(m.resolvedTwap) / 1e6).toFixed(2)}</div>` : "";
+    return `<div class="mkt">
+      <div class="q">${esc(m.question)}</div>
+      <div class="row">${state}${kind}${mode}<span class="pill">max bet ${(Number(m.maxBet) / LAMPORTS).toFixed(2)} SOL</span></div>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+      <div class="small">YES ${yes.toFixed(3)} SOL · NO ${no.toFixed(3)} SOL · implied YES ${pct}% · ${m.totalBets} bets</div>
+      ${thr}${rtwap}
+      <div class="small">${m.state === 1 ? "Closed" : "Closes in <b data-close=\"" + m.closeTime + "\">" + fmtCountdown(m.closeTime) + "</b>"}</div>
+      <div class="row"><button data-trade="${m.addr}">Trade this market</button>
+      <a href="${EXPLORER(m.addr)}" target="_blank" rel="noopener">Explorer ↗</a></div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll("[data-trade]").forEach(b => b.onclick = () => {
+    $("marketAddr").value = b.dataset.trade;
+    document.getElementById("trade").scrollIntoView();
+    refresh();
+  });
+}
+function renderResolved() {
+  const res = allMarkets.filter(m => m.state === 1);
+  if (!res.length) { $("resolvedList").innerHTML = '<span class="small">No resolved markets yet. Resolve one above (permissionless) and it will appear here with its settlement TWAP.</span>'; return; }
+  $("resolvedList").innerHTML = "<table><tr><th>Market</th><th>Outcome</th><th>Settlement TWAP</th><th>Pool paid out</th><th>Proof</th></tr>" +
+    res.map(m => {
+      const pool = (Number(m.yes) + Number(m.no)) / LAMPORTS;
+      const proof = (SNAPSHOT.resolvedMarket === m.addr && SNAPSHOT.payoutTx)
+        ? `<a href="${TXLINK(SNAPSHOT.payoutTx)}" target="_blank" rel="noopener">payout tx ↗</a> · <a href="${EXPLORER(m.addr)}" target="_blank" rel="noopener">account ↗</a>`
+        : `<a href="${EXPLORER(m.addr)}" target="_blank" rel="noopener">account + txs ↗</a>`;
+      return `<tr><td>${esc(m.question)}</td><td>${m.outcome === 1 ? "YES" : "NO"}</td><td>${m.resolvedTwap > 0n ? "$" + (Number(m.resolvedTwap) / 1e6).toFixed(2) : "attested"}</td><td>${pool.toFixed(3)} SOL</td><td>${proof}</td></tr>`;
+    }).join("") + "</table>";
+}
+function renderTwapPanel(m, feed) {
+  const now = Math.floor(Date.now() / 1000);
+  const d = twapDetail(feed, now, Number(m.twapWindow));
+  const rows = d.pts.slice().reverse().map(([ts, p]) =>
+    `<tr><td>${new Date(ts * 1000).toLocaleTimeString()}</td><td>$${(Number(p) / 1e6).toFixed(2)}</td><td>${now - ts}s ago</td><td>${ts >= now - Number(m.twapWindow) ? "in window" : "outside"}</td></tr>`).join("");
+  let spark = "";
+  if (d.pts.length > 1) {
+    const ps = d.pts.map(([, p]) => Number(p) / 1e6);
+    const min = Math.min(...ps), max = Math.max(...ps), rng = (max - min) || 1;
+    const ptsStr = ps.map((p, i) => (i * (280 / (ps.length - 1))).toFixed(1) + "," + (38 - 34 * (p - min) / rng).toFixed(1)).join(" ");
+    spark = `<svg width="280" height="42" style="background:#030712;border:1px solid #1f2937;border-radius:8px"><polyline points="${ptsStr}" fill="none" stroke="#34d399" stroke-width="2"/></svg>`;
+  }
+  $("twapPanel").innerHTML = `
+    <div class="row"><b>${esc(m.question)}</b> ${spark}
+    <span class="pill ${d.ok ? "green" : "amber"}">${d.ok ? "TWAP ready: $" + d.twap.toFixed(2) : "TWAP warming up"}</span></div>
+    <div class="small" style="margin:6px 0">Window ${m.twapWindow}s · prints in window: <b>${d.used}</b> (rule: ≥3 ${d.used >= 3 ? "✓" : "✗"}) · span ${d.span}s (rule: ≥${Number(m.twapWindow) / 2}s ${d.span >= Number(m.twapWindow) / 2 ? "✓" : "✗"}) · threshold $${(Number(m.threshold) / 1e6).toFixed(2)} (YES if ${m.above ? "≥" : "<"})</div>
+    <table><tr><th>Print time</th><th>Price</th><th>Age</th><th>Window</th></tr>${rows}</table>
+    <div class="small" style="margin-top:6px">Each print is weighted by how long it was the latest price — a 1-second $200 spike gets ~1s of weight in a ${m.twapWindow}s window. Feed: <a href="${EXPLORER(m.feed.toString())}" target="_blank" rel="noopener">${m.feed.toString().slice(0, 8)}… ↗</a></div>`;
+}
+async function loadPmAmm() {
+  try {
+    const c = conn();
+    const accts = await c.getProgramAccounts(new PublicKey(PMAMM_PROGRAM), { dataSlice: { offset: 0, length: 0 } });
+    $("pmAccounts").textContent = accts.length.toLocaleString();
+    const sigs = await c.getSignaturesForAddress(new PublicKey(PMAMM_PROGRAM), { limit: 1000 });
+    $("pmTxs").textContent = sigs.length.toLocaleString() + (sigs.length >= 1000 ? "+" : "");
+  } catch (e) { $("pmAccounts").textContent = "RPC busy"; log("pm-AMM metrics error: " + e.message); }
+}
+const IX_NAMES = ["init_feed", "push_price", "create_market", "seed_vault", "init_stats", "place_bet", "cancel_bet", "resolve_market", "claim", "open_perp", "close_perp", "liquidate", "set_paused"];
+function b58decode(str) {
+  const ALPH = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  let bytes = [0];
+  for (const ch of str) {
+    let carry = ALPH.indexOf(ch);
+    if (carry < 0) return null;
+    for (let i = 0; i < bytes.length; i++) { carry += bytes[i] * 58; bytes[i] = carry & 0xff; carry >>= 8; }
+    while (carry) { bytes.push(carry & 0xff); carry >>= 8; }
+  }
+  for (const ch of str) { if (ch === "1") bytes.push(0); else break; }
+  return Uint8Array.from(bytes.reverse());
+}
+async function loadActivity() {
+  try {
+    const c = conn();
+    const discMap = {};
+    for (const n of IX_NAMES) discMap[[...await disc(n)].join(",")] = n;
+    const sigs = await c.getSignaturesForAddress(programId(), { limit: 25 });
+    activityRows = [];
+    let fees = 0;
+    for (const s of sigs) {
+      if (s.err) continue;
+      const tx = await c.getTransaction(s.signature, { maxSupportedTransactionVersion: 0 });
+      if (!tx) continue;
+      fees += tx.meta?.fee || 0;
+      const keys = tx.transaction.message.accountKeys.map(k => k.toString());
+      const signer = keys[0];
+      let action = "tx";
+      for (const ix of tx.transaction.message.instructions) {
+        if (keys[ix.programIdIndex] !== programId().toString()) continue;
+        const raw = typeof ix.data === "string" ? b58decode(ix.data) : ix.data;
+        const bytes = raw ? [...raw.slice(0, 8)].join(",") : null;
+        if (bytes && discMap[bytes]) { action = discMap[bytes]; break; }
+      }
+      activityRows.push({ sig: s.signature, time: s.blockTime, signer, action, external: !TEAM_WALLETS.has(signer) });
+    }
+    const extWallets = new Set(activityRows.filter(r => r.external).map(r => r.signer));
+    const teamWallets = new Set(activityRows.filter(r => !r.external).map(r => r.signer));
+    $("mExternal").textContent = extWallets.size;
+    $("mFees").textContent = (fees / LAMPORTS).toFixed(5) + " SOL";
+    $("walletSplit").innerHTML = "Wallet split (last " + activityRows.length + " txs): <b>" + extWallets.size + " external</b> · " + teamWallets.size + " team (deploy/seed). Fees above sum the sampled transactions' network fees.";
+    $("activityList").innerHTML = "<table><tr><th>Time</th><th>Action</th><th>Wallet</th><th>Who</th><th>Tx</th></tr>" +
+      activityRows.map(r => `<tr><td>${r.time ? new Date(r.time * 1000).toLocaleTimeString() : "—"}</td><td><code>${r.action}</code></td><td><a href="${EXPLORER(r.signer)}" target="_blank" rel="noopener">${r.signer.slice(0, 4)}…${r.signer.slice(-4)} ↗</a></td><td>${r.external ? '<span class="pill green">External</span>' : '<span class="pill">Team</span>'}</td><td><a href="${TXLINK(r.sig)}" target="_blank" rel="noopener">view ↗</a></td></tr>`).join("") + "</table>";
+    $("activityStamp").textContent = "updated " + new Date().toLocaleTimeString();
+  } catch (e) {
+    $("activityList").innerHTML = '<span class="small">Activity feed needs the devnet RPC — hit “Refresh activity” to retry.</span>';
+    log("loadActivity error: " + e.message);
+  }
 }
 async function refresh() {
   try {
@@ -207,25 +540,77 @@ async function refresh() {
     $("noPool").textContent = no.toFixed(3) + " SOL";
     $("odds").textContent = (yes + no) > 0 ? Math.round(100 * yes / (yes + no)) + "%" : "-";
     $("mState").textContent = d.state === 1 ? (d.outcome === 1 ? "Resolved YES" : "Resolved NO") : (d.paused ? "Paused" : "Open");
-    const now = Math.floor(Date.now() / 1000);
-    const left = Number(d.closeTime) - now;
-    $("countdown").textContent = left > 0 ? left + "s" : "closed";
+    $("countdown").textContent = fmtCountdown(d.closeTime);
+    $("guardMaxBet").textContent = "This market caps every bet at " + (Number(d.maxBet) / LAMPORTS).toFixed(2) + " SOL (enforced on-chain, error InvalidAmount above it).";
+    $("guardCutoff").textContent = d.state === 1 ? "Market resolved — betting is closed." : "Betting closes in " + fmtCountdown(d.closeTime) + " (on-chain Clock). Bets after close revert.";
     const fi = await conn().getAccountInfo(d.feed);
-    if (fi) { const t = twapOf(decodeFeed(fi.data), now, Number(d.twapWindow)); $("twapNow").textContent = t ? "$" + t.toFixed(2) : "warming up"; }
+    if (fi) {
+      feedCache = decodeFeed(fi.data);
+      const t = twapOf(feedCache, Math.floor(Date.now() / 1000), Number(d.twapWindow));
+      $("twapNow").textContent = t ? "$" + t.toFixed(2) : "warming up";
+      renderTwapPanel(d, feedCache);
+    }
     log("market " + d.question + " YES=" + yes + " NO=" + no + " state=" + d.state + " outcome=" + d.outcome);
   } catch (e) { log("refresh error: " + e.message); }
 }
+async function refreshBalance() {
+  if (!wallet) return;
+  try { $("walletBal").value = ((await conn().getBalance(wallet.publicKey)) / LAMPORTS).toFixed(3) + " SOL"; } catch (e) {}
+}
+let burnerKp = null;
+$("burnerBtn").onclick = async () => {
+  const st = $("burnerStatus"); st.style.display = "block";
+  if (!burnerKp) burnerKp = Keypair.generate();
+  const kp = burnerKp;
+  wallet = {
+    publicKey: kp.publicKey, isBurner: true,
+    signTransaction: async tx => { tx.partialSign(kp); return tx; },
+  };
+  $("walletAddr").value = kp.publicKey.toString();
+  $("burnerBtn").textContent = "⚡ Burner active";
+  st.innerHTML = "⚡ <b>Burner wallet (devnet, test-only)</b>: <code>" + kp.publicKey.toString() + "</code><br>Key lives only in this tab's memory — never use it for real funds. Funding with devnet airdrop…";
+  log("burner wallet " + kp.publicKey.toString());
+  let funded = false;
+  try {
+    const bal0 = await conn().getBalance(kp.publicKey);
+    if (bal0 < 0.05 * LAMPORTS) {
+      const sig = await conn().requestAirdrop(kp.publicKey, LAMPORTS);
+      await conn().confirmTransaction(sig, "confirmed");
+    }
+    funded = (await conn().getBalance(kp.publicKey)) >= 0.05 * LAMPORTS;
+  } catch (e) { log("burner airdrop: " + e.message); }
+  await refreshBalance();
+  if (funded) {
+    st.innerHTML = "⚡ <b>Burner wallet funded</b>: <code>" + kp.publicKey.toString() + "</code> · balance <b>" + $("walletBal").value + "</b><br>Test-only devnet key, kept in tab memory. Pick YES/NO below and place your guarded bet.";
+    const open = allMarkets.find(m => m.state === 0 && m.kind === 0);
+    if (open) { $("marketAddr").value = open.addr; await refresh(); }
+    document.getElementById("trade").scrollIntoView();
+    log("burner funded — ready to trade");
+  } else {
+    st.innerHTML = "⚡ <b>Burner wallet created</b>: <code>" + kp.publicKey.toString() + "</code><br>Airdrop is rate-limited right now. Fund it free at <a href=\"https://faucet.solana.com/\" target=\"_blank\" rel=\"noopener\">faucet.solana.com</a> (paste the address), or press <b>⚡ Try instantly</b> again in a minute — the same burner is reused.";
+    log("burner created but airdrop rate-limited — faucet fallback shown");
+  }
+};
+$("refreshActivityBtn").onclick = loadActivity;
+$("copyActivityBtn").onclick = async () => {
+  const csv = "time,action,wallet,who,tx\n" + activityRows.map(r =>
+    [r.time ? new Date(r.time * 1000).toISOString() : "", r.action, r.signer, r.external ? "external" : "team", r.sig].join(",")).join("\n");
+  try { await navigator.clipboard.writeText(csv); log("activity CSV copied (" + activityRows.length + " rows)"); }
+  catch (e) { log("clipboard blocked — CSV:\n" + csv); }
+};
 $("connectBtn").onclick = async () => {
   const provider = window.solflare || window.solana;
   if (!provider) { log("No wallet found. Install Phantom or Solflare, set network to Devnet."); return; }
   await provider.connect();
   wallet = provider;
   $("walletAddr").value = provider.publicKey.toString();
+  $("connectBtn").textContent = "Connected ✓";
   log("connected " + provider.publicKey.toString());
+  await refreshBalance();
 };
 $("airdropBtn").onclick = async () => {
-  try { const sig = await conn().requestAirdrop(wallet.publicKey, 2 * LAMPORTS); await conn().confirmTransaction(sig, "confirmed"); log("airdrop ok"); }
-  catch (e) { log("airdrop failed (rate limit?): " + e.message); }
+  try { const sig = await conn().requestAirdrop(wallet.publicKey, 2 * LAMPORTS); await conn().confirmTransaction(sig, "confirmed"); log("airdrop ok"); await refreshBalance(); }
+  catch (e) { log("airdrop failed (rate limit?): " + e.message + " — try faucet.solana.com"); }
 };
 $("initFeedBtn").onclick = async () => {
   const feed = feedPda();
@@ -257,15 +642,25 @@ $("createMarketBtn").onclick = async () => {
   const feed = new PublicKey($("feedAddr").value.trim() || feedPda().toString());
   const closeTime = Math.floor(Date.now() / 1000) + parseInt($("closeMins").value) * 60;
   const args = cat(u64le($("marketId").value), Uint8Array.from([parseInt($("kind").value)]),
-    Uint8Array.from([0]), strBytes($("question").value), i64le(closeTime),
+    Uint8Array.from([parseInt($("resolveMode").value)]), strBytes($("question").value), i64le(closeTime),
     u64le(BigInt(Math.round(parseFloat($("maxBet").value) * LAMPORTS))),
     i64le($("twapWindow").value), u64le(BigInt(Math.round(parseFloat($("threshold").value) * 1e6))),
     Uint8Array.from([parseInt($("above").value)]));
   const tx = new Transaction().add(await ix("create_market",
     [K(wallet.publicKey, true, true), K(market, false, true), K(vault, false, true), K(feed, false, false), K(SystemProgram.programId, false, false)], args));
-  await send(tx, "create_market"); $("marketAddr").value = market.toString(); await refresh();
+  await send(tx, "create_market"); $("marketAddr").value = market.toString(); await loadAll(); await refresh();
 };
 $("loadMarketBtn").onclick = refresh; $("refreshBtn").onclick = refresh;
+$("refreshAllBtn").onclick = () => { loadAll(); loadPmAmm(); loadActivity(); };
+function setSide(v) {
+  $("betSide").value = String(v);
+  $("sideYesBtn").classList.toggle("sel", v === 1);
+  $("sideNoBtn").classList.toggle("sel", v === 2);
+}
+$("sideYesBtn").onclick = () => setSide(1);
+$("sideNoBtn").onclick = () => setSide(2);
+document.querySelectorAll("[data-amt]").forEach(b => b.onclick = () => { $("betAmount").value = b.dataset.amt; });
+$("amtMaxBtn").onclick = () => { if (marketCache) $("betAmount").value = (Number(marketCache.maxBet) / LAMPORTS).toFixed(2); };
 async function ensureStats(market) {
   const stats = pda([new TextEncoder().encode("stats"), market.toBytes(), wallet.publicKey.toBytes()]);
   if (!(await conn().getAccountInfo(stats))) {
@@ -276,6 +671,7 @@ async function ensureStats(market) {
   return stats;
 }
 $("placeBetBtn").onclick = async () => {
+  if (!wallet) { log("Connect a wallet first — or hit ⚡ Try instantly for a burner wallet."); return; }
   const market = curMarket(); const stats = await ensureStats(market);
   const betId = BigInt(Date.now()); $("myBetId").value = betId.toString();
   const bet = pda([new TextEncoder().encode("bet"), market.toBytes(), wallet.publicKey.toBytes(), u64le(betId)]);
@@ -283,7 +679,7 @@ $("placeBetBtn").onclick = async () => {
   const tx = new Transaction().add(await ix("place_bet",
     [K(wallet.publicKey, true, true), K(market, false, true), K(vaultPda(market), false, true), K(bet, false, true), K(stats, false, true), K(SystemProgram.programId, false, false)],
     cat(u64le(betId), Uint8Array.from([parseInt($("betSide").value)]), u64le(amount))));
-  await send(tx, "place_bet"); await refresh();
+  await send(tx, "place_bet"); await refresh(); await loadAll(); await loadActivity(); await refreshBalance();
 };
 $("cancelBetBtn").onclick = async () => {
   const market = curMarket(); const betId = BigInt($("myBetId").value);
@@ -291,20 +687,21 @@ $("cancelBetBtn").onclick = async () => {
   const stats = pda([new TextEncoder().encode("stats"), market.toBytes(), wallet.publicKey.toBytes()]);
   const tx = new Transaction().add(await ix("cancel_bet",
     [K(wallet.publicKey, true, true), K(market, false, true), K(vaultPda(market), false, true), K(bet, false, true), K(stats, false, true)], u64le(betId)));
-  await send(tx, "cancel_bet"); await refresh();
+  await send(tx, "cancel_bet"); await refresh(); await loadAll();
 };
 $("resolveBtn").onclick = async () => {
   const market = curMarket(); if (!marketCache) await refresh();
+  const attested = marketCache && marketCache.resolveMode === 1 ? parseInt($("attestedOutcome").value) : 0;
   const tx = new Transaction().add(await ix("resolve_market",
-    [K(wallet.publicKey, true, false), K(market, false, true), K(marketCache.feed, false, false)], Uint8Array.from([0])));
-  await send(tx, "resolve_market"); await refresh();
+    [K(wallet.publicKey, true, false), K(market, false, true), K(marketCache.feed, false, false)], Uint8Array.from([attested])));
+  await send(tx, "resolve_market"); await refresh(); await loadAll();
 };
 $("claimBtn").onclick = async () => {
   const market = curMarket(); const betId = BigInt($("myBetId").value);
   const bet = pda([new TextEncoder().encode("bet"), market.toBytes(), wallet.publicKey.toBytes(), u64le(betId)]);
   const tx = new Transaction().add(await ix("claim",
     [K(wallet.publicKey, true, true), K(market, false, false), K(vaultPda(market), false, true), K(bet, false, true)], u64le(betId)));
-  await send(tx, "claim"); await refresh();
+  await send(tx, "claim"); await refresh(); await refreshBalance();
 };
 $("seedBtn").onclick = async () => {
   const market = curMarket();
@@ -321,7 +718,7 @@ $("openPerpBtn").onclick = async () => {
     [K(wallet.publicKey, true, true), K(market, false, true), K(vaultPda(market), false, true), K(marketCache.feed, false, false), K(pos, false, true), K(SystemProgram.programId, false, false)],
     cat(u64le(posId), Uint8Array.from([parseInt($("direction").value)]),
       u64le(BigInt(Math.round(parseFloat($("margin").value) * LAMPORTS))), Uint8Array.from([parseInt($("leverage").value)]))));
-  await send(tx, "open_perp");
+  await send(tx, "open_perp"); await loadAll();
 };
 $("closePerpBtn").onclick = async () => {
   const market = curMarket(); const posId = BigInt($("myPosId").value);
@@ -337,7 +734,13 @@ $("liquidateBtn").onclick = async () => {
     [K(wallet.publicKey, true, true), K(market, false, true), K(vaultPda(market), false, true), K(marketCache.feed, false, false), K(wallet.publicKey, false, false), K(pos, false, true)], u64le(posId)));
   await send(tx, "liquidate");
 };
-log("PerpGuard ready. Connect wallet (Devnet), paste Program ID after deploy, init feed, auto-push prices, create market.");
+setInterval(() => {
+  document.querySelectorAll("[data-close]").forEach(el => { el.textContent = fmtCountdown(BigInt(el.dataset.close)); });
+  if (marketCache) $("countdown").textContent = fmtCountdown(marketCache.closeTime);
+}, 1000);
+setInterval(loadAll, 30000);
+loadAll(); loadPmAmm(); loadActivity();
+log("PerpGuard ready. Judges: 1) live metrics 2) ⚡ Try instantly (burner) or connect wallet 3) resolution proof 4) verify on Explorer.");
 </script>
 </body>
 </html>
